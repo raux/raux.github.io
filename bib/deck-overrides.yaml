@@ -1,13 +1,13 @@
 pinned: true
 spotlight:
-  - "What Do Practitioners Ask About Code Clone? A Preliminary Investigation of Stack Overflow"
-  - "Interacting with AI Reasoning Models: Harnessing \"Thoughts\" for AI-Driven Software Engineering"
-  - "Search-Based Software Library Recommendation Using Multi-Objective Optimization"
-  - "An Empirical Study of Security-Policy Related Issues in Open Source Projects"
-  - "Code-Based Vulnerability Detection in Node.js Applications: How Far Are We?"
-  - "Modeling Library Dependencies and Updates in Large Software Repository Universes"
-  - "Understanding the Role of Images on Stack Overflow"
-  - "Reusing My Own Code: Preliminary Results for Competitive Coding in Jupyter Notebooks"
+  - "Analyzing First Contributions on GitHub: What Do Newcomers Do?"
+  - "PyGress: Tool for Analyzing the Progression of Code Proficiency in Python OSS Projects"
+  - "Open Source at a Crossroads: The Future of Licensing Driven by Monetization"
+  - "Security by Documentation? Characterizing GitHub SECURITY.md Policy and Their Adoption in Python Libraries"
+  - "WhoReview: A Multi-objective Search-based Approach for Code Reviewers Recommendation"
+  - "Repeated Builds During Code Review: An Empirical Study of the OpenStack Community"
+  - "Challenges for Inclusion in Software Engineering: The Case of the Emerging Papua New Guinean Society"
+  - "Bug-Fix Variants: Visualizing Unique Source Code Changes across GitHub Forks"
 # Human-owned curation for the research deck.  Nothing here is ever overwritten.
 #
 # Facts (title, year, venue, url) come from data/*.bib.
