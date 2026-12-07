@@ -17,6 +17,8 @@ Branch `feature/papers-2025-2026`. 20 commits.
 
 ### Added
 
+- **Reels at `/reels/`.** A responsive, horizontally scrolling gallery for YouTube videos.
+  Add video IDs and details to `data/reels.yaml`; players load only when selected.
 - **Rotating post images.** The top banner and the card thumbnails of every post now
   take a different picture each day from the folder `assets/rotate/`, chosen at build time
   (Japan time) with a per-post offset (its rank among the posts), so posts differ from each other but a post's banner and

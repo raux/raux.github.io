@@ -1,0 +1,23 @@
+/* Reels: a scrollable, portrait-first video shelf. */
+.reels-page { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; }
+.reels-header { margin-bottom: 30px; }
+.reels-header h1 { margin: 0 0 8px; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.1; }
+.reels-header p { margin: 0; }
+.reels-header .reels-eyebrow { margin-bottom: 10px; color: #c93037; font-size: .75rem; font-weight: 700; letter-spacing: .14em; }
+.reels-controls { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+.reels-controls button { width: 42px; height: 42px; border: 1px solid #bbb; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; font-size: 1.25rem; }
+.reels-controls button:focus-visible, .reel-play:focus-visible, .reels-carousel:focus-visible { outline: 3px solid #d63840; outline-offset: 3px; }
+.reels-carousel { display: flex; gap: 20px; overflow-x: auto; padding: 4px 4px 20px; scroll-snap-type: x proximity; }
+.reel-card { flex: 0 0 clamp(220px, 27vw, 280px); min-width: 0; scroll-snap-align: start; }
+.reel-player { aspect-ratio: 9 / 16; overflow: hidden; border-radius: 16px; background: #161921; }
+.reel-player iframe { width: 100%; height: 100%; border: 0; }
+.reel-play { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; flex-direction: column; gap: 12px; border: 0; background: linear-gradient(145deg, #353a49, #12131a 75%); color: #fff; cursor: pointer; font: inherit; font-weight: 600; }
+.reel-play:hover { background: linear-gradient(145deg, #48404b, #19131a 75%); }
+.reel-play-icon { display: grid; width: 64px; height: 64px; place-items: center; padding-left: 4px; border-radius: 50%; background: #e33138; font-size: 24px; }
+.reel-card h2 { margin: 14px 0 6px; font-size: 1.1rem; line-height: 1.3; }
+.reel-card p { margin: 0 0 8px; font-size: .9rem; }
+.reel-card .reel-date { opacity: .75; font-size: .8rem; }
+.reel-card a { font-size: .9rem; font-weight: 600; }
+.reels-empty { padding: 36px 24px; border: 1px solid #bbb; border-radius: 16px; }
+.reels-empty p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .reels-carousel { scroll-behavior: auto; } }
