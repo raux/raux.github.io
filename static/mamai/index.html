@@ -1,0 +1,1489 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Mamai: a Balatro-style card game with Papua New Guinea culture. Play poker hands at the market, with comic big-man Chiefs from 22 provinces as your guides."><meta name="theme-color" content="#15110f"><title>Mamai | raux.github.io</title><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+/* Layout: a card table. Round info on the left, the bilum of Chiefs above your hand on the right.
+   One deliberate look: a warm night with the red, black and gold of Papua New Guinea. */
+:root {
+  --ground: #15110f;
+  --ground-2: #1f1916;
+  --ground-3: #2b221d;
+  --line: #3a2f28;
+  --ink: #f4ecdf;
+  --muted: #b3a593;
+  --red: #d3162c;
+  --red-deep: #9b0f20;
+  --gold: #fcd116;
+  --gold-deep: #c99a0a;
+  --leaf: #2f9b63;
+  --card: #f7f0e3;
+  --card-ink: #1c1613;
+  --s-pis: #c4152a;
+  --s-hanta: #c4152a;
+  --s-salim: #1c1613;
+  --s-gaden: #1c1613;
+  --f-display: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
+  --f-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --f-num: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background-color: var(--ground);
+  background-image:
+    radial-gradient(circle at 50% 100%, transparent 7px, rgba(244,236,223,.045) 8px, transparent 9px),
+    radial-gradient(circle at 0% 100%, transparent 7px, rgba(244,236,223,.045) 8px, transparent 9px);
+  background-size: 18px 14px;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.4;
+  min-height: 100vh;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px 28px;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.app { max-width: 1120px; margin: 0 auto; display: grid; gap: 14px; }
+
+/* top bar */
+.bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.brand { font-family: var(--f-display); font-size: 28px; letter-spacing: .04em; line-height: 1; margin-right: auto; display: flex; flex-direction: column; gap: 5px; }
+.brand i { display: block; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--red) 0 34%, #000 34% 66%, var(--gold) 66%); box-shadow: 0 0 0 1px var(--line); }
+.chip { font-family: var(--f-num); font-size: 13px; padding: 6px 10px; border-radius: 999px; background: var(--ground-2); border: 1px solid var(--line); white-space: nowrap; }
+.chip b { color: var(--gold); font-weight: 500; }
+.ghost { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.ghost:hover { color: var(--ink); border-color: var(--muted); }
+
+/* the table */
+.table { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .table { grid-template-columns: minmax(0, 1fr); } }
+.board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.panel { background: var(--ground-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.round-name { font-family: var(--f-display); font-size: 24px; line-height: 1.05; }
+.round-sub { color: var(--muted); font-size: 13px; }
+.twist { border-radius: 10px; padding: 8px 10px; background: rgba(211,22,44,.14); border: 1px solid rgba(211,22,44,.5); font-size: 13px; }
+.twist b { font-family: var(--f-display); font-weight: 400; font-size: 16px; display: block; color: #ff8a97; }
+.target { display: grid; gap: 6px; }
+.target .lbl { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.target .big { font-family: var(--f-num); font-size: 30px; line-height: 1; }
+.bar-track { height: 12px; border-radius: 8px; background: var(--ground); border: 1px solid var(--line); overflow: hidden; }
+.bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--red), var(--gold)); transition: width .45s ease; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { background: var(--ground); border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; text-align: center; }
+.stat .n { font-family: var(--f-num); font-size: 22px; line-height: 1.1; }
+.stat .t { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.stat.hands .n { color: #ff8a97; }
+.stat.disc .n { color: var(--gold); }
+.stat.deck .n { color: var(--muted); }
+
+/* the read-out */
+.readout { background: var(--ground); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; min-height: 92px; }
+.ro-name { font-family: var(--f-display); font-size: 19px; line-height: 1.1; }
+.ro-name small { font-family: var(--f-body); font-weight: 700; font-size: 12px; color: var(--muted); margin-left: 6px; }
+.ro-sum { display: flex; align-items: center; gap: 8px; font-family: var(--f-num); font-size: 26px; }
+.ro-sum .c { background: #2d62b0; color: #fff; border-radius: 8px; padding: 2px 10px; min-width: 64px; text-align: center; }
+.ro-sum .m { background: var(--red); color: #fff; border-radius: 8px; padding: 2px 10px; min-width: 64px; text-align: center; }
+.ro-sum .x { color: var(--muted); font-size: 20px; }
+.ro-note { font-size: 12px; color: var(--muted); min-height: 17px; }
+.ro-note.live { color: var(--gold); font-weight: 700; }
+
+/* the bilum: a bag of Chiefs */
+.bilum { position: relative; border: 2px solid var(--gold-deep); border-radius: 14px 14px 34px 34px; padding: 22px 12px 14px; background:
+  repeating-linear-gradient(60deg, transparent 0 11px, rgba(252,209,22,.07) 11px 12px),
+  repeating-linear-gradient(-60deg, transparent 0 11px, rgba(252,209,22,.07) 11px 12px), var(--ground-2); }
+.bilum-label { position: absolute; top: -12px; left: 18px; background: var(--ground); border: 1px solid var(--gold-deep); color: var(--gold); border-radius: 999px; font-family: var(--f-display); font-size: 14px; letter-spacing: .05em; padding: 1px 12px; }
+.bilum-label span { font-family: var(--f-num); font-size: 12px; color: var(--muted); margin-left: 6px; }
+.slots { display: flex; gap: 8px; }
+.slot, .wt { flex: 1 1 0; min-width: 0; max-width: 112px; aspect-ratio: 1 / 1.12; border-radius: 12px; }
+.slot { border: 2px dashed var(--line); }
+.wt { position: relative; border: 2px solid rgba(255,255,255,.18); background: var(--tint, #555); display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 6px 4px 5px; color: #f7f0e3; transition: transform .15s ease, box-shadow .15s ease; }
+.wt .art { width: 84%; max-width: 84px; height: auto; aspect-ratio: 1; color: #f7f0e3; }
+.wt .nm { font-family: var(--f-display); font-size: 12px; line-height: 1.05; text-align: center; letter-spacing: .02em; text-shadow: 0 1px 0 rgba(0,0,0,.35); }
+.wt:hover { transform: translateY(-3px); }
+.wt.on { box-shadow: 0 0 0 3px var(--gold); transform: translateY(-4px); }
+.wt.pop { animation: pop .38s ease; box-shadow: 0 0 0 3px var(--gold), 0 0 22px rgba(252,209,22,.6); }
+.wt-info { margin-top: 10px; min-height: 40px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 14px; }
+.wt-info b { font-family: var(--f-display); font-weight: 400; font-size: 17px; color: var(--gold); }
+.wt-info .hint { color: var(--muted); }
+.sell { background: transparent; border: 1px solid var(--muted); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 800; color: var(--ink); }
+.sell:hover { border-color: var(--red); color: #ff8a97; }
+
+/* hand and stage */
+.stage { min-height: 0; display: flex; justify-content: center; gap: 6px; padding: 4px 0; }
+.stage.has { min-height: calc(var(--cw, 84px) * 1.4 + 12px); }
+.handrow { display: flex; justify-content: center; gap: 6px; padding: 18px 0 6px; min-height: calc(var(--cw, 84px) * 1.4 + 30px); }
+.card { container-type: inline-size; position: relative; flex: 1 1 0; min-width: 0; max-width: 84px; aspect-ratio: 5 / 7; border-radius: 9px; border: 1px solid rgba(0,0,0,.35); background: var(--card); color: var(--card-ink); padding: 0; box-shadow: 0 2px 0 rgba(0,0,0,.35), 0 8px 14px -8px rgba(0,0,0,.7); transition: transform .14s ease, box-shadow .14s ease; }
+.card .cr { position: absolute; left: 7cqw; top: 5cqw; font-family: var(--f-display); font-size: 26cqw; line-height: 1; }
+.card .cs { position: absolute; left: 8cqw; top: 33cqw; width: 18cqw; height: 18cqw; }
+.card .cb { position: absolute; left: 50%; top: 57%; width: 62cqw; height: 62cqw; transform: translate(-50%, -50%); opacity: .95; }
+.card.s0 { color: var(--s-pis); } .card.s1 { color: var(--s-hanta); } .card.s2 { color: var(--s-salim); } .card.s3 { color: var(--s-gaden); }
+.card .cr { color: inherit; }
+.card.sel { transform: translateY(-16px); box-shadow: 0 0 0 3px var(--gold), 0 14px 18px -8px rgba(0,0,0,.8); }
+.card:hover:not(.static) { transform: translateY(-6px); }
+.card.sel:hover { transform: translateY(-16px); }
+.card.static { cursor: default; }
+.card.hit { box-shadow: 0 0 0 3px var(--gold), 0 0 22px rgba(252,209,22,.65); transform: translateY(-8px); }
+.card.pop { animation: pop .38s ease; }
+.card.soaked { filter: grayscale(.9) brightness(.7); }
+.card.soaked::after { content: 'wet'; position: absolute; inset: auto 0 6% 0; text-align: center; font-family: var(--f-num); font-size: 16cqw; color: #1f4d7a; }
+.card.dim { opacity: .55; }
+@keyframes pop { 0% { transform: translateY(-8px) scale(1); } 45% { transform: translateY(-14px) scale(1.12); } 100% { transform: translateY(-8px) scale(1); } }
+.actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; padding-top: 6px; }
+.btn { border: 0; border-radius: 12px; padding: 12px 26px; font-family: var(--f-display); font-size: 19px; letter-spacing: .03em; min-width: 140px; box-shadow: 0 4px 0 rgba(0,0,0,.4); transition: transform .08s ease, filter .15s ease; }
+.btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 rgba(0,0,0,.4); }
+.btn:disabled { filter: grayscale(1) brightness(.55); cursor: not-allowed; }
+.btn.play { background: var(--red); color: #fff; }
+.btn.disc { background: var(--gold); color: #2a1f00; }
+.btn.go { background: var(--leaf); color: #fff; }
+.btn.small { min-width: 0; font-size: 15px; padding: 8px 14px; }
+.sortbtns { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; }
+.sortbtns button { background: var(--ground-2); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-weight: 700; font-size: 12px; color: var(--muted); }
+.sortbtns button.on { color: var(--ink); border-color: var(--muted); }
+
+/* the board: a card table with a deck, a discard pile, a play zone and a fanned hand */
+.felt { position: relative; width: 100%; min-height: 380px; border-radius: 22px; border: 2px solid var(--line); contain: layout;
+  background:
+    repeating-linear-gradient(60deg, transparent 0 13px, rgba(252,209,22,.045) 13px 14px),
+    repeating-linear-gradient(-60deg, transparent 0 13px, rgba(252,209,22,.045) 13px 14px),
+    radial-gradient(120% 95% at 50% 35%, #25392e 0%, #16231b 72%);
+  box-shadow: inset 0 0 0 5px rgba(0,0,0,.28), inset 0 18px 46px rgba(0,0,0,.5), 0 8px 24px -14px rgba(0,0,0,.8); }
+.felt.shake { animation: tableshake .42s ease; }
+@keyframes tableshake { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-4px,2px); } 40% { transform: translate(4px,-2px); } 60% { transform: translate(-3px,-1px); } 80% { transform: translate(2px,1px); } }
+.zone { position: absolute; border: 2px dashed rgba(252,209,22,.22); border-radius: 18px; background: rgba(0,0,0,.14); transition: border-color .3s, background .3s; }
+.zone.live { border-color: rgba(252,209,22,.65); background: rgba(252,209,22,.06); }
+#zlabel { position: absolute; left: 12px; bottom: 5px; font-family: var(--f-display); font-size: 15px; letter-spacing: .04em; color: rgba(244,236,223,.7); white-space: nowrap; }
+.zone.live #zlabel { color: var(--gold); }
+.pile { position: absolute; left: 0; top: 0; width: var(--cw); height: calc(var(--cw) * 1.4); pointer-events: none; transition: opacity .3s; z-index: 1; }
+.pile.empty { opacity: .45; }
+.pile i { position: absolute; inset: 0; border-radius: 9px; border: 1px solid rgba(0,0,0,.55);
+  background: repeating-linear-gradient(60deg, transparent 0 6px, rgba(252,209,22,.38) 6px 7px), repeating-linear-gradient(-60deg, transparent 0 6px, rgba(252,209,22,.38) 6px 7px), #9b0f20;
+  box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.pile i:nth-child(1) { transform: translate(-3px, 3px); filter: brightness(.7); }
+.pile i:nth-child(2) { transform: translate(-1.5px, 1.5px); filter: brightness(.85); }
+.pile.empty i:nth-child(2), .pile.empty i:nth-child(3) { display: none; }
+.pile b { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); font-family: var(--f-num); font-weight: 500; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.cards { position: absolute; inset: 0; }
+.bc { position: absolute; left: 0; top: 0; width: var(--cw); height: calc(var(--cw) * 1.4); padding: 0; margin: 0; border: 0; background: none; color: inherit;
+  transition: transform .42s cubic-bezier(.22,.9,.25,1), opacity .3s ease; touch-action: none; cursor: pointer; will-change: transform; -webkit-tap-highlight-color: transparent; }
+.bc.exiting { transition: transform .55s cubic-bezier(.45,0,.2,1), opacity .25s ease .4s; pointer-events: none; }
+.bc.dragging { cursor: grabbing; }
+.bc .fid, .bc .tilt, .bc .card { width: 100%; height: 100%; }
+.bc .tilt { position: relative; transform: translateY(var(--lift, 0)) perspective(520px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .16s ease-out; }
+.bc:hover:not(.in-zone):not(.dragging):not(.exiting) .tilt { --lift: -7px; }
+.bc .tilt::after { content: ''; position: absolute; inset: 0; border-radius: 9px; pointer-events: none; opacity: var(--sh, 0); transition: opacity .15s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,.55), transparent 55%); mix-blend-mode: soft-light; }
+.bc .card { max-width: none; flex: none; transform: none; box-shadow: 0 2px 0 rgba(0,0,0,.35), 0 10px 14px -8px rgba(0,0,0,.75); }
+.bc:hover .card, .bc.sel .card { transform: none; }
+.bc.sel .card { box-shadow: 0 0 0 3px var(--gold), 0 0 18px rgba(252,209,22,.45), 0 14px 18px -8px rgba(0,0,0,.8); }
+.bc.dragging .card { box-shadow: 0 0 0 2px rgba(255,255,255,.5), 0 22px 26px -10px rgba(0,0,0,.85); }
+.bc.dim .card { opacity: .5; }
+.bc.hit .card { box-shadow: 0 0 0 3px var(--gold), 0 0 26px rgba(252,209,22,.75); }
+.bc:focus-visible { outline: none; }
+.bc:focus-visible .card { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--gold); }
+/* face-down while it is being dealt */
+.bc.fd .card { background: repeating-linear-gradient(60deg, transparent 0 7px, rgba(252,209,22,.4) 7px 8px), repeating-linear-gradient(-60deg, transparent 0 7px, rgba(252,209,22,.4) 7px 8px), #9b0f20; }
+.bc.fd .card > * { visibility: hidden; }
+/* fidgets */
+@keyframes sway { 0%, 100% { transform: rotate(-.8deg); } 50% { transform: rotate(.8deg) translateY(-1px); } }
+@keyframes fidget { 0% { transform: rotate(-2deg) scale(1.04); } 18% { transform: translate(1px,-2px) rotate(1.8deg) scale(1.06); } 36% { transform: translate(-1px,0) rotate(-1.4deg) scale(1.04); }
+  55% { transform: translate(1.5px,-1px) rotate(2.2deg) scale(1.07); } 78% { transform: translate(-1px,-2px) rotate(-1.8deg) scale(1.05); } 100% { transform: rotate(-2deg) scale(1.04); } }
+@keyframes nope { 0%, 100% { transform: translateX(0); } 18% { transform: translateX(-6px) rotate(-4deg); } 40% { transform: translateX(6px) rotate(4deg); } 62% { transform: translateX(-4px) rotate(-2deg); } 82% { transform: translateX(3px); } }
+@keyframes flipx { 0% { transform: scaleX(1); } 50% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+@keyframes bump { 0% { transform: scale(1); } 35% { transform: scale(1.12) rotate(-3deg); } 70% { transform: scale(1.05) rotate(2deg); } 100% { transform: scale(1); } }
+@keyframes popin { 0% { transform: scale(.94); } 45% { transform: scale(1.1); } 100% { transform: scale(1); } }
+.bc:where(:not(.sel):not(.in-zone):not(.dragging):not(.exiting)) .fid { animation: sway var(--sd, 6s) ease-in-out infinite; animation-delay: var(--sdel, 0s); }
+.bc.sel:not(.dragging) .fid { animation: fidget var(--fd, .6s) ease-in-out infinite; animation-delay: var(--fdel, 0s); }
+.bc.flipping .fid { animation: flipx .34s ease-in-out; }
+.bc.nope .fid { animation: nope .4s ease; }
+.bc.hit .fid { animation: bump .5s ease-out; }
+.bc .card.popin { animation: popin .3s ease-out; }
+.felt.rm .bc, .felt.rm .bc * { transition: none !important; animation: none !important; }
+/* floating numbers and speech bubbles */
+#fx { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.float { position: fixed; transform: translate(-50%, 0); font-family: var(--f-num); font-weight: 500; font-size: 20px; white-space: nowrap; opacity: 0; text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 10px rgba(0,0,0,.5); animation: floatup 1.1s ease-out forwards; }
+.float.chips { color: #8fb8ff; } .float.mult { color: #ff8a97; } .float.xmult { color: var(--gold); font-size: 24px; } .float.wet { color: #9fb6c4; font-size: 15px; }
+.float.total { color: var(--gold); font-size: 44px; font-family: var(--f-display); animation-duration: 1.4s; }
+@keyframes floatup { 0% { opacity: 0; margin-top: 8px; } 14% { opacity: 1; } 100% { opacity: 0; margin-top: -46px; } }
+.bubble { position: fixed; transform: translateX(-50%); max-width: 220px; text-align: center; background: var(--ink); color: var(--ground); font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 12px; box-shadow: 0 6px 14px rgba(0,0,0,.5); animation: bubblein 1.5s ease forwards; }
+.bubble::before { content: ''; position: absolute; left: 50%; top: -6px; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--ink); }
+@keyframes bubblein { 0% { opacity: 0; transform: translateX(-50%) translateY(6px) scale(.9); } 12% { opacity: 1; transform: translateX(-50%) scale(1); } 85% { opacity: 1; } 100% { opacity: 0; } }
+.hint-line { text-align: center; font-size: 12px; color: var(--muted); margin-top: -6px; }
+
+/* title, payout, market, end */
+.hero { max-width: 760px; margin: 18px auto 0; display: grid; gap: 18px; justify-items: center; text-align: center; }
+.hero h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(64px, 16vw, 128px); line-height: .9; margin: 0; letter-spacing: .03em; }
+.hero h1 + i { display: block; width: min(420px, 70vw); height: 9px; border-radius: 5px; background: linear-gradient(90deg, var(--red) 0 34%, #000 34% 66%, var(--gold) 66%); box-shadow: 0 0 0 1px var(--line); }
+.hero p.lead { font-size: 18px; max-width: 34em; margin: 0; color: var(--ink); text-wrap: balance; }
+.how { text-align: left; display: grid; gap: 8px; background: var(--ground-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; width: 100%; font-size: 14px; }
+.how b { color: var(--gold); }
+.how h3, .modal h3 { font-family: var(--f-display); font-weight: 400; font-size: 20px; margin: 0; }
+.how ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.suitkey { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
+.suitkey .sk { display: grid; justify-items: center; gap: 1px; width: 74px; padding: 8px 4px 7px; border-radius: 10px; background: var(--card); color: var(--card-ink); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.suitkey .sk svg { width: 30px; height: 30px; }
+.suitkey .sk.s0 { color: var(--s-pis); } .suitkey .sk.s1 { color: var(--s-hanta); } .suitkey .sk.s2 { color: var(--s-salim); } .suitkey .sk.s3 { color: var(--s-gaden); }
+.suitkey .sk b { font-family: var(--f-display); font-size: 17px; line-height: 1.1; color: inherit; }
+.suitkey .sk span { font-size: 11px; color: #5b4f46; }
+.note { font-size: 12px; color: var(--muted); max-width: 40em; text-wrap: pretty; }
+.center-col { max-width: 640px; margin: 14px auto 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; width: 100%; }
+.sheet { background: var(--ground-2); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.sheet h2 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0; line-height: 1.05; }
+.lines { display: grid; gap: 6px; font-family: var(--f-num); font-size: 15px; }
+.lines div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 5px; }
+.lines .tot { color: var(--gold); border-bottom: 0; font-size: 18px; }
+.market { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.item { background: var(--ground); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.item .tile { aspect-ratio: 1.3; border-radius: 10px; display: grid; place-items: center; background: var(--tint, #555); color: #f7f0e3; }
+.item .tile svg { width: 84px; height: 84px; }
+.provline { margin-top: -4px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.prov { font-family: var(--f-num); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 4px; }
+.quip { display: block; color: var(--gold); font-style: italic; font-size: 12px; margin-top: 3px; }
+.wt-info .quip { display: inline; margin-left: 6px; }
+.wt-info .says { display: block; margin: 3px 0 0; color: var(--text); opacity: .85; }
+.item h4 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 18px; line-height: 1.1; }
+.item p { margin: 0; font-size: 13px; color: var(--muted); min-height: 54px; }
+.item .buy { background: var(--gold); color: #2a1f00; border: 0; border-radius: 10px; font-family: var(--f-num); font-weight: 500; font-size: 15px; padding: 8px 10px; box-shadow: 0 3px 0 rgba(0,0,0,.4); }
+.item .buy:disabled { background: var(--ground-3); color: var(--muted); box-shadow: none; cursor: not-allowed; }
+.item.sold { opacity: .4; }
+.market-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* overlay */
+.veil { position: fixed; inset: 0; background: rgba(8,6,5,.72); display: grid; place-items: center; padding: 16px; z-index: 30; }
+.modal { background: var(--ground-2); border: 1px solid var(--muted); border-radius: 16px; padding: 18px; max-width: 560px; width: 100%; max-height: 88vh; overflow: auto; display: grid; gap: 12px; }
+.modal table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.modal th { text-align: left; font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 4px 6px; }
+.modal td { padding: 7px 6px; border-top: 1px solid var(--line); font-family: var(--f-num); font-size: 13px; }
+.modal td:first-child { font-family: var(--f-body); font-weight: 800; }
+.modal td small { display: block; font-family: var(--f-body); font-weight: 500; color: var(--muted); font-size: 11px; }
+.toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--ground); padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 14px; z-index: 40; max-width: calc(100vw - 32px); text-align: center; }
+@media (max-width: 520px) {
+  .btn { min-width: 0; padding: 11px 18px; font-size: 17px; }
+  .slots { gap: 5px; } .bilum { padding: 22px 8px 12px; }
+  .handrow, .stage { gap: 3px; }
+  .wt .nm { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- suits, 32 x 32 -->
+    <!-- Chief portraits are added by chiefs.js -->
+    <symbol id="suit-pis" viewBox="0 0 32 32"><path fill="currentColor" d="M2 16C6 9 14 7 20 11L29 5V27L20 21C14 25 6 23 2 16z"/><circle cx="8.800" cy="14.500" r="1.600" fill="var(--card)"/><path d="M14 11.500c2.200 2.800 2.200 6.200 0 9M18 12.800c1.200 1.800 1.200 4.600 0 6.400" fill="none" stroke="var(--card)" stroke-width="1.400" stroke-linecap="round" opacity=".75"/></symbol>
+    <symbol id="suit-hanta" viewBox="0 0 32 32"><g transform="rotate(40 16 16)"><path fill="currentColor" d="M16 0.500c6 4.800 6.400 10.200 0 15.500-6.400-5.300-6-10.700 0-15.500z"/><rect x="14.700" y="14" width="2.600" height="17" rx="1.300" fill="currentColor"/><path d="M16 4.500v9" stroke="var(--card)" stroke-width="1.300" opacity=".7"/><path d="M11 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 31.500l-4-4M16 31.500l4-4M16 27.500l-3.200-3.400M16 27.500l3.200-3.400" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" fill="none"/></g></symbol>
+    <symbol id="suit-salim" viewBox="0 0 32 32"><path d="M9.500 12C9.500 2.500 22.500 2.500 22.500 12" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round"/><path fill="currentColor" d="M4.500 12h23c0 10-4.500 17-11.500 17S4.500 22 4.500 12z"/><path d="M9 14.500l7.500 12.500M14 13.500l7.500 12.500M23 14.500l-7.500 12.500M18 13.500l-7.500 12.500" fill="none" stroke="var(--card)" stroke-width="1.200" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="suit-gaden" viewBox="0 0 32 32"><path fill="currentColor" d="M16 9C13 3.500 3.500 5 3.500 13.500 3.500 21 11.500 27 16 30.500 20.500 27 28.500 21 28.500 13.500 28.500 5 19 3.500 16 9z"/><path d="M16 9.500v16M16 15l-6.500-3.500M16 19.500l-7.500-2.500M16 15l6.500-3.500M16 19.500l7.500-2.500" fill="none" stroke="var(--card)" stroke-width="1.300" stroke-linecap="round" opacity=".75"/></symbol>
+    <symbol id="w-bilum" viewBox="0 0 48 48"><path fill="currentColor" d="M9 18h30l4 23H5z"/><path d="M15 18c0-13 18-13 18 0" fill="none" stroke="currentColor" stroke-width="3.200"/><path d="M12 24l7 7-7 7M20 24l7 7-7 7M28 24l7 7-7 7" fill="none" stroke="var(--ground)" stroke-width="1.600"/></symbol>
+    <symbol id="w-stori" viewBox="0 0 48 48"><path fill="currentColor" d="M4 9c8-2 14-1 20 3v28c-6-4-12-5-20-3zM44 9c-8-2-14-1-20 3v28c6-4 12-5 20-3z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app"></div>
+<div id="layer"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   MAMAI game logic. No DOM in here, so it can be run and tested in Node.
+------------------------------------------------------------------- */
+const SUITS = [
+  { id: 'pis',   name: 'Pis',   en: 'Fisher' },
+  { id: 'hanta', name: 'Hanta', en: 'Hunter' },
+  { id: 'salim', name: 'Salim', en: 'Seller' },
+  { id: 'gaden', name: 'Gaden', en: 'Gardener' },
+];
+const RANK_LABEL = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
+const rankLabel = r => RANK_LABEL[r] || String(r);
+const chipVal = r => (r === 14 ? 11 : r >= 10 ? 10 : r);
+
+/* Poker hands. chips x mult, plus what each level adds. tp = Tok Pisin flavour name. */
+const HANDS = {
+  sf:       { name: 'Straight Flush',  tp: 'Rot Kala',      chips: 100, mult: 8, lc: 40, lm: 4 },
+  four:     { name: 'Four of a Kind',  tp: 'Foapela',       chips: 60,  mult: 7, lc: 30, lm: 3 },
+  fh:       { name: 'Full House',      tp: 'Haus Pulap',    chips: 40,  mult: 4, lc: 25, lm: 2 },
+  flush:    { name: 'Flush',           tp: 'Wanpela Kala',  chips: 35,  mult: 4, lc: 15, lm: 2 },
+  straight: { name: 'Straight',        tp: 'Rot',           chips: 30,  mult: 4, lc: 30, lm: 3 },
+  three:    { name: 'Three of a Kind', tp: 'Tripela',       chips: 30,  mult: 3, lc: 20, lm: 2 },
+  twopair:  { name: 'Two Pair',        tp: 'Tupela Tupela', chips: 20,  mult: 2, lc: 20, lm: 1 },
+  pair:     { name: 'Pair',            tp: 'Tupela',        chips: 10,  mult: 2, lc: 15, lm: 1 },
+  high:     { name: 'High Card',       tp: 'Wanpela',       chips: 5,   mult: 1, lc: 10, lm: 1 },
+};
+const HAND_ORDER = ['sf', 'four', 'fh', 'flush', 'straight', 'three', 'twopair', 'pair', 'high'];
+
+function handStats(type, level) {
+  const h = HANDS[type];
+  return { chips: h.chips + h.lc * (level - 1), mult: h.mult + h.lm * (level - 1) };
+}
+
+function makeDeck() {
+  const d = [];
+  for (let s = 0; s < 4; s++) for (let r = 2; r <= 14; r++) d.push({ id: s * 20 + r, rank: r, suit: s });
+  return d;
+}
+function shuffle(a) {
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* Work out what a set of 1 to 5 cards is, and which of them score. */
+function evaluate(cs) {
+  const n = cs.length;
+  const counts = {};
+  cs.forEach(c => { counts[c.rank] = (counts[c.rank] || 0) + 1; });
+  const groups = Object.entries(counts).map(([r, k]) => ({ r: +r, k })).sort((a, b) => b.k - a.k || b.r - a.r);
+  const flush = n === 5 && cs.every(c => c.suit === cs[0].suit);
+  const ranks = [...new Set(cs.map(c => c.rank))].sort((a, b) => a - b);
+  let straight = false;
+  if (n === 5 && ranks.length === 5) {
+    if (ranks[4] - ranks[0] === 4) straight = true;
+    else if (ranks.join() === '2,3,4,5,14') straight = true; // ace low
+  }
+  const of = r => cs.filter(c => c.rank === r);
+  if (straight && flush) return { type: 'sf', scoring: cs };
+  if (groups[0].k === 4) return { type: 'four', scoring: of(groups[0].r) };
+  if (groups[0].k === 3 && groups[1] && groups[1].k === 2) return { type: 'fh', scoring: cs };
+  if (flush) return { type: 'flush', scoring: cs };
+  if (straight) return { type: 'straight', scoring: cs };
+  if (groups[0].k === 3) return { type: 'three', scoring: of(groups[0].r) };
+  if (groups[0].k === 2 && groups[1] && groups[1].k === 2) return { type: 'twopair', scoring: [...of(groups[0].r), ...of(groups[1].r)] };
+  if (groups[0].k === 2) return { type: 'pair', scoring: of(groups[0].r) };
+  const top = cs.reduce((a, b) => (b.rank > a.rank ? b : a));
+  return { type: 'high', scoring: [top] };
+}
+
+/* The Chiefs: loud, proud and a little ridiculous (the jokers of this game).
+   Each is a comic take on the "big man", and wears the icon of one province.
+   Internally still called WANTOK.  Every Chief has two powers.
+   card(c, x)  runs for each scoring card.   hand(x)  runs once per hand.
+   passive: handSize, hands, discards, interestCap, discardPay, spareBonus.   payout: money each round.
+   Effects: c = +chips, m = +mult, x = xmult.  x also carries S, type, played, scoring. */
+const PAIRISH = ['pair', 'twopair', 'three', 'fh', 'four'];
+const mix = (...es) => {
+  const o = {};
+  for (const e of es) if (e) { if (e.c) o.c = (o.c || 0) + e.c; if (e.m) o.m = (o.m || 0) + e.m; if (e.x) o.x = (o.x || 1) * e.x; }
+  return Object.keys(o).length ? o : null;
+};
+const sumPassive = (S, key) => S.wantok.reduce((n, id) => n + ((WANTOK[id].passive && WANTOK[id].passive[key]) || 0), 0);
+const isFace = r => r >= 11 && r <= 13;
+const firstHand = S => S.handsLeft === derived(S).hands;
+const PIS = 0, HANTA = 1, SALIM = 2, GADEN = 3;
+
+const WANTOK = {
+  kundu:    { name: 'Bikmaus',     cost: 4, tint: '#8a3b1d', art: 'kundu',
+              text: '+4 Mult. Play a single card for +30 Chips.',
+              quip: 'Talks louder than the drum.',
+              shouts: ['The drum is jealous of me!', 'This is my quiet voice.', 'Even the crocodile stops to listen.'],
+              hand: x => mix({ m: 4 }, x.played.length === 1 ? { c: 30 } : null) },
+  kumul:    { name: 'Kumul',       cost: 5, tint: '#b8860b', art: 'kumul',
+              text: 'Each scored Ace gives +6 Mult. Each scored J, Q or K gives +10 Chips.',
+              quip: '{His} feathers need their own seat.',
+              shouts: ['Mind the feathers!', 'Do not stand behind me. I am wide.', 'This is my small headdress.'],
+              card: c => (c.rank === 14 ? { m: 6 } : isFace(c.rank) ? { c: 10 } : null) },
+  kokonas:  { name: 'Kokonas',     cost: 6, tint: '#2c7a4b', art: 'kokonas',
+              text: 'Each scored Gaden card gives +3 Mult. Earn $1 at the end of every round.',
+              quip: 'Sits in the shade and takes the credit.',
+              shouts: ['I planted that. In my head.', 'Shade is a form of leadership.', 'The garden grows by itself. I supervise.'],
+              card: c => (c.suit === GADEN ? { m: 3 } : null), payout: 1 },
+  famili:   { name: 'Famili',      cost: 5, tint: '#a3283c', art: 'famili',
+              text: '+8 Mult if the hand holds a Pair or better of a kind. +8 Chips for every other Chief in your bilum.',
+              quip: 'Brought all fourteen cousins.',
+              shouts: ['Cousins, line up!', 'I have a cousin for that.', 'Everyone here is related to me.'],
+              hand: x => mix(PAIRISH.includes(x.type) ? { m: 8 } : null, { c: 8 * (x.S.wantok.length - 1) }) },
+  mumu:     { name: 'Ston Hot',    cost: 7, tint: '#6b4a2b', art: 'mumu',
+              text: 'Flush and Full House score x2 Mult. Straights get +30 Chips.',
+              quip: 'Guards the stones. Shares nothing.',
+              shouts: ['Hands off the stones!', 'It is not done. It is never done.', 'Nobody opens the mumu until I say.'],
+              hand: x => (x.type === 'flush' || x.type === 'fh' ? { x: 2 } : x.type === 'straight' ? { c: 30 } : null) },
+  singsing: { name: 'Singsing',    cost: 5, tint: '#7a3d8c', art: 'singsing',
+              text: '+60 Chips when you play 5 cards. Earn $1 every time you discard.',
+              quip: 'Rehearsed for three days. Will perform for three more.',
+              shouts: ['Again from the top!', 'The feathers are warming up.', 'Wait, I have a second verse.'],
+              hand: x => (x.played.length === 5 ? { c: 60 } : null), passive: { discardPay: 1 } },
+  kaukau:   { name: 'Kaukau',      cost: 4, tint: '#8a5a2b', art: 'kaukau',
+              text: '+1 Chip for every card left in the draw pile. Each scored 2, 3, 4 or 5 gives +2 Mult.',
+              quip: 'Has loud opinions about sweet potato.',
+              shouts: ['Kaukau is not a side dish!', 'My grandfather ate kaukau. Respect.', 'Smell that? That is leadership.'],
+              hand: x => ({ c: x.S.deck.length }), card: c => (c.rank <= 5 ? { m: 2 } : null) },
+  saksak:   { name: 'Saksak',      cost: 5, tint: '#4d6a73', art: 'saksak',
+              text: '+20 Chips for every discard you have left. Spare hands pay an extra $1 each at the end of a round.',
+              quip: 'Counts every discard like a miser counts shells.',
+              shouts: ['Keep the discards. Keep everything.', 'Never throw away a card you can sulk over.', 'I will save it for a feast. Another feast.'],
+              hand: x => (x.S.discardsLeft > 0 ? { c: 20 * x.S.discardsLeft } : null), passive: { spareBonus: 1 } },
+  tackle:   { name: 'Sixth Tackle', cost: 6, tint: '#2f5d8a', art: 'tackle',
+              text: 'Your last hand of a round scores x2 Mult. A lone High Card gets +25 Chips.',
+              quip: 'Only wakes up in the last minute.',
+              shouts: ['Now it is my minute!', 'I was only stretching until now.', 'Referee, I would like to speak.'],
+              hand: x => mix(x.S.handsLeft === 1 ? { x: 2 } : null, x.type === 'high' ? { c: 25 } : null) },
+  lakatoi:  { name: 'Lakatoi',     cost: 7, tint: '#1f6f78', art: 'lakatoi',
+              text: '+1 hand size. Earn $1 at the end of every round.',
+              quip: '{His} boat always has room for one more card.',
+              shouts: ['Room for one more!', 'The sea is a road. I drive slowly.', 'The cargo is fine. The cargo is always fine.'],
+              passive: { handSize: 1 }, payout: 1 },
+  kopi:     { name: 'Kopi',        cost: 7, tint: '#5a3a28', art: 'kopi',
+              text: '+1 Hand every round. With 3 or more hands left, +20 Chips.',
+              quip: 'Cup number nine. Hands are shaking, in a good way.',
+              shouts: ['One more cup and I will explain everything.', 'I am not shaking. The world is.', 'Cup number ten. I feel great.'],
+              passive: { hands: 1 }, hand: x => (x.S.handsLeft >= 3 ? { c: 20 } : null) },
+  toksave:  { name: 'Tok Save',    cost: 5, tint: '#c47a12', art: 'toksave',
+              text: '+1 Discard every round. The interest cap rises from $5 to $8.',
+              quip: 'Knows everything. Will tell you twice.',
+              shouts: ['I already knew that.', 'As I told you earlier. And before.', 'Let me explain, slowly, three times.'],
+              passive: { discards: 1, interestCap: 3 } },
+  kina:     { name: 'Kina',        cost: 5, tint: '#9a7b2f', art: 'kina',
+              text: 'Earn $3 at the end of every round. Each scored Salim card gives +15 Chips.',
+              quip: 'Charges a small fee. Always small.',
+              shouts: ['A small fee. Very small.', 'Shells add up, my friend.', 'I accept kina, shells, and respect.'],
+              payout: 3, card: c => (c.suit === SALIM ? { c: 15 } : null) },
+  // the nine provinces added later
+  panpaip:  { name: 'Panpaip',     cost: 6, tint: '#a0522d', art: 'panpaip',
+              text: 'Straights score +8 Mult. Every scored card gives +1 Mult.',
+              quip: 'Plays one tune, in steps, all day.',
+              shouts: ['Listen: the pipes are in order.', 'Small pipe, big pipe, big feelings.', 'One tune. I only need one tune.'],
+              hand: x => (x.type === 'straight' || x.type === 'sf' ? { m: 8 } : null), card: () => ({ m: 1 }) },
+  sakkol:   { name: 'Sak Kol',     cost: 5, tint: '#4a7d9b', art: 'sakkol',
+              text: 'Each scored Pis card gives +15 Chips. Play 3 cards or fewer for +5 Mult.',
+              quip: 'Whistles at fish. The fish do not know what to do.',
+              shouts: ['Come, fish, come!', 'I called a shark once. It apologised.', 'The fish know my voice. They ignore it.'],
+              card: c => (c.suit === PIS ? { c: 15 } : null), hand: x => (x.played.length <= 3 ? { m: 5 } : null) },
+  riif:     { name: 'Riif',        cost: 5, tint: '#2a8f9d', art: 'riif',
+              text: '+2 Chips for every card in the discard pile. A Flush gets +25 Chips.',
+              quip: 'Slow, colourful, and very protective of the fish.',
+              shouts: ['Everything grows slowly. I am not slow.', 'The fish have rights too.', 'Colour is a lifestyle.'],
+              hand: x => mix({ c: 2 * x.S.discard.length }, x.type === 'flush' || x.type === 'sf' ? { c: 25 } : null) },
+  kanu:     { name: 'Kanu',        cost: 6, tint: '#5a7d3a', art: 'kanu',
+              text: '+1 Mult for every round you have reached. Play 4 or more cards for +20 Chips.',
+              quip: 'The river is long. So is {his} story.',
+              shouts: ['The river told me a story.', 'We are almost there. We are not almost there.', 'Paddle, paddle, the cards will come.'],
+              hand: x => mix({ m: x.S.round }, x.played.length >= 4 ? { c: 20 } : null) },
+  tapa:     { name: 'Tapa',        cost: 5, tint: '#b5651d', art: 'tapa',
+              text: 'Pair and Two Pair get +20 Chips. Each scored 7 gives +7 Mult.',
+              quip: 'Everything {he} wears matches. Everything.',
+              shouts: ['Notice how my hat matches my belt.', 'Pattern is a personality.', 'Everything I own has a twin.'],
+              hand: x => (x.type === 'pair' || x.type === 'twopair' ? { c: 20 } : null), card: c => (c.rank === 7 ? { m: 7 } : null) },
+  muruk:    { name: 'Muruk',       cost: 6, tint: '#3d3d5c', art: 'muruk',
+              text: 'Each scored Hanta card gives +4 Mult. Three of a Kind gets +8 Mult.',
+              quip: 'Kicks first. Asks later. Is a bird.',
+              shouts: ['I do not run, I travel quickly.', 'That was a warning kick.', 'I am a bird and I am furious.'],
+              card: c => (c.suit === HANTA ? { m: 4 } : null), hand: x => (x.type === 'three' ? { m: 8 } : null) },
+  trikangaru: { name: 'Tri Kangaru', cost: 8, tint: '#8a4a3a', art: 'trikangaru',
+              text: '+1 Mult for every card still in your hand. +1 hand size.',
+              quip: 'Hangs around. Is paid for it.',
+              shouts: ['Hanging on is a skill.', 'I did not fall. I descended.', 'Nobody can see me up here.'],
+              hand: x => ({ m: Math.max(0, x.S.hand.length - x.played.length) }), passive: { handSize: 1 } },
+  karkar:   { name: 'Karkar',      cost: 5, tint: '#c4531a', art: 'karkar',
+              text: 'Your first hand each round gets +40 Chips. Two Pair gets +6 Mult.',
+              quip: 'Rumbles all morning. Erupts at the right time.',
+              shouts: ['Do not mind the smoke.', 'I am only rumbling, so far.', 'It is under control. Mostly.'],
+              hand: x => mix(firstHand(x.S) ? { c: 40 } : null, x.type === 'twopair' ? { m: 6 } : null) },
+  wev:      { name: 'Wev',         cost: 7, tint: '#2a8fbd', art: 'wev',
+              text: '+2 Mult for every hand you already played this round. +1 Discard every round.',
+              quip: 'Surfs the table. Nobody asked him to.',
+              shouts: ['Catch the wave!', 'Big set coming. Big, big set.', 'Surf is up. The table is not water.'],
+              hand: x => { const n = derived(x.S).hands - x.S.handsLeft; return n > 0 ? { m: 2 * n } : null; }, passive: { discards: 1 } },
+};
+
+/* Each Chief wears the icon of one province, so all 22 are here. Comic, affectionate, and still to be
+   checked with people from those provinces. Some items are ceremonial, so the portraits stay light. */
+const PROVINCE = {
+  kundu:    { name: 'East Sepik',        icon: 'the Sepik crocodile' },
+  kumul:    { name: 'Western Highlands', icon: 'bird of paradise plumes' },
+  kokonas:  { name: 'Manus',             icon: 'palms and the sea turtle' },
+  famili:   { name: 'Hela',              icon: 'the Huli wig' },
+  mumu:     { name: 'Simbu',             icon: 'Mount Wilhelm' },
+  singsing: { name: 'Enga',              icon: 'the Enga wig and the Sing-sing' },
+  kaukau:   { name: 'Eastern Highlands', icon: 'the Asaro mudman mask' },
+  saksak:   { name: 'Gulf',              icon: 'the painted hevehe mask' },
+  tackle:   { name: 'Port Moresby',      icon: 'the Parliament gable and rugby league' },
+  lakatoi:  { name: 'Central',           icon: 'the Hiri trade canoe' },
+  kopi:     { name: 'Jiwaka',            icon: 'coffee cherries' },
+  toksave:  { name: 'Milne Bay',         icon: 'the Kula shells' },
+  kina:     { name: 'East New Britain',  icon: 'tabu shell money' },
+  panpaip:  { name: 'Bougainville',      icon: 'panpipes and the Buka basket' },
+  sakkol:   { name: 'New Ireland',       icon: 'the shark callers' },
+  riif:     { name: 'West New Britain',  icon: 'the Kimbe Bay reef' },
+  kanu:     { name: 'Western',           icon: 'the river canoe' },
+  tapa:     { name: 'Oro',               icon: 'tapa cloth' },
+  muruk:    { name: 'Southern Highlands', icon: 'the cassowary' },
+  trikangaru: { name: 'Morobe',          icon: 'the Huon tree kangaroo' },
+  karkar:   { name: 'Madang',            icon: 'Karkar volcano' },
+  wev:      { name: 'West Sepik',        icon: 'the Vanimo surf' },
+};
+for (const id of Object.keys(PROVINCE)) { WANTOK[id].prov = PROVINCE[id].name; WANTOK[id].icon = PROVINCE[id].icon; }
+/* Lepei is the starter Chief. No powers, no sale value. It only fills a seat, so it never turns up in the market. */
+WANTOK.lepei = { name: 'Lepei', cost: 0, tint: '#6f6a64', art: 'lepei', prov: 'the village', icon: 'an empty seat', starter: true,
+  text: 'Does nothing and sells for nothing. It just takes up a seat.',
+  quip: '{He} came to the market and sat down.',
+  shouts: ['Zzz. Is it my turn?', 'I am supporting the seat.', 'Nobody asked me, and I like it that way.'] };
+const STARTER = 'lepei';
+const WANTOK_IDS = Object.keys(WANTOK).filter(id => !WANTOK[id].starter);
+
+/* Every Chief can turn up as a man or a meri (woman). It is rolled when the Chief shows up in the market
+   and stays with them in your bilum. The powers are the same either way. */
+const PRON = { m: { he: 'he', his: 'his', He: 'He', His: 'His' }, f: { he: 'she', his: 'her', He: 'She', His: 'Her' } };
+const quipFor = (w, g) => (w.quip || '').replace(/\{(\w+)\}/g, (_, k) => PRON[g === 'f' ? 'f' : 'm'][k]);
+const genderOf = (S, id) => (S.gender && S.gender[id]) || 'm';
+const rollGender = () => (Math.random() < 0.5 ? 'f' : 'm');
+
+/* Rounds. A twist makes one round harder. */
+const TARGETS = [300, 500, 870, 1500, 2550, 4300, 7000, 11000];
+const TWISTS = {
+  3: { id: 'rain', name: 'Taim Ren',    en: 'Rainy season', text: 'Hanta cards are soaked, and hunters stay home. They score nothing.', debuff: 1 },
+  6: { id: 'wind', name: 'Bikpela Win', en: 'Big wind',     text: 'One less hand this round.', hands: -1 },
+  8: { id: 'last', name: 'Las Taim',    en: 'The last feast', text: 'No discards. Make every hand count.', discards: -99 },
+};
+const MAX_ROUND = TARGETS.length;
+
+function derived(S) {
+  let handSize = 8, hands = 4, discards = 3;
+  for (const id of S.wantok) {
+    const p = WANTOK[id].passive;
+    if (p) { handSize += p.handSize || 0; hands += p.hands || 0; discards += p.discards || 0; }
+  }
+  const tw = S.twist;
+  if (tw) { hands += tw.hands || 0; discards += tw.discards || 0; }
+  return { handSize, hands: Math.max(1, hands), discards: Math.max(0, discards) };
+}
+
+/* Score a played set. Returns every step, so the screen can tick through them. */
+function computeScore(played, S) {
+  const ev = evaluate(played);
+  const level = S.levels[ev.type] || 1;
+  const hs = handStats(ev.type, level);
+  let chips = hs.chips, mult = hs.mult;
+  const steps = [{ k: 'base', chips, mult, label: HANDS[ev.type].name, level }];
+  const tw = S.twist;
+  const isDebuffed = c => tw && tw.debuff !== undefined && c.suit === tw.debuff;
+  const scoringIds = new Set(ev.scoring.map(c => c.id));
+  const apply = (e, base) => {
+    if (e.c) chips += e.c;
+    if (e.m) mult += e.m;
+    if (e.x) mult *= e.x;
+    steps.push({ ...base, ...e, chips, mult });
+  };
+  for (const c of played) {
+    if (!scoringIds.has(c.id)) continue;
+    if (isDebuffed(c)) { steps.push({ k: 'card', id: c.id, debuffed: true, chips, mult }); continue; }
+    const cv = chipVal(c.rank);
+    chips += cv;
+    steps.push({ k: 'card', id: c.id, c: cv, chips, mult });
+    for (const w of S.wantok) {
+      const d = WANTOK[w].card && WANTOK[w].card(c, { S, type: ev.type, played, scoring: ev.scoring });
+      if (d) apply(d, { k: 'wantok', id: w, cardId: c.id });
+    }
+  }
+  for (const w of S.wantok) {
+    const d = WANTOK[w].hand && WANTOK[w].hand({ S, type: ev.type, played, scoring: ev.scoring });
+    if (d) apply(d, { k: 'wantok', id: w });
+  }
+  return { type: ev.type, level, scoring: ev.scoring, steps, chips, mult, total: Math.floor(chips * mult) };
+}
+
+/* Quick preview with no Wantok, for the readout under the hand. */
+function previewScore(played, S) {
+  const ev = evaluate(played);
+  const hs = handStats(ev.type, S.levels[ev.type] || 1);
+  const tw = S.twist;
+  let chips = hs.chips;
+  for (const c of ev.scoring) if (!(tw && tw.debuff !== undefined && c.suit === tw.debuff)) chips += chipVal(c.rank);
+  return { type: ev.type, chips, mult: hs.mult };
+}
+
+/* ---- game flow ---- */
+function newGame() {
+  return {
+    phase: 'play', round: 1, kina: 4, wantok: [STARTER], gender: { [STARTER]: rollGender() }, slots: 5, levels: {},
+    deck: [], hand: [], discard: [], sel: new Set(), handsLeft: 0, discardsLeft: 0,
+    score: 0, twist: null, shop: null, last: null, sort: 'rank', payout: null, stats: { handsPlayed: 0, bestHand: 0 },
+  };
+}
+function sortHand(S) {
+  if (S.sort === 'manual') return;
+  S.hand.sort(S.sort === 'suit' ? (a, b) => a.suit - b.suit || b.rank - a.rank : (a, b) => b.rank - a.rank || a.suit - b.suit);
+}
+function drawUp(S) {
+  const d = derived(S);
+  while (S.hand.length < d.handSize && S.deck.length) S.hand.push(S.deck.pop());
+  sortHand(S);
+}
+function startRound(S) {
+  S.twist = TWISTS[S.round] || null;
+  const d = derived(S);
+  S.deck = shuffle(makeDeck());
+  S.hand = []; S.discard = []; S.sel = new Set();
+  S.handsLeft = d.hands; S.discardsLeft = d.discards; S.score = 0; S.last = null;
+  S.phase = 'play';
+  drawUp(S);
+}
+function playHand(S) {
+  const played = S.hand.filter(c => S.sel.has(c.id));
+  if (!played.length || played.length > 5 || S.handsLeft < 1) return null;
+  const res = computeScore(played, S);
+  return { played, res };
+}
+function commitHand(S, played, res) {
+  S.hand = S.hand.filter(c => !S.sel.has(c.id));
+  S.discard.push(...played);
+  S.sel = new Set();
+  S.score += res.total;
+  S.handsLeft -= 1;
+  S.stats.handsPlayed += 1;
+  S.stats.bestHand = Math.max(S.stats.bestHand, res.total);
+  S.last = { type: res.type, total: res.total };
+  drawUp(S);
+  if (S.score >= TARGETS[S.round - 1]) return 'won';
+  if (S.handsLeft < 1 || !S.hand.length) return 'lost';
+  return 'continue';
+}
+function discardSel(S) {
+  if (S.discardsLeft < 1 || !S.sel.size) return false;
+  S.discard.push(...S.hand.filter(c => S.sel.has(c.id)));
+  S.hand = S.hand.filter(c => !S.sel.has(c.id));
+  S.sel = new Set();
+  S.discardsLeft -= 1;
+  S.lastDiscardPay = sumPassive(S, 'discardPay');
+  S.kina += S.lastDiscardPay;
+  drawUp(S);
+  return true;
+}
+function roundPayout(S) {
+  const base = 3 + Math.ceil(S.round / 2);
+  const spare = S.handsLeft * (1 + sumPassive(S, 'spareBonus'));
+  const interest = Math.min(5 + sumPassive(S, 'interestCap'), Math.floor(S.kina / 5));
+  const shell = S.wantok.reduce((n, id) => n + (WANTOK[id].payout || 0), 0);
+  return { base, spare, interest, shell, total: base + spare + interest + shell };
+}
+
+/* ---- market ---- */
+const SHOP_WANTOK = 3;
+function genShop(S) {
+  const owned = new Set(S.wantok);
+  const pool = shuffle(WANTOK_IDS.filter(id => !owned.has(id)));
+  const items = pool.slice(0, SHOP_WANTOK).map(id => ({ kind: 'wantok', id, cost: WANTOK[id].cost, g: rollGender() }));
+  const type = HAND_ORDER[Math.floor(Math.random() * HAND_ORDER.length)];
+  items.push({ kind: 'stori', type, cost: 3 });
+  if (S.slots < 7 && Math.random() < 0.4) items.push({ kind: 'bilum', cost: 8 });
+  return items;
+}
+function sellPrice(id) { return Math.floor(WANTOK[id].cost / 2); }
+function canBuy(S, item) {
+  if (item.sold || S.kina < item.cost) return false;
+  if (item.kind === 'wantok' && S.wantok.length >= S.slots) return false;
+  return true;
+}
+function buy(S, item) {
+  if (!canBuy(S, item)) return false;
+  S.kina -= item.cost;
+  item.sold = true;
+  if (item.kind === 'wantok') { S.wantok.push(item.id); S.gender = S.gender || {}; S.gender[item.id] = item.g === 'f' ? 'f' : 'm'; }
+  else if (item.kind === 'stori') S.levels[item.type] = (S.levels[item.type] || 1) + 1;
+  else if (item.kind === 'bilum') S.slots += 1;
+  return true;
+}
+
+
+/* ------------------------------------------------------------------
+   CHIEF portraits. One comic face, many hats. Every chief is a gentle
+   caricature of the "big man": loud, proud, a little ridiculous, and
+   always the hero of his own story. 48 x 48, drawn on a coloured tile.
+------------------------------------------------------------------- */
+const INK = '#1b1210';
+const SKINS = {
+  a: ['#9a6340', '#7a4a2e'], b: ['#b27a4f', '#92603b'], c: ['#7a4a30', '#5d3622'],
+  d: ['#c08a5c', '#a06f48'], e: ['#80513a', '#613b28'],
+};
+const fan = (cols, len, rx, spread, cy = 16) => cols.map((col, i) => {
+  const a = cols.length === 1 ? 0 : -spread + i * (2 * spread / (cols.length - 1));
+  return `<ellipse cx="24" cy="${cy - len}" rx="${rx}" ry="${len}" transform="rotate(${a.toFixed(1)} 24 ${cy})" fill="${col}"/>`;
+}).join('');
+const band = col => `<path d="M11.500 16c3.500-4 21.500-4 25 0v3c-3.500-3.200-21.500-3.200-25 0z" fill="${col}"/><g fill="#f7f0e3"><circle cx="17" cy="16.800" r=".9"/><circle cx="24" cy="16.100" r=".9"/><circle cx="31" cy="16.800" r=".9"/></g>`;
+
+const EYES = {
+  dot:    () => `<ellipse cx="19" cy="26" rx="3" ry="3.300" fill="#fff"/><ellipse cx="29" cy="26" rx="3" ry="3.300" fill="#fff"/><circle cx="19.500" cy="26.500" r="1.500" fill="${INK}"/><circle cx="28.500" cy="26.500" r="1.500" fill="${INK}"/>`,
+  side:   () => `<ellipse cx="19" cy="26" rx="3.200" ry="3.500" fill="#fff"/><ellipse cx="29" cy="26" rx="3.200" ry="3.500" fill="#fff"/><circle cx="17.800" cy="26.400" r="1.600" fill="${INK}"/><circle cx="27.800" cy="26.400" r="1.600" fill="${INK}"/>`,
+  happy:  () => `<path d="M15.500 27.500q3.500-5 7 0M25.500 27.500q3.500-5 7 0" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`,
+  squint: () => `<path d="M15.500 26.500h7M25.500 26.500h7" stroke="${INK}" stroke-width="2.200" stroke-linecap="round"/><circle cx="19" cy="26.800" r="1" fill="${INK}"/><circle cx="29" cy="26.800" r="1" fill="${INK}"/>`,
+  jitter: () => `<ellipse cx="19" cy="26" rx="3.700" ry="4.200" fill="#fff"/><ellipse cx="29" cy="26" rx="3.700" ry="4.200" fill="#fff"/><circle cx="19" cy="26" r=".9" fill="${INK}"/><circle cx="29" cy="26" r=".9" fill="${INK}"/><path d="M38 17.500c1.500 2 .5 3.500-.5 4-1-.5-1.500-2 .5-4z" fill="#8fd3ff"/>`,
+  coin:   () => `<circle cx="19" cy="26" r="3.900" fill="#f2b632" stroke="#a8741a" stroke-width="1"/><circle cx="29" cy="26" r="3.900" fill="#f2b632" stroke="#a8741a" stroke-width="1"/><rect x="18.200" y="23.500" width="1.600" height="5" rx=".8" fill="#a8741a"/><rect x="28.200" y="23.500" width="1.600" height="5" rx=".8" fill="#a8741a"/>`,
+  shades: () => `<path d="M13.500 23.500h21v2.200c0 3-2 4.500-4.500 4.500s-4.500-1.500-4.500-4.200h-3c0 2.700-2 4.200-4.500 4.200s-4.500-1.500-4.500-4.500z" fill="${INK}"/><path d="M16 25l3-1.200M26 25l3-1.200" stroke="#9fb6c4" stroke-width="1.200" stroke-linecap="round"/>`,
+  glasses: () => `<circle cx="19" cy="26" r="4.300" fill="#fff" stroke="${INK}" stroke-width="1.300"/><circle cx="29" cy="26" r="4.300" fill="#fff" stroke="${INK}" stroke-width="1.300"/><path d="M23.300 25.500h1.400" stroke="${INK}" stroke-width="1.300"/><circle cx="19.800" cy="26" r="1.500" fill="${INK}"/><circle cx="29.800" cy="26" r="1.500" fill="${INK}"/>`,
+};
+const BROWS = {
+  arch:  () => `<path d="M14.500 21.500q4.500-4.500 9-1.200M24.500 20.300q4.500-3.300 9 1.200" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`,
+  angry: () => `<path d="M14.500 20l9 3.200M33.500 20l-9 3.200" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`,
+  worry: () => `<path d="M14.500 23l9-3.500M33.500 23l-9-3.500" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`,
+  flat:  () => `<path d="M14.500 21.500h9M24.500 21.500h9" stroke="${INK}" stroke-width="3.200" stroke-linecap="round"/>`,
+  smug:  () => `<path d="M14.500 20.500q4.500-4 9-.5M24.500 22h9" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`,
+};
+const MOUTHS = {
+  grin:   () => `<path d="M16 33c1.500 7 14.500 7 16 0z" fill="#3a1410"/><path d="M17 33.300h14l-.7 2h-12.600z" fill="#fff"/><path d="M19.500 38c3 1.500 6 1.500 9 0" fill="none" stroke="#d4574a" stroke-width="1.500" stroke-linecap="round"/>`,
+  open:   () => `<ellipse cx="24" cy="35.500" rx="6" ry="5.200" fill="#3a1410"/><ellipse cx="24" cy="38.200" rx="3.400" ry="2" fill="#d4574a"/><path d="M18.500 32.200h11c-.5 1.800-2.500 2.400-5.500 2.400s-5-.6-5.500-2.400z" fill="#fff"/>`,
+  smirk:  () => `<path d="M17.500 34c4 4.500 10.500 3 13-2.500" fill="none" stroke="#3a1410" stroke-width="2" stroke-linecap="round"/>`,
+  o:      () => `<ellipse cx="24" cy="35.500" rx="3.200" ry="4" fill="#3a1410"/>`,
+  gritted:() => `<rect x="16.500" y="32.500" width="15" height="6" rx="2.500" fill="#fff" stroke="#3a1410" stroke-width="1.600"/><path d="M21.500 32.800v5.400M26.500 32.800v5.400M16.800 35.500h14.400" stroke="#3a1410" stroke-width="1"/>`,
+  money:  () => `<path d="M16 33c1.500 7 14.500 7 16 0z" fill="#3a1410"/><path d="M17 33.300h14l-.7 2h-12.600z" fill="#fff"/><rect x="21.500" y="33.400" width="3" height="2.200" rx=".6" fill="#f2b632"/>`,
+};
+
+const PAINT = {
+  wattle:  () => `<path d="M18.500 38.500c2.200 3.500 8.800 3.500 11 0z" fill="#2a9df4"/><path d="M22 40.500c1 1.500 3 1.500 4 0z" fill="#e8441a"/>`,
+  stripes: () => `<path d="M13.200 30.500l4.500.9M13 33.300h4.800M33.300 31.400l4.500-.9M33.200 33.300H38" stroke="#e8441a" stroke-width="1.400" stroke-linecap="round"/>`,
+  huli:    () => `<circle cx="15" cy="31.500" r="3.800" fill="#f2c230" opacity=".92"/><circle cx="33" cy="31.500" r="3.800" fill="#f2c230" opacity=".92"/><path d="M12.200 29.500h23.600" stroke="#d63a2a" stroke-width="1.700" stroke-linecap="round" opacity=".85"/>`,
+  mud:     () => `<circle cx="14.500" cy="31.500" r="3.300" fill="#cfcac0" opacity=".7"/><circle cx="33.500" cy="31.500" r="3.300" fill="#cfcac0" opacity=".7"/><circle cx="24" cy="20.500" r="2.200" fill="#cfcac0" opacity=".6"/>`,
+};
+
+/* Each chief wears the icon of one province of Papua New Guinea. */
+const CHIEFS = {
+  // East Sepik: the crocodile of the Sepik River
+  kundu:   { skin: 'a', vest: '#8a3b1d', eyes: 'side',   brows: 'arch',  mouth: 'open',
+    back: '', front: `<path d="M9 12c-4 0-6 2.500-6 5.500" stroke="#4f7a3a" stroke-width="3.200" stroke-linecap="round" fill="none"/><rect x="8" y="7.500" width="27" height="6.500" rx="3.200" fill="#4f7a3a"/><rect x="30" y="9" width="13.500" height="4.800" rx="2.300" fill="#5d8c45"/><path d="M12 7.800l1.500-2.300 1.500 2.300 1.500-2.300 1.500 2.300 1.500-2.300 1.500 2.300 1.500-2.300 1.500 2.300z" fill="#3b5f2b"/><path d="M32.500 13.800l1.100 2.200 1.100-2.200 1.100 2.200 1.100-2.200 1.100 2.200 1.100-2.200 1.100 2.200 1.100-2.200z" fill="#fff"/><circle cx="31.500" cy="7.500" r="2.600" fill="#4f7a3a"/><circle cx="31.800" cy="7.300" r="1.500" fill="#f4e9a8"/><circle cx="32.200" cy="7.300" r=".7" fill="${INK}"/><rect x="9" y="12.200" width="22" height="1.800" rx=".9" fill="#8fb36a"/>`,
+    prop: `<path d="M40 30l5-2M41 34.500h5M40 39l5 2M8 30l-5-2M7 34.500H2M8 39l-5 2" stroke="#fff" stroke-width="1.600" stroke-linecap="round" opacity=".85"/>` },
+  // Western Highlands: the bird of paradise of the Mount Hagen show
+  kumul:   { skin: 'b', vest: '#b8860b', eyes: 'dot',    brows: 'smug',  mouth: 'smirk', paint: 'stripes',
+    back: fan(['#e8441a', '#ff9d00', '#ffd21a', '#ff9d00', '#e8441a'], 7, 2.500, 52) + `<path d="M33 9c7-3 12 1 12 9M15 9C8 6 3 10 3 18" stroke="#ff9d00" stroke-width="1.300" fill="none" stroke-linecap="round"/>`, front: band('#5a2e17'), prop: '' },
+  // Manus: palm islands and the sea turtle
+  kokonas: { skin: 'c', vest: '#2c7a4b', eyes: 'shades', brows: 'flat',  mouth: 'smirk',
+    back: fan(['#2e8b57', '#3fa66a', '#2e8b57', '#3fa66a', '#2e8b57'], 6.500, 1.900, 62), front: `<ellipse cx="24" cy="12.800" rx="6.500" ry="3.400" fill="#5f8f4f"/><path d="M18.500 12.800h11M21.800 10l-1.200 5.400M26.200 10l1.200 5.400" stroke="#3b5f2b" stroke-width=".8" fill="none"/><circle cx="31.500" cy="12" r="2" fill="#7fae62"/><circle cx="32.200" cy="11.500" r=".55" fill="${INK}"/><ellipse cx="19" cy="15.200" rx="2.200" ry="1.100" fill="#7fae62"/><ellipse cx="29" cy="15.200" rx="2.200" ry="1.100" fill="#7fae62"/>`, prop: '' },
+  // Hela: the Huli wig with its feathers and yellow face paint
+  famili:  { skin: 'd', vest: '#a3283c', eyes: 'dot',    brows: 'worry', mouth: 'grin', paint: 'huli',
+    back: '', front: `<ellipse cx="24" cy="9.500" rx="16" ry="8.500" fill="#1f1512"/><path d="M11 8c4-3 22-3 26 0M13 12c3-2 19-2 22 0" stroke="#3a2a22" fill="none" stroke-width="1.100"/><ellipse cx="13" cy="6" rx="1.600" ry="3.600" transform="rotate(-38 13 7)" fill="#f2c230"/><ellipse cx="19" cy="4.500" rx="1.600" ry="3.600" transform="rotate(-14 19 5)" fill="#e8441a"/><ellipse cx="25.500" cy="4" rx="1.600" ry="3.400" fill="#f4f1e8"/><ellipse cx="32" cy="4.800" rx="1.600" ry="3.600" transform="rotate(16 32 5)" fill="#e8441a"/><ellipse cx="37.500" cy="6.500" rx="1.600" ry="3.600" transform="rotate(38 37.500 7)" fill="#f2c230"/>`,
+    prop: `<g><circle cx="6.500" cy="40" r="4.500" fill="#b27a4f"/><circle cx="5" cy="39.500" r=".9" fill="${INK}"/><circle cx="8.200" cy="39.500" r=".9" fill="${INK}"/><path d="M5.500 42q1 1 2 0" stroke="${INK}" stroke-width=".8" fill="none"/><circle cx="41.500" cy="40" r="4.500" fill="#92603b"/><circle cx="40" cy="39.500" r=".9" fill="${INK}"/><circle cx="43.200" cy="39.500" r=".9" fill="${INK}"/><path d="M40.500 42q1 1 2 0" stroke="${INK}" stroke-width=".8" fill="none"/><circle cx="14" cy="45" r="2.800" fill="#c08a5c"/></g>` },
+  // Simbu: Mount Wilhelm, the highest peak
+  mumu:    { skin: 'e', vest: '#6b4a2b', eyes: 'dot',    brows: 'flat',  mouth: 'smirk',
+    back: '', front: `<ellipse cx="12.500" cy="9.500" rx="4.500" ry="2.200" fill="#fff" opacity=".85"/><ellipse cx="36" cy="6" rx="3.800" ry="1.900" fill="#fff" opacity=".8"/><path d="M9 17.500L20.500 5l3.500 3.500L28.500 2 39 17.500C32 15 16 15 9 17.500z" fill="#6f7f5a" stroke="#4d5c3e" stroke-width=".8"/><path d="M28.500 2l-3.600 5.600 2.200-.8 1.400 2 1.700-2.200 2 1.300z" fill="#fff"/>`,
+    prop: `<ellipse cx="40" cy="43" rx="5.500" ry="4" fill="#6d6d72"/><ellipse cx="38.500" cy="41.800" rx="2" ry="1" fill="#9a9aa0"/><path d="M36.500 38l-1-3M40 37.500v-3.500M43.500 38l1-3" stroke="#ff7a2f" stroke-width="1.400" stroke-linecap="round"/>` },
+  // Enga: the great wig and the Sing-sing
+  singsing:{ skin: 'a', vest: '#7a3d8c', eyes: 'happy',  brows: 'arch',  mouth: 'open',
+    back: fan(['#e63946', '#ff9d00', '#ffd21a', '#3fa66a', '#2a9df4', '#9b59b6', '#e63946'], 5.500, 2.100, 68, 11),
+    front: `<ellipse cx="24" cy="12.500" rx="13" ry="6.500" fill="#1f1512"/><path d="M12 15.500c5 2.500 19 2.500 24 0" stroke="#c4152a" stroke-width="2.200" fill="none"/><path d="M14 11c3-2 17-2 20 0" stroke="#3a2a22" stroke-width="1" fill="none"/>`,
+    prop: `<g fill="#fff"><circle cx="5" cy="31" r="2"/><rect x="6.300" y="23" width="1.200" height="8"/><path d="M6.300 23q3 .5 2.500 3.500" stroke="#fff" fill="none"/><circle cx="43" cy="27" r="2"/><rect x="44.300" y="19" width="1.200" height="8"/></g>` },
+  // Eastern Highlands: the Asaro mudman mask, and sweet potato for lunch
+  kaukau:  { skin: 'b', vest: '#8a5a2b', eyes: 'dot',    brows: 'arch',  mouth: 'grin', paint: 'mud',
+    back: '', front: `<path d="M15 14.500c-2.200-8 2-13 9-13s11.200 5 9 13c-3 1.600-15 1.600-18 0z" fill="#cfcac0" stroke="#8f8a80" stroke-width=".8"/><path d="M19 3.500l5-2.500 5 2.500" stroke="#b5b0a4" stroke-width="1" fill="none"/><ellipse cx="20" cy="8.500" rx="1.900" ry="2.400" fill="#3a3530"/><ellipse cx="28" cy="8.500" rx="1.900" ry="2.400" fill="#3a3530"/><path d="M21.800 12.600q2.200 1.800 4.400 0" stroke="#3a3530" stroke-width="1.700" fill="none" stroke-linecap="round"/>`,
+    prop: `<ellipse cx="40.500" cy="43.500" rx="6.500" ry="3.800" transform="rotate(-25 40.500 43.500)" fill="#b3476b"/><path d="M36 42q2.500-1.800 5-1.200" stroke="#d98aa6" stroke-width="1" fill="none" stroke-linecap="round"/><path d="M45 39c1-2.500 2.500-3.200 4-2.600-.3 2-2 3.200-4 2.600z" fill="#3fa66a"/>` },
+  // Gulf: the tall painted hevehe mask
+  saksak:  { skin: 'c', vest: '#4d6a73', eyes: 'squint', brows: 'angry', mouth: 'smirk',
+    back: '', front: `<path d="M12.500 17.500L24 1l11.500 16.500z" fill="#d9b77a" stroke="#6b4a2b" stroke-width=".8"/><path d="M17.500 13.500h13L28.200 8h-8.400z" fill="#c0392b"/><path d="M13.500 15.500h21l1.200 2h-23.400z" fill="${INK}"/><circle cx="21.500" cy="11" r="1.900" fill="#fff"/><circle cx="26.500" cy="11" r="1.900" fill="#fff"/><circle cx="21.500" cy="11" r=".9" fill="${INK}"/><circle cx="26.500" cy="11" r=".9" fill="${INK}"/><path d="M22 4.200h4M21 6.500h6" stroke="#6b4a2b" stroke-width=".9"/>`,
+    prop: `<path d="M35 46c0-5 2-8 5-8s5 3 5 8z" fill="#d9c28a"/><path d="M37.500 38.500c1.500-2 3.500-2 5 0" stroke="#6b4a2b" stroke-width="1.300" fill="none"/><circle cx="40" cy="43" r="1.300" fill="#6b4a2b"/>` },
+  // National Capital District: the carved gable of Parliament House, and the rugby league
+  tackle:  { skin: 'e', vest: '#2f5d8a', eyes: 'dot',    brows: 'angry', mouth: 'gritted',
+    back: '', front: `<path d="M9 17.500Q18 14 22 3.500h4Q30 14 39 17.500z" fill="#8a2f1f" stroke="${INK}" stroke-width=".8"/><path d="M15.500 15.500Q21 11.500 23 7M32.500 15.500Q27 11.500 25 7" stroke="#f2c230" stroke-width="1.400" fill="none"/><path d="M24 7l1.600 2.600L24 12.200l-1.600-2.600z" fill="${INK}"/><path d="M24 12.500l1.500 2.400-1.500 2.400-1.500-2.400z" fill="#fcd116"/><path d="M24 3.500V.5" stroke="${INK}" stroke-width="1.500"/>`,
+    prop: `<g transform="rotate(-28 40 41)"><ellipse cx="40" cy="41" rx="7.500" ry="4.500" fill="#8a4b24"/><path d="M34.500 41h11M38 39.200v3.600M40 38.800v4.400M42 39.200v3.600" stroke="#f7f0e3" stroke-width=".9" stroke-linecap="round"/></g>` },
+  // Central: the Hiri trade lakatoi, with clay pots as cargo
+  lakatoi: { skin: 'd', vest: '#1f6f78', eyes: 'dot',    brows: 'arch',  mouth: 'grin',
+    back: `<path d="M17.500 17V4L8.500 15.500z" fill="#f1e2b4"/><path d="M31 17V1.500L41 15.500z" fill="#e8c46a"/><path d="M17.500 4v13M31 1.500V17" stroke="#6b4a2b" stroke-width="1"/>`,
+    front: `<path d="M9.500 16.500h29l-4.500 5H14z" fill="#6b4a2b"/><path d="M12 18.500h24" stroke="#8a6a3f" stroke-width=".8"/>`,
+    prop: `<path d="M35.500 47.500c-1-4.500 0-8 3.500-8s4.500 3.500 3.500 8z" fill="#b5651d"/><path d="M36 41.800h5.500M36.200 44.600h5.200" stroke="#7a4010" stroke-width=".9"/><path d="M42.500 47.500c0-3 1-5 3-5s3 2 3 5z" fill="#c9792c"/>` },
+  // Jiwaka: coffee and tea country
+  kopi:    { skin: 'a', vest: '#5a3a28', eyes: 'jitter', brows: 'arch',  mouth: 'gritted',
+    back: '', front: `<path d="M14 4.500h18v8c0 4.500-3.500 6-9 6s-9-1.500-9-6z" fill="#f7f0e3"/><ellipse cx="23" cy="4.500" rx="9" ry="2" fill="#5a3a28"/><path d="M32 7.500h2.500a3 3 0 0 1 0 6H31.500" fill="none" stroke="#f7f0e3" stroke-width="1.800"/>`,
+    prop: `<path d="M6 21.500l-4-1.500M6 27H1.500M6 32.500l-4 1.500M42 21.500l4-1.500M42 27h4.500M42 32.500l4 1.500" stroke="#fff" stroke-width="1.400" stroke-linecap="round" opacity=".75"/><path d="M36 41c2-3 6-3.500 9-2" stroke="#2b7a45" stroke-width="1.300" fill="none" stroke-linecap="round"/><circle cx="37.500" cy="43" r="2.400" fill="#c4152a"/><circle cx="42" cy="43.500" r="2.400" fill="#d6322a"/><circle cx="39.800" cy="46.500" r="2.400" fill="#c4152a"/>` },
+  // Milne Bay: the Kula ring, red shell necklaces and white shell armbands
+  toksave: { skin: 'b', vest: '#c47a12', eyes: 'glasses', brows: 'smug', mouth: 'smirk', necklace: '#d9482b',
+    back: '', front: `<path d="M14 1.500h20a2.500 2.500 0 0 1 2.500 2.500v7A2.500 2.500 0 0 1 34 13.500H26.500l-3 3.700-1.500-3.700H14A2.500 2.500 0 0 1 11.500 11V4A2.500 2.500 0 0 1 14 1.500z" fill="#fff"/><rect x="22.800" y="3.800" width="2.600" height="5.200" rx="1.300" fill="#c4152a"/><circle cx="24.100" cy="11.200" r="1.400" fill="#c4152a"/>`,
+    prop: `<path d="M39 48v-9.500a2.200 2.200 0 0 1 4.400 0V48z" fill="#92603b"/><ellipse cx="41.200" cy="44" rx="3" ry="1.600" fill="#fff" stroke="#b9b4a5" stroke-width=".5"/>` },
+  // East New Britain: tabu shell money of the Tolai, and the kina shell itself
+  kina:    { skin: 'd', vest: '#9a7b2f', eyes: 'coin',   brows: 'arch',  mouth: 'money',
+    back: '', front: `<path d="M8 17C9 3.500 39 3.500 40 17 33 9.500 15 9.500 8 17z" fill="#f2b632" stroke="#a8741a" stroke-width=".8"/><path d="M13 12.500l1.500 3.500M18.500 10l1 4M24 9.200v4.800M29.500 10l-1 4M35 12.500l-1.500 3.500" stroke="#a8741a" stroke-width="1" stroke-linecap="round"/>`,
+    prop: `<circle cx="41" cy="42" r="5.200" fill="none" stroke="#f7f0e3" stroke-width="2.800" stroke-dasharray="1.900 .9"/><circle cx="41" cy="42" r="2.500" fill="none" stroke="#f7f0e3" stroke-width="1.900" stroke-dasharray="1.500 .8"/>` },
+  // Bougainville: bamboo panpipes and the Buka basket
+  panpaip: { skin: 'c', vest: '#a0522d', eyes: 'happy', brows: 'arch', mouth: 'o',
+    back: '', front: `<g fill="#e0c987" stroke="#8a6a35" stroke-width=".7"><rect x="11.500" y="10" width="4.200" height="7" rx="1"/><rect x="16.300" y="7.500" width="4.200" height="9.500" rx="1"/><rect x="21.100" y="5" width="4.200" height="12" rx="1"/><rect x="25.900" y="2.500" width="4.200" height="14.500" rx="1"/><rect x="30.700" y=".5" width="4.200" height="16.500" rx="1"/></g><g fill="#3a2a22"><ellipse cx="13.600" cy="10.200" rx="1.300" ry=".7"/><ellipse cx="18.400" cy="7.700" rx="1.300" ry=".7"/><ellipse cx="23.200" cy="5.200" rx="1.300" ry=".7"/><ellipse cx="28" cy="2.700" rx="1.300" ry=".7"/><ellipse cx="32.800" cy=".9" rx="1.300" ry=".6"/></g><rect x="10.500" y="13.500" width="25.500" height="2.600" rx="1.300" fill="#5a2e17"/>`,
+    prop: `<path d="M35 47.500c-1-5.500 1-8.500 5.500-8.500s6.500 3 5.500 8.500z" fill="#7a4a25"/><path d="M36.500 42h7.500M36 44.800h8.500" stroke="#d9b77a" stroke-width=".9"/><path d="M38.200 40.500c.6-3.200 4-3.200 4.600 0" stroke="#7a4a25" fill="none" stroke-width="1.200"/>` },
+  // New Ireland: the shark callers
+  sakkol: { skin: 'a', vest: '#4a7d9b', eyes: 'dot', brows: 'smug', mouth: 'o',
+    back: '', front: `<path d="M12 17.500C17 14.500 20.500 8 22 1.500c3.200 6 7 12 14 16-8-2.200-16-2.200-24 0z" fill="#7a8794" stroke="#4b5560" stroke-width=".8"/><path d="M8 17q3-2.200 6 0t6 0 6 0 6 0 6 0" stroke="#8fd3ff" stroke-width="1.600" fill="none" stroke-linecap="round"/>`,
+    prop: `<path d="M36 42c3-4 8-3 10.500 0-2.500 3.500-7.500 4-10.500 0z" fill="#2a9df4"/><path d="M45.500 42l3-3v6z" fill="#2a9df4"/><circle cx="38.800" cy="41.200" r=".7" fill="#fff"/><path d="M6.500 34.500q-2 1.500-4 0M6 38q-3 1-5 0" stroke="#fff" stroke-width="1.300" stroke-linecap="round" fill="none" opacity=".8"/>` },
+  // West New Britain: the Kimbe Bay reef
+  riif: { skin: 'd', vest: '#2a8f9d', eyes: 'glasses', brows: 'arch', mouth: 'grin',
+    back: `<g fill="none" stroke-linecap="round" stroke-width="2.400"><path d="M24 16V8M24 12L19 7M24 12l5-6M19 7l-2-4M29 6l2-4M24 9l-2-4" stroke="#ff7a6b"/><path d="M14 16c-1-4 0-7-3-9M34 16c1-4 0-7 3-9" stroke="#ff9eb5"/></g>`,
+    front: `<ellipse cx="39.500" cy="9.500" rx="3.600" ry="2.300" fill="#ff8a1f"/><path d="M43 9.500l3-2v4z" fill="#ff8a1f"/><path d="M38.500 7.500v4" stroke="#fff" stroke-width="1"/><circle cx="37.500" cy="9" r=".5" fill="${INK}"/>`,
+    prop: `<g fill="none" stroke="#fff" stroke-width="1.100" opacity=".85"><circle cx="40" cy="36" r="2"/><circle cx="43.500" cy="31.500" r="1.400"/><circle cx="41" cy="27.500" r="1"/></g>` },
+  // Western: the river canoe
+  kanu: { skin: 'e', vest: '#5a7d3a', eyes: 'side', brows: 'flat', mouth: 'open',
+    back: `<path d="M31 12.500L38 1.500" stroke="#7a4a25" stroke-width="1.600" stroke-linecap="round"/><ellipse cx="38.800" cy="3.800" rx="1.700" ry="3.200" transform="rotate(30 38.800 3.800)" fill="#c0392b"/>`,
+    front: `<path d="M5 8c2 6 8 9 19 9s17-3 19-9c-6 2.500-12 3-19 3S11 10.500 5 8z" fill="#7a4a25" stroke="#4e2e12" stroke-width=".8"/><path d="M9 12q15 3 30 0" stroke="#c0392b" stroke-width="1.100" fill="none"/><path d="M14 14.200h20" stroke="#d9b77a" stroke-width=".9"/>`, prop: '' },
+  // Oro: tapa bark cloth
+  tapa: { skin: 'b', vest: '#b5651d', eyes: 'dot', brows: 'smug', mouth: 'smirk',
+    back: '', front: `<path d="M11.500 17.500c0-10 5-13 12.500-13S36.500 7.500 36.500 17.500c-3.500-2.500-21.500-2.500-25 0z" fill="#e0c18a" stroke="#8a6a35" stroke-width=".8"/><path d="M12 14l3-3 3 3 3-3 3 3 3-3 3 3 3-3 3 3" stroke="${INK}" stroke-width="1.300" fill="none" stroke-linejoin="round"/><path d="M24 4.800l2.200 2.600L24 10l-2.200-2.600z" fill="#c0392b"/><path d="M16 8l1.500 1.500L16 11l-1.500-1.500zM32 8l1.500 1.500L32 11l-1.500-1.500z" fill="${INK}"/>`,
+    prop: `<rect x="33.500" y="39" width="12" height="8.500" rx="1.200" fill="#e0c18a" stroke="#8a6a35" stroke-width=".8"/><path d="M34.500 43l2.500-2.500 2.500 2.500 2.500-2.500 2.500 2.500 1.500-1.500M34.500 46l2.500-2 2.500 2 2.500-2 2.500 2" stroke="${INK}" stroke-width=".9" fill="none"/>` },
+  // Southern Highlands: the cassowary
+  muruk: { skin: 'c', vest: '#3d3d5c', eyes: 'dot', brows: 'angry', mouth: 'gritted', paint: 'wattle',
+    back: fan(['#1b1210', '#2b211c', '#1b1210', '#2b211c', '#1b1210'], 6.500, 2.300, 54),
+    front: `<path d="M19 16c0-6 1.800-9.500 5-9.500 2.800 0 4.800 2.500 5 9.500-3-1.500-7-1.500-10 0z" fill="#d9a441" stroke="#8a6a1f" stroke-width=".8"/><path d="M22 14.500c.5-3 1-5 2-6" stroke="#8a6a1f" stroke-width=".9" fill="none"/>`,
+    prop: `<path d="M38.500 47.500l2-9M41.500 47.500l1-10M44.500 47.500v-9" stroke="#e8dfc5" stroke-width="2.200" stroke-linecap="round"/>` },
+  // Morobe: the Huon tree kangaroo
+  trikangaru: { skin: 'd', vest: '#8a4a3a', eyes: 'dot', brows: 'worry', mouth: 'o',
+    back: `<path d="M12 12c-5 1-6 7-5 15" stroke="#7a4010" stroke-width="3.200" stroke-linecap="round" fill="none"/>`,
+    front: `<ellipse cx="22.500" cy="10.500" rx="11.500" ry="5" fill="#b5651d" stroke="#7a4010" stroke-width=".8"/><path d="M16 15.500l-1 3M20 15.500l-.5 3M28 15l.5 3" stroke="#7a4010" stroke-width="2" stroke-linecap="round"/><circle cx="33.500" cy="9.500" r="4.500" fill="#c9792c" stroke="#7a4010" stroke-width=".8"/><circle cx="31.500" cy="5" r="1.700" fill="#c9792c" stroke="#7a4010" stroke-width=".7"/><circle cx="36.500" cy="5.500" r="1.700" fill="#c9792c" stroke="#7a4010" stroke-width=".7"/><circle cx="34.800" cy="9" r=".9" fill="${INK}"/><ellipse cx="37.500" cy="10.600" rx="1.300" ry="1" fill="#7a4010"/>`, prop: '' },
+  // Madang: Karkar volcano
+  karkar: { skin: 'a', vest: '#c4531a', eyes: 'jitter', brows: 'worry', mouth: 'o',
+    back: '', front: `<circle cx="20" cy="3.200" r="3" fill="#d9d4cc" opacity=".9"/><circle cx="27" cy="3.600" r="3.300" fill="#cfc9c0" opacity=".9"/><path d="M8 17.500L19 6h10l11 11.500C33 15 15 15 8 17.500z" fill="#5a4638" stroke="#3a2c22" stroke-width=".8"/><ellipse cx="24" cy="6.200" rx="5" ry="1.500" fill="#ff7a2f"/><path d="M24 7.500c-1 3-1 5-3 8M26.500 8c1.500 2.500 2.500 4 4 7" stroke="#ff7a2f" stroke-width="1.600" stroke-linecap="round" fill="none"/>`,
+    prop: `<path d="M5 24l-3-1M4.500 28H1.500M43 24l3-1M43.500 28h3" stroke="#fff" stroke-width="1.400" stroke-linecap="round" opacity=".75"/>` },
+  // West Sepik: the Vanimo surf
+  wev: { skin: 'b', vest: '#2a8fbd', eyes: 'shades', brows: 'flat', mouth: 'grin',
+    back: '', front: `<g transform="rotate(-24 24 9.500)"><path d="M6 9.500c0-3.500 8-5.500 18-5.500s18 2 18 5.500-8 5.500-18 5.500S6 13 6 9.500z" fill="#fcd116" stroke="#b8920a" stroke-width=".8"/><path d="M9 9.500h30" stroke="#c4152a" stroke-width="2"/><path d="M24 4.200v10.600" stroke="#b8920a" stroke-width=".7"/></g>`,
+    prop: `<path d="M2 47q3.500-5 7 0t7 0" stroke="#8fd3ff" stroke-width="2.200" fill="none" stroke-linecap="round"/><path d="M33 47q3.500-5 7 0t7 0" stroke="#8fd3ff" stroke-width="2.200" fill="none" stroke-linecap="round"/>` },
+};
+
+const HAIR = '#1f1512';
+const FEMALE = {
+  // long hair framing the face, behind the shoulders' neckline
+  hair: `<path d="M10.500 17C4 25 5.500 38 10.500 45H18.500L16 27z" fill="${HAIR}"/><path d="M37.500 17c6.500 8 5 21 0 28H29.500L32 27z" fill="${HAIR}"/><path d="M8 33c-1 3-1 6 .5 8M40 33c1 3 1 6-.5 8" stroke="#3a2a22" stroke-width=".9" fill="none" stroke-linecap="round"/>`,
+  ears: `<ellipse cx="11" cy="32" rx="1.300" ry="2.100" fill="#f7f0e3" stroke="#b9a77f" stroke-width=".4"/><ellipse cx="37" cy="32" rx="1.300" ry="2.100" fill="#f7f0e3" stroke="#b9a77f" stroke-width=".4"/>`,
+  lashes: `<path d="M15.200 24.200l-2.200-1.200M16.600 22.600l-1.100-2M32.800 24.200l2.200-1.200M31.400 22.600l1.100-2" stroke="${INK}" stroke-width="1.300" stroke-linecap="round"/>`,
+  lips: `<path d="M20.500 32.200c1.800-1 5.200-1 7 0" stroke="#c4455a" stroke-width="1.200" stroke-linecap="round" fill="none" opacity=".8"/>`,
+};
+const NOLASH = ['shades', 'glasses'];
+/* Lepei: the starter. Sleepy, grey, and no province. Does nothing, sells for nothing. */
+CHIEFS.lepei = { skin: 'c', vest: '#6f6a64', eyes: 'squint', brows: 'flat', mouth: 'o', back: '', front: '',
+  prop: `<text x="34" y="13" font-size="7.500" font-weight="800" font-family="sans-serif" fill="#f7f0e3" opacity=".85">z</text><text x="39" y="8" font-size="5.500" font-weight="800" font-family="sans-serif" fill="#f7f0e3" opacity=".65">z</text>` };
+
+function chiefSymbol(id, g = 'm') {
+  const c = CHIEFS[id], [sk, sh] = SKINS[c.skin], f = g === 'f';
+  const shells = [[13, 42.500], [18, 44.700], [24, 45.500], [30, 44.700], [35, 42.500]]
+    .map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2" ry="1.300" fill="${c.necklace || '#f7f0e3'}" stroke="rgba(0,0,0,.28)" stroke-width=".4"/>`).join('');
+  const idx = Object.keys(CHIEFS).indexOf(id);
+  const beard = f ? '' : (idx % 2 === 0 ? `<path d="M13.500 31c.5 9 5 12.500 10.500 12.500S34 40 34.500 31c-3 5-6.500 6-10.500 6s-7.500-1-10.500-6z" fill="${HAIR}"/>` : `<path d="M16.500 40c2 2 5 3 7.500 3s5.500-1 7.500-3c-2 .8-5 1.200-7.500 1.200S18.500 40.800 16.500 40z" fill="${HAIR}"/>`);
+  const stache = f ? '' : `<path d="M16.800 32.600c2.600-2.600 5.200-2.200 7.200-.6 2-1.600 4.600-2 7.200.6-2.400.1-4.600 1-7.200 1.400-2.600-.4-4.800-1.300-7.200-1.400z" fill="${HAIR}"/>`;
+  const brows = f ? BROWS[c.brows]().replace(/stroke-width="3(\.2)?"/g, 'stroke-width="2"') : BROWS[c.brows]();
+  return `<symbol id="w-${id}${f ? '-f' : ''}" viewBox="0 0 48 48">${c.back}
+    <path d="M3.500 48c1-6 8-9.500 20.500-9.500S43.500 42 44.500 48z" fill="${c.vest}"/><path d="M3.500 48c1-6 8-9.500 20.500-9.500S43.500 42 44.500 48z" fill="none" stroke="rgba(0,0,0,.25)" stroke-width=".8"/>
+    ${f ? FEMALE.hair : ''}<rect x="19.500" y="38" width="9" height="5" rx="2" fill="${sh}"/>${shells}
+    <circle cx="11.300" cy="28" r="2.800" fill="${sk}"/><circle cx="36.700" cy="28" r="2.800" fill="${sk}"/>
+    <ellipse cx="24" cy="27.500" rx="12.600" ry="13.700" fill="${sk}"/>${beard}
+    <circle cx="14.800" cy="32" r="2.300" fill="#d4574a" opacity="${f ? '.32' : '.22'}"/><circle cx="33.200" cy="32" r="2.300" fill="#d4574a" opacity="${f ? '.32' : '.22'}"/>
+    ${c.paint ? PAINT[c.paint]() : ''}${EYES[c.eyes]()}${f && !NOLASH.includes(c.eyes) ? FEMALE.lashes : ''}${brows}
+    <ellipse cx="24" cy="30.200" rx="2.800" ry="2.100" fill="${sh}"/>
+    ${MOUTHS[c.mouth]()}${f ? FEMALE.lips + FEMALE.ears : stache}
+    ${c.front}${c.prop}</symbol>`;
+}
+if (typeof document !== 'undefined') {
+  const defs = document.querySelector('svg defs');
+  if (defs) defs.insertAdjacentHTML('beforeend', Object.keys(CHIEFS).map(id => chiefSymbol(id, 'm') + chiefSymbol(id, 'f')).join(''));
+}
+
+/* ------------------------------------------------------------------
+   THE BOARD. A real card table: a deck on the right, a discard pile on the left,
+   a play zone in the middle and your hand fanned along the bottom.
+   Cards are real elements that glide between places, so you see them deal,
+   sort, rise when picked, fly to the play zone and then to the discard pile.
+   Picked cards fidget. Hover tilts a card. You can drag cards to re-order your hand.
+------------------------------------------------------------------- */
+const board = { felt: null, els: new Map(), out: new Set(), W: 0, H: 0, cw: 80, ch: 112, drag: null, dragOrder: null, ro: null, zone: null };
+const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function boardMeasure() {
+  const f = board.felt;
+  const W = f.clientWidth || 640;
+  const cw = clampN(Math.round(W / 9), 54, 90), ch = Math.round(cw * 1.4);
+  Object.assign(board, { W, cw, ch });
+  board.zoneY = 20 + ch / 2;
+  board.handY = 20 + ch + 44 + ch * 0.34 + ch / 2;
+  board.H = Math.round(board.handY + ch / 2 + ch * 0.1 + 18);
+  board.deck = { x: W - cw / 2 - 14, y: board.zoneY };
+  board.disc = { x: cw / 2 + 14, y: board.zoneY };
+  board.zoneW = Math.max(120, W - 2 * (cw + 30));
+  f.style.height = board.H + 'px';
+  f.style.setProperty('--cw', cw + 'px');
+  const z = board.zone;
+  z.style.left = (cw + 30) + 'px'; z.style.width = board.zoneW + 'px';
+  z.style.top = '12px'; z.style.height = (ch + 16) + 'px';
+}
+
+function pose(el, x, y, r, s, z) {
+  el._pos = { x, y };
+  el.style.transform = `translate3d(${(x - board.cw / 2).toFixed(1)}px, ${(y - board.ch / 2).toFixed(1)}px, 0) rotate(${r.toFixed(2)}deg) scale(${s})`;
+  if (z !== undefined) el.style.zIndex = z;
+}
+
+function handSlots(n) {
+  const { W, cw, ch, handY } = board, mid = (n - 1) / 2;
+  const spacing = n > 1 ? Math.min(cw * 1.06, (W - cw - 28) / (n - 1)) : 0;
+  const step = clampN(15 / Math.max(n, 1), 1.1, 2.6);
+  return Array.from({ length: n }, (_, i) => {
+    const t = mid ? (i - mid) / mid : 0;
+    return { x: W / 2 + (i - mid) * spacing, y: handY + t * t * ch * 0.1, r: (i - mid) * step };
+  });
+}
+function zoneSlots(m) {
+  const { W, cw, zoneY } = board;
+  const spacing = m > 1 ? Math.min(cw * 1.1, (board.zoneW - cw - 10) / (m - 1)) : 0, mid = (m - 1) / 2;
+  return Array.from({ length: m }, (_, j) => ({ x: W / 2 + (j - mid) * spacing, y: zoneY, r: (j - mid) * 1.2 }));
+}
+
+function makeCardEl(c) {
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'bc fd'; el.dataset.id = c.id;
+  el.setAttribute('aria-label', cardName(c)); el.setAttribute('aria-pressed', 'false');
+  el.innerHTML = `<div class="fid"><div class="tilt"><div class="card s${c.suit}"><span class="cr">${rankLabel(c.rank)}</span>${suitSvg(c.suit, 'cs')}${suitSvg(c.suit, 'cb')}</div></div></div>`;
+  el._card = el.querySelector('.card'); el._tilt = el.querySelector('.tilt');
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  el.style.setProperty('--fd', rnd(0.42, 0.72).toFixed(2) + 's');
+  el.style.setProperty('--fdel', (-rnd(0, 0.7)).toFixed(2) + 's');
+  el.style.setProperty('--sd', rnd(5, 8).toFixed(1) + 's');
+  el.style.setProperty('--sdel', (-rnd(0, 6)).toFixed(1) + 's');
+  return el;
+}
+
+/* make the board match the game: deal new cards, send gone cards to the discard pile, lay everyone out */
+function syncBoard() {
+  if (!board.felt || !document.body.contains(board.felt) || !S) return;
+  boardMeasure();
+  const handIds = new Set(S.hand.map(c => c.id));
+  for (const [id, el] of [...board.els]) if (!handIds.has(id)) exitCard(id, el);
+  let k = 0;
+  for (const c of S.hand) {
+    if (board.els.has(c.id)) continue;
+    const el = makeCardEl(c);
+    board.els.set(c.id, el);
+    el.style.transition = 'none';
+    pose(el, board.deck.x, board.deck.y, 9, 0.92, 90 + k);
+    board.cards.appendChild(el);
+    void el.offsetWidth;
+    el.style.transition = '';
+    if (REDUCED) el.classList.remove('fd');
+    else {
+      const delay = Math.min(k * 60, 600);
+      el.style.transitionDelay = delay + 'ms';
+      setTimeout(() => { el.classList.add('flipping'); setTimeout(() => el.classList.remove('fd'), 150); setTimeout(() => el.classList.remove('flipping'), 360); }, delay + 170);
+      setTimeout(() => { el.style.transitionDelay = ''; }, delay + 520);
+    }
+    k++;
+  }
+  layoutBoard();
+}
+
+function exitCard(id, el) {
+  board.els.delete(id); board.out.add(el);
+  el.classList.add('exiting'); el.classList.remove('sel', 'hit', 'dragging', 'in-zone');
+  el.style.transition = ''; el.style.transitionDelay = '';
+  if (REDUCED) { el.remove(); board.out.delete(el); return; }
+  pose(el, board.disc.x, board.disc.y, (Math.random() * 34 - 17), 0.82, 5);
+  el.style.opacity = '0';
+  setTimeout(() => { el.remove(); board.out.delete(el); }, 850);
+}
+
+function layoutBoard() {
+  if (!board.felt || !S) return;
+  const a = ui.anim, tw = S.twist;
+  const stepNow = a && a.res.steps[a.i];
+  const lit = stepNow ? (stepNow.k === 'card' ? stepNow.id : stepNow.cardId) : null;
+  const playedIds = a ? new Set(a.played.map(c => c.id)) : new Set();
+  const scoringIds = a ? new Set(a.res.scoring.map(c => c.id)) : null;
+  const order = (board.dragOrder || S.hand.map(c => c.id)).filter(id => !playedIds.has(id));
+  const slots = handSlots(order.length);
+  order.forEach((id, i) => {
+    const el = board.els.get(id); if (!el) return;
+    const sel = S.sel.has(id), s = slots[i];
+    el.classList.toggle('sel', sel); el.classList.remove('in-zone', 'hit', 'dim');
+    el.setAttribute('aria-pressed', String(sel));
+    if (board.drag && board.drag.moved && board.drag.id === id) return;
+    pose(el, s.x, s.y - (sel ? board.ch * 0.34 : 0), sel ? s.r * 0.4 : s.r, sel ? 1.05 : 1, 20 + i + (sel ? 40 : 0));
+  });
+  if (a) {
+    const zs = zoneSlots(a.played.length);
+    a.played.forEach((c, j) => {
+      const el = board.els.get(c.id); if (!el) return;
+      el.classList.remove('sel'); el.classList.add('in-zone');
+      el.classList.toggle('hit', lit === c.id);
+      el.classList.toggle('dim', !scoringIds.has(c.id));
+      pose(el, zs[j].x, zs[j].y, zs[j].r, lit === c.id ? 1.14 : 1.04, 80 + j);
+    });
+  }
+  for (const c of S.hand) {
+    const el = board.els.get(c.id); if (!el) continue;
+    el._card.classList.toggle('soaked', !!(tw && tw.debuff !== undefined && c.suit === tw.debuff));
+  }
+  // piles and play-zone label
+  const pile = (id, n, label) => { const p = $(id); if (!p) return; p.classList.toggle('empty', n < 1); p.innerHTML = `<i></i><i></i><i></i><b>${label} ${n}</b>`; };
+  pile('#deckpile', S.deck.length, 'Bilum'); pile('#discpile', S.discard.length, 'Discard');
+  const dp = $('#deckpile'), xp = $('#discpile');
+  if (dp) pose(dp, board.deck.x, board.deck.y, 0, 1);
+  if (xp) pose(xp, board.disc.x, board.disc.y, 0, 1);
+  const zl = $('#zlabel');
+  if (zl) {
+    const sel = S.hand.filter(c => S.sel.has(c.id));
+    if (a) zl.textContent = `${HANDS[a.res.type].name} · level ${a.res.level}`;
+    else if (sel.length) { const pv = previewScore(sel, S); zl.textContent = HANDS[pv.type].name; }
+    else zl.textContent = 'Play zone';
+    board.zone.classList.toggle('live', !!a);
+  }
+}
+
+function boardNope(id) {
+  const el = board.els.get(id); if (!el) return;
+  el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
+  setTimeout(() => el.classList.remove('nope'), 420);
+}
+
+/* ---- floating numbers and speech bubbles ---- */
+function floatAt(target, text, cls, delay = 0) {
+  if (!target || REDUCED) return;
+  const r = target.getBoundingClientRect();
+  const f = document.createElement('div');
+  f.className = 'float ' + cls; f.textContent = text;
+  f.style.left = (r.left + r.width / 2) + 'px'; f.style.top = (r.top + r.height * 0.25) + 'px';
+  f.style.animationDelay = delay + 'ms';
+  $('#fx').appendChild(f);
+  setTimeout(() => f.remove(), 1300 + delay);
+}
+function bubbleAt(target, text) {
+  if (!target || REDUCED || !text) return;
+  const r = target.getBoundingClientRect();
+  const b = document.createElement('div');
+  b.className = 'bubble'; b.textContent = '“' + text + '”';
+  b.style.left = clampN(r.left + r.width / 2, 110, innerWidth - 110) + 'px'; b.style.top = (r.bottom + 6) + 'px';
+  $('#fx').appendChild(b);
+  setTimeout(() => b.remove(), 1500);
+}
+function fxStep(st, res) {
+  if (st.k === 'card') { const el = board.els.get(st.id); if (st.debuffed) floatAt(el, 'wet', 'wet'); else floatAt(el, '+' + st.c, 'chips'); return; }
+  if (st.k !== 'wantok') return;
+  const tile = document.querySelector(`.wt[data-id="${st.id}"]`);
+  let d = 0;
+  if (st.c) floatAt(tile, '+' + st.c + ' Chips', 'chips', d += 0);
+  if (st.m) floatAt(tile, '+' + st.m + ' Mult', 'mult', d += 140);
+  if (st.x) floatAt(tile, 'x' + st.x + ' Mult', 'xmult', d += 140);
+  bubbleAt(tile, shoutOf(st, res));
+}
+function fxTotal(res) {
+  const z = board.zone; if (!z || REDUCED) return;
+  floatAt(z, '+' + res.total, 'total');
+  board.felt.classList.remove('shake'); void board.felt.offsetWidth; board.felt.classList.add('shake');
+  setTimeout(() => board.felt && board.felt.classList.remove('shake'), 450);
+}
+
+/* ---- pointer: tap to pick, drag to re-order, hover to tilt ---- */
+function boardIds() {
+  const playedIds = ui.anim ? new Set(ui.anim.played.map(c => c.id)) : new Set();
+  return S.hand.map(c => c.id).filter(id => !playedIds.has(id));
+}
+function onBoardDown(e) {
+  if (e.button > 0) return;
+  const el = e.target.closest('.bc');
+  if (!el || ui.busy || el.classList.contains('exiting')) return;
+  const id = +el.dataset.id, r = board.felt.getBoundingClientRect();
+  const p = el._pos || { x: 0, y: 0 };
+  board.drag = { id, el, sx: e.clientX, sy: e.clientY, moved: false, gx: e.clientX - r.left - p.x, gy: e.clientY - r.top - p.y, lx: e.clientX, rot: 0 };
+  document.addEventListener('pointermove', onBoardMove);
+  document.addEventListener('pointerup', onBoardUp);
+  document.addEventListener('pointercancel', onBoardUp);
+}
+function onBoardMove(e) {
+  const d = board.drag; if (!d) return;
+  if (!d.moved) {
+    if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 7) return;
+    d.moved = true;
+    d.el.classList.add('dragging');
+    d.el.style.transition = 'none';
+    d.el._tilt.style.setProperty('--rx', '0deg'); d.el._tilt.style.setProperty('--ry', '0deg'); d.el._tilt.style.setProperty('--sh', '0');
+    board.dragOrder = boardIds();
+  }
+  const r = board.felt.getBoundingClientRect();
+  const cx = e.clientX - r.left - d.gx, cy = e.clientY - r.top - d.gy;
+  d.rot = d.rot * 0.7 + clampN((e.clientX - d.lx) * 1.2, -16, 16) * 0.3; d.lx = e.clientX;
+  pose(d.el, cx, cy, d.rot, 1.1, 300);
+  const ids = boardIds(), slots = handSlots(ids.length);
+  let best = 0, bd = 1e9;
+  slots.forEach((s, i) => { const dx = Math.abs(s.x - cx); if (dx < bd) { bd = dx; best = i; } });
+  const order = ids.filter(i => i !== d.id); order.splice(best, 0, d.id);
+  if (order.join() !== board.dragOrder.join()) { board.dragOrder = order; layoutBoard(); }
+}
+function onBoardUp() {
+  document.removeEventListener('pointermove', onBoardMove);
+  document.removeEventListener('pointerup', onBoardUp);
+  document.removeEventListener('pointercancel', onBoardUp);
+  const d = board.drag; board.drag = null;
+  if (!d) return;
+  if (!d.moved) { toggleSel(d.id); return; }
+  d.el.classList.remove('dragging'); d.el.style.transition = '';
+  const map = new Map(S.hand.map(c => [c.id, c]));
+  const order = board.dragOrder || [];
+  S.hand = order.map(id => map.get(id)).concat(S.hand.filter(c => !order.includes(c.id)));
+  S.sort = 'manual'; board.dragOrder = null;
+  render();
+}
+function onBoardHover(e) {
+  if (e.pointerType && e.pointerType !== 'mouse') return;
+  if (board.drag) return;
+  const el = e.target.closest && e.target.closest('.bc');
+  if (!el || el.classList.contains('exiting')) return;
+  const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+  const t = el._tilt;
+  t.style.setProperty('--ry', ((px - 0.5) * 26).toFixed(1) + 'deg');
+  t.style.setProperty('--rx', (-(py - 0.5) * 26).toFixed(1) + 'deg');
+  t.style.setProperty('--gx', (px * 100).toFixed(0) + '%'); t.style.setProperty('--gy', (py * 100).toFixed(0) + '%');
+  t.style.setProperty('--sh', '1');
+}
+function onBoardLeave(e) {
+  const el = e.target;
+  if (!el || !el.classList || !el.classList.contains('bc')) return;
+  const t = el._tilt; if (!t) return;
+  t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); t.style.setProperty('--sh', '0');
+}
+function onBoardClick(e) {
+  if (e.detail !== 0) return;               // a real mouse or touch click was already handled on pointer up
+  const el = e.target.closest('.bc'); if (el) toggleSel(+el.dataset.id);
+}
+function onBoardKey(e) {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const el = e.target.closest && e.target.closest('.bc'); if (!el) return;
+  const ids = boardIds(), i = ids.indexOf(+el.dataset.id), j = clampN(i + (e.key === 'ArrowRight' ? 1 : -1), 0, ids.length - 1);
+  const nx = board.els.get(ids[j]); if (nx) { nx.focus(); e.preventDefault(); }
+}
+
+function toggleSel(id) {
+  if (ui.busy || !S) return;
+  if (S.sel.has(id)) S.sel.delete(id);
+  else if (S.sel.size < 5) S.sel.add(id);
+  else { boardNope(id); say('Five cards at most.'); return; }
+  const el = board.els.get(id);
+  if (el) { el._card.classList.remove('popin'); void el._card.offsetWidth; el._card.classList.add('popin'); }
+  render();
+}
+
+function boardInit() {
+  board.felt = $('#felt'); board.cards = $('#cards'); board.zone = $('#zone');
+  board.els = new Map(); board.out = new Set(); board.drag = null; board.dragOrder = null;
+  if (board.ro) board.ro.disconnect();
+  const f = board.felt;
+  f.addEventListener('pointerdown', onBoardDown);
+  f.addEventListener('pointermove', onBoardHover);
+  f.addEventListener('pointerleave', onBoardLeave, true);
+  f.addEventListener('click', onBoardClick);
+  f.addEventListener('keydown', onBoardKey);
+  f.classList.toggle('rm', !!REDUCED);
+  if (window.ResizeObserver) {
+    board.ro = new ResizeObserver(() => { if (board.felt === f && S && ui.screen === 'play') { boardMeasure(); layoutBoard(); } });
+    board.ro.observe(f);
+  }
+}
+
+
+/* ------------------------------------------------------------------ UI */
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+let S = null;
+const ui = { screen: 'title', overlay: null, picked: null, anim: null, busy: false, toast: '', best: 0, rerolls: 0 };
+try { ui.best = +localStorage.getItem('mamai-best') || 0; } catch (e) {}
+function saveBest(r) { if (r > ui.best) { ui.best = r; try { localStorage.setItem('mamai-best', String(r)); } catch (e) {} } }
+
+function suitSvg(s, cls) { return `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true"><use href="#suit-${SUITS[s].id}"/></svg>`; }
+function chiefArt(id, g, cls) { return artSvg(g === 'f' ? id + '-f' : id, cls); }
+function artSvg(id, cls) { return `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><use href="#w-${id}"/></svg>`; }
+const cardName = c => `${rankLabel(c.rank)} of ${SUITS[c.suit].name}`;
+
+function cardHTML(c, o = {}) {
+  const cls = ['card', 's' + c.suit];
+  if (o.sel) cls.push('sel');
+  if (o.hit) cls.push('hit');
+  if (o.pop) cls.push('pop');
+  if (o.soaked) cls.push('soaked');
+  if (o.dim) cls.push('dim');
+  if (o.static) cls.push('static');
+  const tag = o.static ? 'div' : 'button';
+  const att = o.static ? '' : ` data-act="toggle" data-id="${c.id}" aria-pressed="${!!o.sel}"`;
+  return `<${tag} class="${cls.join(' ')}"${att} aria-label="${cardName(c)}"><span class="cr">${rankLabel(c.rank)}</span>${suitSvg(c.suit, 'cs')}${suitSvg(c.suit, 'cb')}</${tag}>`;
+}
+function wantokHTML(id, o = {}) {
+  const w = WANTOK[id];
+  return `<button class="wt${o.on ? ' on' : ''}${o.pop ? ' pop' : ''}" data-act="pickw" data-id="${id}" style="--tint:${w.tint}" aria-label="${esc(w.name)}: ${esc(w.text)}">${chiefArt(w.art, genderOf(S, id), 'art')}<span class="nm">${esc(w.name)}</span></button>`;
+}
+
+function shoutOf(st, res) {
+  const w = WANTOK[st.id];
+  return w && w.shouts && w.shouts.length ? w.shouts[(res.total + (st.chips || 0)) % w.shouts.length] : '';
+}
+function stepText(st, res, played) {
+  if (st.k === 'base') return `${HANDS[res.type].name}, level ${st.level}`;
+  if (st.k === 'card') { const c = played && played.find(x => x.id === st.id); const nm = c ? cardName(c) + ': ' : ''; return st.debuffed ? `${nm}soaked, no score` : `${nm}+${st.c} Chips`; }
+  const w = WANTOK[st.id];
+  const bits = [];
+  if (st.c) bits.push(`+${st.c} Chips`);
+  if (st.m) bits.push(`+${st.m} Mult`);
+  if (st.x) bits.push(`x${st.x} Mult`);
+  const sh = shoutOf(st, res);
+  return `${w.name}: ${bits.join(' ')}${sh ? ' \u201c' + sh + '\u201d' : ''}`;
+}
+
+function readoutHTML() {
+  const a = ui.anim;
+  if (a) {
+    const st = a.res.steps[a.i] || a.res.steps[0];
+    const last = a.i >= a.res.steps.length;
+    const chips = last ? a.res.chips : st.chips, mult = last ? a.res.mult : st.mult;
+    return `<div class="readout"><div class="ro-name">${HANDS[a.res.type].name}<small>${HANDS[a.res.type].tp}</small></div>
+      <div class="ro-sum"><span class="c">${chips}</span><span class="x">x</span><span class="m">${Number.isInteger(mult) ? mult : mult.toFixed(1)}</span></div>
+      <div class="ro-note live">${last ? 'Total ' + a.res.total : esc(stepText(st, a.res, a.played))}</div></div>`;
+  }
+  const sel = S.hand.filter(c => S.sel.has(c.id));
+  if (sel.length) {
+    const pv = previewScore(sel, S);
+    return `<div class="readout"><div class="ro-name">${HANDS[pv.type].name}<small>${HANDS[pv.type].tp}</small></div>
+      <div class="ro-sum"><span class="c">${pv.chips}</span><span class="x">x</span><span class="m">${pv.mult}</span></div>
+      <div class="ro-note">Chief bonuses are added when you play.</div></div>`;
+  }
+  const l = S.last;
+  return `<div class="readout"><div class="ro-name">${l ? HANDS[l.type].name : 'Pick your cards'}<small>${l ? HANDS[l.type].tp : ''}</small></div>
+    <div class="ro-sum" style="font-size:22px;color:var(--muted)">${l ? 'scored ' + l.total : 'Choose up to 5'}</div>
+    <div class="ro-note">${l ? 'Last hand' : 'Poker hands score. Chiefs make them bigger.'}</div></div>`;
+}
+
+function infoHTML() {
+  const id = ui.picked;
+  if (!id || !S.wantok.includes(id)) {
+    return `<div class="wt-info"><span class="hint">${S.wantok.length ? 'Tap a Chief to hear what they do.' : 'No guides yet. Chiefs turn up at the market, loudly.'}</span></div>`;
+  }
+  const w = WANTOK[id];
+  const canSell = !ui.busy;
+  return `<div class="wt-info"><span><b>Chief ${esc(w.name)}</b> <small class="prov">${genderOf(S, id) === 'f' ? 'Meri' : 'Man'} of ${esc(w.prov)}</small> ${esc(w.text)} <em class="quip">${esc(quipFor(w, genderOf(S, id)))}</em><em class="quip says">\u201c${esc(w.shouts ? w.shouts[(ui.shoutN || 0) % w.shouts.length] : '')}\u201d</em></span>${canSell ? `<button class="sell" data-act="sell" data-id="${id}">Sell for $${sellPrice(id)}</button>` : ''}</div>`;
+}
+
+function bilumHTML() {
+  const lit = ui.anim && ui.anim.res.steps[ui.anim.i] && ui.anim.res.steps[ui.anim.i].k === 'wantok' ? ui.anim.res.steps[ui.anim.i].id : null;
+  const cells = [];
+  for (let i = 0; i < S.slots; i++) {
+    const id = S.wantok[i];
+    cells.push(id ? wantokHTML(id, { on: ui.picked === id, pop: lit === id }) : '<div class="slot"></div>');
+  }
+  return `<div class="bilum"><div class="bilum-label">Guides<span>${S.wantok.length}/${S.slots} Chiefs</span></div><div class="slots">${cells.join('')}</div>${infoHTML()}</div>`;
+}
+
+function headerHTML() {
+  const rd = ui.screen === 'title' ? '' : `<span class="chip">Mumu <b>${Math.min(S.round, MAX_ROUND)}</b> of ${MAX_ROUND}</span><span class="chip">Kina <b>$${S.kina}</b></span>`;
+  const btns = ui.screen === 'title' ? '' : `<button class="ghost" data-act="hands">Hands</button><button class="ghost" data-act="restart">New game</button>`;
+  return `<div class="bar"><div class="brand">MAMAI<i></i></div>${rd}${btns}</div>`;
+}
+
+function asideHTML() {
+  const target = TARGETS[S.round - 1];
+  const pct = Math.min(100, Math.round(100 * S.score / target));
+  const tw = S.twist;
+  return `
+    <div><div class="round-name">Mumu ${S.round}</div><div class="round-sub">Feed the village before the hands run out.</div></div>
+    ${tw ? `<div class="twist"><b>${tw.name} <span style="font-family:var(--f-body);font-size:12px;color:var(--muted)">${tw.en}</span></b>${tw.text}</div>` : ''}
+    <div class="target"><div class="lbl">Score to reach</div><div class="big">${S.score} <span style="color:var(--muted);font-size:18px">/ ${target}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
+    <div class="stats">
+      <div class="stat hands"><div class="n">${S.handsLeft}</div><div class="t">Hands</div></div>
+      <div class="stat disc"><div class="n">${S.discardsLeft}</div><div class="t">Discards</div></div>
+      <div class="stat deck"><div class="n">${S.deck.length}</div><div class="t">In bilum</div></div>
+    </div>
+    ${readoutHTML()}`;
+}
+
+function actionsHTML() {
+  const n = S.sel.size;
+  const canPlay = !ui.busy && n >= 1 && n <= 5 && S.handsLeft > 0;
+  const canDisc = !ui.busy && n >= 1 && S.discardsLeft > 0;
+  return `<button class="btn play" data-act="play" ${canPlay ? '' : 'disabled'}>Play hand</button>
+      <button class="btn disc" data-act="discard" ${canDisc ? '' : 'disabled'}>Discard${S.discardsLeft ? ' (' + S.discardsLeft + ')' : ''}</button>
+      <div class="sortbtns">Sort <button class="${S.sort === 'rank' ? 'on' : ''}" data-act="sort" data-by="rank">Rank</button><button class="${S.sort === 'suit' ? 'on' : ''}" data-act="sort" data-by="suit">Suit</button></div>`;
+}
+function playSkeleton() {
+  return `<div class="table"><aside class="panel" id="aside"></aside><section class="board">
+    <div id="bilumwrap"></div>
+    <div class="felt" id="felt" role="group" aria-label="The card table">
+      <div class="zone" id="zone"><span id="zlabel">Play zone</span></div>
+      <div class="pile" id="discpile"></div><div class="pile" id="deckpile"></div>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div class="hint-line">Tap cards to pick them. Drag to re-order your hand.</div>
+    <div class="actions" id="actions"></div>
+  </section></div>`;
+}
+/* the play screen keeps its board between renders, so cards can move instead of being redrawn */
+function renderPlay() {
+  if (!ui.boardBuilt || !$('#felt')) {
+    $('#app').innerHTML = headerHTML() + playSkeleton();
+    ui.boardBuilt = true;
+    boardInit();
+  } else {
+    const bar = $('#app .bar'); if (bar) bar.outerHTML = headerHTML();
+  }
+  $('#aside').innerHTML = asideHTML();
+  $('#bilumwrap').innerHTML = bilumHTML();
+  $('#actions').innerHTML = actionsHTML();
+  syncBoard();
+}
+
+function payoutHTML() {
+  const p = S.payout;
+  return `<div class="center-col"><div class="sheet">
+    <div class="tag">Mumu ${S.round} of ${MAX_ROUND}</div>
+    <h2>The village is fed.</h2>
+    <div class="lines">
+      <div><span>Feast reward</span><span>$${p.base}</span></div>
+      <div><span>Hands left over (${p.spare})</span><span>$${p.spare}</span></div>
+      <div><span>Savings interest</span><span>$${p.interest}</span></div>
+      ${p.shell ? `<div><span>Kina Shell</span><span>$${p.shell}</span></div>` : ''}
+      <div class="tot"><span>Earned</span><span>$${p.total}</span></div>
+    </div>
+    <button class="btn go" data-act="market">To the market</button>
+  </div></div>`;
+}
+
+function itemHTML(it, i) {
+  const afford = canBuy(S, it);
+  let tile, name, text, quip = '', prov = '', who = '', tint = '#555';
+  if (it.kind === 'wantok') { const w = WANTOK[it.id]; tile = chiefArt(w.art, it.g, ''); name = 'Chief ' + w.name; text = w.text; quip = quipFor(w, it.g); who = it.g === 'f' ? 'Meri' : 'Man'; prov = (who ? who + ' of ' : '') + w.prov + ': ' + w.icon; tint = w.tint; }
+  else if (it.kind === 'stori') {
+    const h = HANDS[it.type], lv = S.levels[it.type] || 1;
+    tile = artSvg('stori', ''); name = `Stori: ${h.name}`; tint = '#5b3d73';
+    text = `${h.name} goes from level ${lv} to ${lv + 1}: +${h.lc} Chips, +${h.lm} Mult.`;
+  } else { tile = artSvg('bilum', ''); name = 'Wider Circle'; text = `One more seat for a guide (${S.slots} to ${S.slots + 1}).`; tint = '#7a5a12'; }
+  const full = it.kind === 'wantok' && S.wantok.length >= S.slots;
+  const label = it.sold ? 'Taken' : full ? 'Guides full' : `Buy $${it.cost}`;
+  return `<div class="item${it.sold ? ' sold' : ''}" style="--tint:${tint}"><div class="tile">${tile}</div><h4>${esc(name)}</h4>${prov ? `<div class="provline">${esc(prov)}</div>` : ''}<p>${esc(text)}${quip ? ` <em class="quip">${esc(quip)}</em>` : ''}</p><button class="buy" data-act="buy" data-i="${i}" ${afford ? '' : 'disabled'}>${label}</button></div>`;
+}
+
+function shopHTML() {
+  const rr = 3 + ui.rerolls;
+  return `<div class="center-col" style="max-width:860px"><div class="sheet">
+    <div class="market-head"><div><div class="tag">After Mumu ${S.round}</div><h2>Maket</h2></div><div class="chip">Kina <b>$${S.kina}</b></div></div>
+    <div class="market">${S.shop.map(itemHTML).join('')}</div>
+    <div class="actions" style="justify-content:space-between">
+      <button class="btn small disc" data-act="reroll" ${S.kina >= rr ? '' : 'disabled'}>Reroll $${rr}</button>
+      <button class="btn go" data-act="next">Next feast: Mumu ${S.round + 1}</button>
+    </div>
+  </div>${bilumHTML()}</div>`;
+}
+
+function titleHTML() {
+  return `<div class="hero">
+    <h1>MAMAI</h1><i></i>
+    <p class="lead">Play poker hands at the market. Your goal is to play cards from your bilum, because they hold the goods you see on the cards: fish, spears, baskets and garden food. Chiefs are your guides, and each one bends the rules of a hand so it counts for more.</p>
+    <button class="btn play" data-act="start" style="font-size:24px;padding:14px 38px">Start</button>
+    ${ui.best ? `<div class="chip">Furthest feast: Mumu <b>${ui.best}</b> of ${MAX_ROUND}${ui.best >= MAX_ROUND ? ' (cleared)' : ''}</div>` : ''}
+    <div class="how"><h3>How it works</h3><ul>
+      <li>Each <b>Mumu</b> (feast) sets a score to reach. You have a few <b>hands</b> and <b>discards</b>.</li>
+      <li>Your hand is drawn from the bilum. Pick up to 5 cards and play them as a poker hand. Score is <b>Chips x Mult</b>.</li>
+      <li>Win a feast, collect <b>Kina</b>, and spend it at the <b>Maket</b> on Chiefs to guide you, hand upgrades and a wider circle for more guides.</li>
+      <li>You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.</li>
+      <li>Some feasts have a twist. Clear all ${MAX_ROUND} to win.</li>
+    </ul></div>
+    <div class="suitkey">${SUITS.map((u, i) => `<div class="sk s${i}">${suitSvg(i, '')}<b>${u.name}</b><span>${u.en}</span></div>`).join('')}</div>
+    <p class="note">A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Salim (sellers) and Gaden (gardeners). There are 22 Chiefs, one for every province, each wearing that province's icon and carrying two powers. The Chiefs are comic caricatures of the idea of the "big man", played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.</p>
+  </div>`;
+}
+
+function endHTML(won) {
+  const target = TARGETS[Math.min(S.round, MAX_ROUND) - 1];
+  return `<div class="center-col"><div class="sheet">
+    <div class="tag">${won ? 'All ' + MAX_ROUND + ' feasts cleared' : 'Mumu ' + S.round + ' of ' + MAX_ROUND}</div>
+    <h2>${won ? 'The whole village is fed.' : 'The hands ran out.'}</h2>
+    <div class="lines">
+      ${won ? '' : `<div><span>Score</span><span>${S.score} / ${target}</span></div>`}
+      <div><span>Hands played</span><span>${S.stats.handsPlayed}</span></div>
+      <div><span>Biggest hand</span><span>${S.stats.bestHand}</span></div>
+      <div><span>Guides with you</span><span>${S.wantok.length}</span></div>
+    </div>
+    ${S.wantok.length ? `<div class="slots" style="flex-wrap:wrap">${S.wantok.map(id => wantokHTML(id)).join('')}</div>` : ''}
+    <button class="btn play" data-act="start">${won ? 'Play again' : 'Try again'}</button>
+  </div></div>`;
+}
+
+function overlayHTML() {
+  if (ui.overlay !== 'hands') return '';
+  const rows = HAND_ORDER.map(t => {
+    const lv = (S && S.levels[t]) || 1, st = handStats(t, lv);
+    return `<tr><td>${HANDS[t].name}<small>${HANDS[t].tp}</small></td><td>Lv ${lv}</td><td>${st.chips} x ${st.mult}</td></tr>`;
+  }).join('');
+  return `<div class="veil" data-act="closeov"><div class="modal" role="dialog" aria-label="Poker hands" data-keep>
+    <h3>Hands</h3><table><thead><tr><th>Hand</th><th>Level</th><th>Chips x Mult</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="note">Tok Pisin names are flavour and still to be checked. Buy a Stori at the Maket to raise a hand's level.</div>
+    <button class="btn small go" data-act="closeov">Close</button></div></div>`;
+}
+
+function render() {
+  const scr = ui.screen;
+  let body;
+  if (scr === 'play') { renderPlay(); $('#layer').innerHTML = overlayHTML() + (ui.toast ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ''); return; }
+  ui.boardBuilt = false;
+  if (scr === 'title') body = titleHTML();
+  else if (scr === 'payout') body = payoutHTML();
+  else if (scr === 'shop') body = shopHTML();
+  else if (scr === 'lost') body = endHTML(false);
+  else body = endHTML(true);
+  $('#app').innerHTML = headerHTML() + body;
+  $('#layer').innerHTML = overlayHTML() + (ui.toast ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : '');
+}
+function say(msg) { ui.toast = msg; render(); clearTimeout(say.t); say.t = setTimeout(() => { ui.toast = ''; render(); }, 1800); }
+
+/* ---- actions ---- */
+function startGame() {
+  S = newGame();
+  ui.screen = 'play'; ui.picked = null; ui.anim = null; ui.busy = false; ui.overlay = null; ui.boardBuilt = false;
+  startRound(S);
+  render();
+}
+async function doPlay() {
+  if (ui.busy) return;
+  const p = playHand(S);
+  if (!p) return;
+  ui.busy = true; ui.picked = null;
+  const res = p.res;
+  ui.anim = { played: p.played, res, i: -1 };
+  render();                                   // the picked cards glide into the play zone
+  const beat = REDUCED ? 120 : 560;
+  await sleep(REDUCED ? 120 : 700);
+  for (let i = 0; i < res.steps.length; i++) {
+    ui.anim.i = i; render(); fxStep(res.steps[i], res);
+    await sleep(beat);
+  }
+  ui.anim.i = res.steps.length; render(); fxTotal(res);
+  await sleep(REDUCED ? 200 : 950);
+  const out = commitHand(S, p.played, res);
+  ui.anim = null;
+  if (out === 'continue') { ui.busy = false; render(); return; }   // played cards fly to the discard pile, new ones are dealt
+  render();
+  await sleep(REDUCED ? 60 : 800);
+  ui.busy = false;
+  if (out === 'won') {
+    saveBest(S.round);
+    if (S.round >= MAX_ROUND) ui.screen = 'won';
+    else { S.payout = roundPayout(S); ui.screen = 'payout'; }
+  } else { ui.screen = 'lost'; saveBest(S.round - 1); }
+  render();
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  if (el.classList.contains('veil') && e.target.closest('[data-keep]')) return;
+  const act = el.dataset.act;
+  if (act === 'start') return startGame();
+  if (act === 'restart') { ui.screen = 'title'; ui.overlay = null; return render(); }
+  if (act === 'hands') { ui.overlay = 'hands'; return render(); }
+  if (act === 'closeov') { ui.overlay = null; return render(); }
+  if (!S || ui.busy) return;
+  if (act === 'sort') { S.sort = el.dataset.by; sortHand(S); return render(); }
+  if (act === 'play') return doPlay();
+  if (act === 'discard') { if (discardSel(S)) { if (S.lastDiscardPay) say(`+$${S.lastDiscardPay} from the discard`); else render(); } return; }
+  if (act === 'pickw') { ui.picked = ui.picked === el.dataset.id ? null : el.dataset.id; ui.shoutN = (ui.shoutN || 0) + 1; return render(); }
+  if (act === 'sell') { const id = el.dataset.id; S.kina += sellPrice(id); S.wantok = S.wantok.filter(w => w !== id); delete S.gender[id]; ui.picked = null; say(`${WANTOK[id].name} sold for $${sellPrice(id)}`); return; }
+  if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
+  if (act === 'buy') { const it = S.shop[+el.dataset.i]; if (buy(S, it)) { say(it.kind === 'wantok' ? `${WANTOK[it.id].name} joins your guides` : it.kind === 'stori' ? `${HANDS[it.type].name} is now level ${S.levels[it.type]}` : 'Your circle of guides has grown'); } return; }
+  if (act === 'reroll') { const cost = 3 + ui.rerolls; if (S.kina >= cost) { S.kina -= cost; ui.rerolls++; S.shop = genShop(S); render(); } return; }
+  if (act === 'next') { S.round += 1; startRound(S); ui.screen = 'play'; ui.picked = null; return render(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.overlay) { ui.overlay = null; render(); } });
+
+/* a viewer who has the page open when it is republished keeps their game */
+if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
+  try { window.claude.hot.snapshot(() => ({ best: ui.best })); } catch (e) {}
+}
+render();
+</script>
+</body></html>
