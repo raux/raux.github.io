@@ -177,8 +177,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes tableshake { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-4px,2px); } 40% { transform: translate(4px,-2px); } 60% { transform: translate(-3px,-1px); } 80% { transform: translate(2px,1px); } }
 .zone { position: absolute; border: 2px dashed rgba(252,209,22,.22); border-radius: 18px; background: rgba(0,0,0,.14); transition: border-color .3s, background .3s; }
 .zone.live { border-color: rgba(252,209,22,.65); background: rgba(252,209,22,.06); }
+#zlabel .zc, #zlabel .zm { font-family: var(--f-big); color: #fff; padding: 1px 7px; border-radius: 7px; margin-left: 6px; font-size: 15px; }
+#zlabel .zc { background: #2d62b0; } #zlabel .zm { background: var(--red); margin-left: 0; } #zlabel .zx { margin: 0 4px; color: var(--ink); }
 #zlabel { position: absolute; left: 12px; bottom: 5px; font-family: var(--f-display); font-size: 15px; letter-spacing: .04em; color: rgba(244,236,223,.7); white-space: nowrap; }
-.zone.live #zlabel { color: var(--gold); }
+.zone.live #zlabel { color: var(--gold); opacity: 0; }   /* the scoreboard names the hand while scoring */
 .pile { position: absolute; left: 0; top: 0; width: var(--pw, var(--cw)); height: calc(var(--pw, var(--cw)) * 1.4); pointer-events: none; transition: opacity .3s; z-index: 1; }
 .pile.empty { opacity: .45; }
 .pile i { position: absolute; inset: 0; border-radius: 9px; border: 1px solid rgba(0,0,0,.55);
@@ -282,6 +284,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .how b { color: var(--gold); }
 .how h3, .modal h3 { font-family: var(--f-display); font-weight: 400; font-size: 20px; margin: 0; }
 .how ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
+.how summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+.how summary::-webkit-details-marker { display: none; }
+.how summary::after { content: '+'; font-family: var(--f-display); font-size: 22px; color: var(--gold); line-height: 1; }
+.how[open] summary::after { content: '\2212'; }
+.how[open] summary { margin-bottom: 8px; }
+.how .note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
 .suitkey { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 14px 0 6px; }
 .suitkey .sk { display: grid; justify-items: center; gap: 1px; width: 74px; padding: 8px 4px 7px; border-radius: 10px; background: var(--card); color: var(--card-ink); box-shadow: 0 2px 0 rgba(0,0,0,.35); }
 .suitkey .sk svg { width: 30px; height: 30px; }
@@ -387,6 +395,80 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #aside .stat .n { font-size: 19px; } #aside .stat .t { font-size: 8px; }
 }
 @media (max-width: 760px) { .actions .btn { flex: 1 1 0; min-width: 0; max-width: 220px; } .sortbtns { flex-basis: 100%; justify-content: center; } }
+/* ---- phones, pass two: fit one screen inside a real phone browser (about 390 x 660 once the bars are gone) ---- */
+@media (max-width: 760px) {
+  body { padding-block: 6px 0; }
+  .app { gap: 8px; }
+  .brand { font-size: 20px; gap: 3px; } .brand i { height: 4px; }
+  .table, .board { gap: 8px; }
+  /* the heads-up strip: market and boss on top, target and counts below */
+  #aside.panel { padding: 8px 10px; gap: 6px 10px; border-radius: 12px; }
+  #aside .rhead .round-name { font-size: 16px; }
+  #aside .rhead .tag { font-size: 10px; }
+  #aside .boss { grid-template-columns: 32px minmax(0, 1fr); padding: 5px 7px; font-size: 11.5px; align-items: center; }
+  #aside .boss .face { width: 32px; height: 32px; border-radius: 8px; }
+  #aside .boss > div:last-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  #aside .boss .bn { font-size: 13px; }
+  #aside .target .lbl { display: none; }
+  #aside .readout { display: none; }          /* the hand preview moves onto the table */
+  /* Chief tray: small tiles; tapping a Chief opens a pop-over instead of pushing the table down */
+  .bilum { padding: 15px 6px 6px; border-radius: 12px 12px 24px 24px; }
+  .bilum-label { top: -10px; font-size: 12px; padding: 0 10px; }
+  .slot, .wt { max-width: 50px; border-width: 2px; }
+  .wt .nm { font-size: 8.5px; }
+  .wt-info:not(:has(b)) { display: none; }
+  .wt-info:has(b) { position: absolute; left: 6px; right: 6px; top: calc(100% - 6px); z-index: 50; margin: 0; padding: 9px 11px;
+    background: var(--ground-2); border: 1px solid var(--gold-deep); border-radius: 12px; box-shadow: 0 14px 28px -10px rgba(0,0,0,.85); }
+  /* Play, Discard and Sort on one row */
+  .actions { flex-wrap: nowrap; gap: 8px; padding: 8px 16px max(8px, env(safe-area-inset-bottom, 0px)); }
+  .actions .btn { padding: 11px 10px; font-size: 17px; }
+  .sortbtns { flex: 0 0 auto; flex-basis: auto; flex-direction: column; gap: 4px; }
+  .sortbtns .lbl { display: none; }
+  .sortbtns button { padding: 3px 8px; font-size: 11px; }
+  /* the route: one row of faces, only the current stop named (the title keeps all names) */
+  .route:not(.full) { grid-template-columns: repeat(8, minmax(0, 1fr)); row-gap: 0; }
+  .route:not(.full) i { width: 30px; height: 30px; }
+  .route:not(.full) i b { width: 14px; height: 14px; font-size: 9px; right: -4px; bottom: -3px; }
+  .route:not(.full) li span { display: none; }
+  .route:not(.full) li.here span, .route:not(.full) li.stuck span { display: block; position: absolute; top: 33px; font-size: 10px; max-width: none; }
+  .route:not(.full) li.here, .route:not(.full) li.stuck { padding-bottom: 14px; }
+  /* title */
+  .hero { margin-top: 4px; gap: 12px; }
+  .hero h1 { font-size: 64px; }
+  .hero p.lead { font-size: 15px; line-height: 1.35; }
+  .hero .btn.play { font-size: 20px !important; padding: 11px 34px !important; }
+  .route.full i { width: 36px; height: 36px; }
+  .how { padding: 10px 14px; font-size: 13px; }
+  .how h3 { font-size: 17px; }
+  .suitkey { margin: 0; gap: 8px; }
+  .suitkey .sk { width: 66px; padding: 6px 3px 5px; }
+  .suitkey .sk svg { width: 24px; height: 24px; }
+  .suitkey .sk b { font-size: 15px; }
+  /* sheets: payout, Stoa, end */
+  .center-col { margin-top: 4px; gap: 8px; }
+  .sheet { padding: 12px; gap: 9px; border-radius: 14px; }
+  .sheet h2 { font-size: 22px; }
+  .lines { font-size: 13px; gap: 4px; }
+  .lines div { padding-bottom: 3px; }
+  .lines .tot { font-size: 21px; }
+  .taunt { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .taunt .face { width: 64px; height: 64px; border-radius: 14px; }
+  .taunt .speech { padding: 8px 12px; }
+  .taunt .speech p { font-size: 15px; margin: 2px 0 6px; }
+  .sheet .slots .wt { max-width: 50px; }
+  /* the Stoa: swipe through the items sideways */
+  .market { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; margin: 0 -12px; padding: 2px 12px 6px; scrollbar-width: none; }
+  .market::-webkit-scrollbar { display: none; }
+  .market .item { flex: 0 0 60%; scroll-snap-align: start; padding: 10px; gap: 6px; }
+  .item .tile { aspect-ratio: 2.3; }
+  .item .tile svg { height: 100%; width: auto; }
+  .sheet .actions .btn { font-size: 16px; padding: 10px 12px; }
+  .sheet .actions .btn.go { flex: 1 1 auto; }
+  .item h4 { font-size: 15px; }
+  .item p { min-height: 0; font-size: 12px; }
+  .item .buy { padding: 7px 8px; font-size: 14px; }
+  .market-head h2 { font-size: 24px; }
+}
 /* landscape phones: keep the two columns, but compact */
 @media (max-height: 560px) and (min-width: 761px) {
   .table { grid-template-columns: 220px minmax(0, 1fr); gap: 10px; }
@@ -1082,7 +1164,17 @@ function boardMeasure() {
   const W = f.clientWidth || 640;
   // phones get bigger cards that overlap in the fan, and slimmer piles so the play zone stays wide
   const narrow = W < 560;
-  const cw = narrow ? clampN(Math.round(W / 5.6), 54, 72) : clampN(Math.round(W / 9), 54, 90), ch = Math.round(cw * 1.4);
+  let cw = narrow ? clampN(Math.round(W / 5.6), 54, 72) : clampN(Math.round(W / 9), 54, 90);
+  if (narrow) {
+    // the table gets whatever height is left between it and the Play button, and the cards shrink to fit
+    const top = f.getBoundingClientRect().top + (window.scrollY || 0);
+    const act = document.getElementById('actions'), actH = act ? act.offsetHeight : 64;
+    const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+    const avail = vh - top - actH - 10;
+    const maxCh = (avail - 50) / 2.44;              // felt height is about 2.44 card heights plus 50px of gaps
+    cw = clampN(Math.min(cw, Math.floor(maxCh / 1.4)), 44, 72);
+  }
+  const ch = Math.round(cw * 1.4);
   const pw = narrow ? Math.round(cw * 0.66) : cw, ph = Math.round(pw * 1.4), gap = narrow ? 8 : 14;
   Object.assign(board, { W, cw, ch, pw, narrow });
   board.zoneY = 20 + ch / 2;
@@ -1229,7 +1321,7 @@ function layoutBoard() {
   if (zl) {
     const sel = S.hand.filter(c => S.sel.has(c.id));
     if (a) zl.textContent = `${HANDS[a.res.type].name} · level ${a.res.level}`;
-    else if (sel.length) { const pv = previewScore(sel, S); zl.textContent = HANDS[pv.type].name; }
+    else if (sel.length) { const pv = previewScore(sel, S); zl.innerHTML = `${HANDS[pv.type].name} <span class="zc">${pv.chips}</span><span class="zx">x</span><span class="zm">${pv.mult}</span>`; }
     else zl.textContent = 'Play zone';
     board.zone.classList.toggle('live', !!a);
   }
@@ -1631,7 +1723,7 @@ function actionsHTML() {
   const canDisc = !ui.busy && n >= 1 && S.discardsLeft > 0;
   return `<button class="btn play" data-act="play" ${canPlay ? '' : 'disabled'}>Play hand</button>
       <button class="btn disc" data-act="discard" ${canDisc ? '' : 'disabled'}>Discard${S.discardsLeft ? ' (' + S.discardsLeft + ')' : ''}</button>
-      <div class="sortbtns">Sort <button class="${S.sort === 'rank' ? 'on' : ''}" data-act="sort" data-by="rank">Rank</button><button class="${S.sort === 'suit' ? 'on' : ''}" data-act="sort" data-by="suit">Suit</button></div>`;
+      <div class="sortbtns"><span class="lbl">Sort</span> <button class="${S.sort === 'rank' ? 'on' : ''}" data-act="sort" data-by="rank">Rank</button><button class="${S.sort === 'suit' ? 'on' : ''}" data-act="sort" data-by="suit">Suit</button></div>`;
 }
 function playSkeleton() {
   return `<div class="table"><aside class="panel" id="aside"></aside><section class="board">
@@ -1665,8 +1757,8 @@ function bossHTML(b) {
   return `<div class="boss"><div class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</div><div><div class="bn">${esc(b.name)}</div><div class="br">Boss vendor · ${esc(b.role)}</div>${esc(b.text)}<span class="says">\u201c${esc(b.says)}\u201d</span></div></div>`;
 }
 /* The PMV route: eight stops. cur = the market you are at (0 = not started, 9 = all done). */
-function routeHTML(cur, stuck) {
-  return `<ol class="route" aria-label="The eight markets">${MARKETS.map((m, i) => {
+function routeHTML(cur, stuck, full) {
+  return `<ol class="route${full ? ' full' : ''}" aria-label="The eight markets">${MARKETS.map((m, i) => {
     const n = i + 1, st = n < cur ? 'done' : n === cur ? (stuck ? 'stuck' : 'here') : '';
     const b = m.boss;
     return `<li class="${st}"${n === cur ? ' aria-current="step"' : ''} title="${esc(m.name)}: ${esc(b.name)}"><i style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}${n < cur ? '<b>\u2713</b>' : ''}</i><span>${m.short}</span></li>`;
@@ -1724,16 +1816,16 @@ function titleHTML() {
     <p class="lead">Eight big markets in Port Moresby, one PMV ride after another. Play poker hands at each market. Your goal is to play cards from your bilum, because they hold the goods you see on the cards: fish, spears, pigs and garden food. Chiefs are your guides, and each one bends the rules of a hand so it counts for more.</p>
     <button class="btn play" data-act="start" style="font-size:24px;padding:14px 38px">Start</button>
     ${ui.best ? `<div class="chip">Furthest: ${MARKETS[Math.min(ui.best, MAX_ROUND) - 1].name}, <b>${ui.best}</b> of ${MAX_ROUND}${ui.best >= MAX_ROUND ? ' (all done)' : ''}</div>` : ''}
-    ${routeHTML(0)}
-    <div class="how"><h3>How it works</h3><ul>
+    ${routeHTML(0, false, true)}
+    <details class="how"${innerWidth > 760 ? ' open' : ''}><summary><h3>How it works</h3></summary><ul>
       <li>Each <b>market</b> has a sales target to reach. You have a few <b>hands</b> and <b>discards</b> there.</li>
       <li>Your hand is drawn from the bilum. Pick up to 5 cards and play them as a poker hand. Score is <b>Chips x Mult</b>.</li>
       <li>Hit the target, collect <b>Kina</b>, and spend it at the <b>Stoa</b> (trade store) on Chiefs to guide you, hand upgrades and a wider circle for more guides.</li>
       <li>You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.</li>
       <li>Every market has a <b>boss vendor</b> with a house rule that makes it harder. Sell out at all ${MAX_ROUND}, ending at Gordons, to win.</li>
-    </ul></div>
+    </ul>
+    <p class="note">A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 22 Chiefs, one for every province, each wearing that province's icon and carrying two powers. The Chiefs are comic caricatures of the idea of the "big man", played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.</p></details>
     <div class="suitkey">${SUITS.map((u, i) => `<div class="sk s${i}">${suitSvg(i, '')}<b>${u.name}</b><span>${u.en}</span></div>`).join('')}</div>
-    <p class="note">A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 22 Chiefs, one for every province, each wearing that province's icon and carrying two powers. The Chiefs are comic caricatures of the idea of the "big man", played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.</p>
   </div>`;
 }
 
