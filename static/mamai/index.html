@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Mamai: a Balatro-style card game with Papua New Guinea culture. Take the PMV to eight big markets in Port Moresby, beat each boss vendor with poker hands, with comic big-man Chiefs as your guides."><meta name="theme-color" content="#15110f"><title>Mamai | raux.github.io</title><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Mamai: a Balatro-style card game with Papua New Guinea culture. Take the PMV to eight big markets in Port Moresby: two build-up rounds, then the boss vendor, with comic big-man Chiefs as your guides."><meta name="theme-color" content="#15110f"><title>Mamai | raux.github.io</title><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
@@ -77,6 +77,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes gloat { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-2px); } }
 .rm .taunt .face { animation: none; }
 @media (prefers-reduced-motion: reduce) { .taunt .face { animation: none; } }
+.day { list-style: none; margin: 6px 0 2px; padding: 0; display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.day li { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.day li.sep { border: 0; padding: 0; width: 10px; height: 2px; background: var(--line); border-radius: 0; }
+.day li.done { color: #fff; background: var(--leaf); border-color: var(--leaf); }
+.day li.here { color: #2a1f00; background: var(--gold); border-color: var(--gold); }
+.day li.bosslvl { border-color: rgba(211,22,44,.6); }
+.day li.bosslvl.here { background: var(--red); border-color: var(--red); color: #fff; }
+.day .bf { width: 18px; height: 18px; border-radius: 50%; margin: -2px 0 -2px -5px; background: rgba(0,0,0,.25); }
+.sheet .day { margin: 0; }
+.boss.later { background: rgba(255,255,255,.03); border-color: var(--line); border-style: dashed; }
+.boss.later .bn { color: var(--ink); }
+.boss.later .face { filter: saturate(.75); }
 .boss { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: start; border-radius: 12px; padding: 9px 10px; background: rgba(211,22,44,.12); border: 1px solid rgba(211,22,44,.5); font-size: 13px; }
 .boss .face { width: 58px; height: 58px; border-radius: 12px; background: var(--tint, #555); border: 2px solid rgba(255,255,255,.2); }
 .boss .face svg { width: 100%; height: 100%; display: block; }
@@ -411,6 +423,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   #aside .boss .bn { font-size: 13px; }
   #aside .target .lbl { display: none; }
   #aside .readout { display: none; }          /* the hand preview moves onto the table */
+  #aside .boss.later > div:last-child > .br:first-child { display: inline; margin-right: 5px; font-size: 10px; }
+  #aside .rhead .tag { display: none; } #aside .rhead { flex-wrap: nowrap; justify-content: space-between; align-items: center; } #aside .rhead .round-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } #aside .day { margin: 0; flex: 0 0 auto; } #aside .day li { font-size: 10.5px; padding: 1px 6px; } #aside .day .bf { width: 15px; height: 15px; }
   /* Chief tray: small tiles; tapping a Chief opens a pop-over instead of pushing the table down */
   .bilum { padding: 15px 6px 6px; border-radius: 12px 12px 24px 24px; }
   .bilum-label { top: -10px; font-size: 12px; padding: 0 10px; }
@@ -599,7 +613,7 @@ const WANTOK = {
               shouts: ['Mind the feathers!', 'Do not stand behind me. I am wide.', 'This is my small headdress.'],
               card: c => (c.rank === 14 ? { m: 6 } : isFace(c.rank) ? { c: 10 } : null) },
   kokonas:  { name: 'Kokonas',     cost: 6, tint: '#2c7a4b', art: 'kokonas',
-              text: 'Each scored Gaden card gives +3 Mult. Earn $1 after every market.',
+              text: 'Each scored Gaden card gives +3 Mult. Earn $1 after every round.',
               quip: 'Sits in the shade and takes the credit.',
               shouts: ['I planted that. In my head.', 'Shade is a form of leadership.', 'The garden grows by itself. I supervise.'],
               card: c => (c.suit === GADEN ? { m: 3 } : null), payout: 1 },
@@ -624,32 +638,32 @@ const WANTOK = {
               shouts: ['Kaukau is not a side dish!', 'My grandfather ate kaukau. Respect.', 'Smell that? That is leadership.'],
               hand: x => ({ c: x.S.deck.length }), card: c => (c.rank <= 5 ? { m: 2 } : null) },
   saksak:   { name: 'Saksak',      cost: 5, tint: '#4d6a73', art: 'saksak',
-              text: '+20 Chips for every discard you have left. Spare hands pay an extra $1 each after a market.',
+              text: '+20 Chips for every discard you have left. Spare hands pay an extra $1 each after a round.',
               quip: 'Counts every discard like a miser counts shells.',
               shouts: ['Keep the discards. Keep everything.', 'Never throw away a card you can sulk over.', 'I will save it for a feast. Another feast.'],
               hand: x => (x.S.discardsLeft > 0 ? { c: 20 * x.S.discardsLeft } : null), passive: { spareBonus: 1 } },
   tackle:   { name: 'Sixth Tackle', cost: 6, tint: '#2f5d8a', art: 'tackle',
-              text: 'Your last hand at a market scores x2 Mult. A lone High Card gets +25 Chips.',
+              text: 'Your last hand of a round scores x2 Mult. A lone High Card gets +25 Chips.',
               quip: 'Only wakes up in the last minute.',
               shouts: ['Now it is my minute!', 'I was only stretching until now.', 'Referee, I would like to speak.'],
               hand: x => mix(x.S.handsLeft === 1 ? { x: 2 } : null, x.type === 'high' ? { c: 25 } : null) },
   lakatoi:  { name: 'Lakatoi',     cost: 7, tint: '#1f6f78', art: 'lakatoi',
-              text: '+1 hand size. Earn $1 after every market.',
+              text: '+1 hand size. Earn $1 after every round.',
               quip: '{His} boat always has room for one more card.',
               shouts: ['Room for one more!', 'The sea is a road. I drive slowly.', 'The cargo is fine. The cargo is always fine.'],
               passive: { handSize: 1 }, payout: 1 },
   kopi:     { name: 'Kopi',        cost: 7, tint: '#5a3a28', art: 'kopi',
-              text: '+1 Hand at every market. With 3 or more hands left, +20 Chips.',
+              text: '+1 Hand every round. With 3 or more hands left, +20 Chips.',
               quip: 'Cup number nine. Hands are shaking, in a good way.',
               shouts: ['One more cup and I will explain everything.', 'I am not shaking. The world is.', 'Cup number ten. I feel great.'],
               passive: { hands: 1 }, hand: x => (x.S.handsLeft >= 3 ? { c: 20 } : null) },
   toksave:  { name: 'Tok Save',    cost: 5, tint: '#c47a12', art: 'toksave',
-              text: '+1 Discard at every market. The interest cap rises from $5 to $8.',
+              text: '+1 Discard every round. The interest cap rises from $5 to $8.',
               quip: 'Knows everything. Will tell you twice.',
               shouts: ['I already knew that.', 'As I told you earlier. And before.', 'Let me explain, slowly, three times.'],
               passive: { discards: 1, interestCap: 3 } },
   kina:     { name: 'Kina',        cost: 5, tint: '#9a7b2f', art: 'kina',
-              text: 'Earn $3 after every market. Each scored Pik card gives +15 Chips.',
+              text: 'Earn $3 after every round. Each scored Pik card gives +15 Chips.',
               quip: 'Charges a small fee. Always small.',
               shouts: ['A small fee. Very small.', 'Shells add up, my friend.', 'I accept kina, shells, and respect.'],
               payout: 3, card: c => (c.suit === PIK ? { c: 15 } : null) },
@@ -690,12 +704,12 @@ const WANTOK = {
               shouts: ['Hanging on is a skill.', 'I did not fall. I descended.', 'Nobody can see me up here.'],
               hand: x => ({ m: Math.max(0, x.S.hand.length - x.played.length) }), passive: { handSize: 1 } },
   karkar:   { name: 'Karkar',      cost: 5, tint: '#c4531a', art: 'karkar',
-              text: 'Your first hand at each market gets +40 Chips. Two Pair gets +6 Mult.',
+              text: 'Your first hand each round gets +40 Chips. Two Pair gets +6 Mult.',
               quip: 'Rumbles all morning. Erupts at the right time.',
               shouts: ['Do not mind the smoke.', 'I am only rumbling, so far.', 'It is under control. Mostly.'],
               hand: x => mix(firstHand(x.S) ? { c: 40 } : null, x.type === 'twopair' ? { m: 6 } : null) },
   wev:      { name: 'Wev',         cost: 7, tint: '#2a8fbd', art: 'wev',
-              text: '+2 Mult for every hand you already played at this market. +1 Discard at every market.',
+              text: '+2 Mult for every hand you already played this round. +1 Discard every round.',
               quip: 'Surfs the table. Nobody asked him to.',
               shouts: ['Catch the wave!', 'Big set coming. Big, big set.', 'Surf is up. The table is not water.'],
               hand: x => { const n = derived(x.S).hands - x.S.handsLeft; return n > 0 ? { m: 2 * n } : null; }, passive: { discards: 1 } },
@@ -755,7 +769,16 @@ const MARKETS = [
   { name: '9-Mile Market',   short: '9-Mile',   line: 'Out on the highway. The PMVs stop here on the way into town.' },
   { name: 'Gordons Market',  short: 'Gordons',  line: 'The big one. Everybody in Moresby is here.' },
 ];
-const TARGETS = [300, 500, 870, 1500, 2550, 4300, 7000, 11000];
+/* Each market is a day of three rounds: Moning (morning), Belo (midday), then the Bos, the boss vendor.
+   TARGETS is each market's base sales target; the rounds multiply it, like Balatro's small, big and boss blinds. */
+const TARGETS = [300, 550, 1000, 1800, 3100, 5300, 8500, 13000];
+const LEVELS = [
+  { id: 'moning', name: 'Moning', en: 'Morning', x: 1,   pay: 3 },
+  { id: 'belo',   name: 'Belo',   en: 'Midday',  x: 1.5, pay: 4 },
+  { id: 'bos',    name: 'Bos',    en: 'The boss', x: 2,  pay: 5 },
+];
+const BOSS_STAGE = LEVELS.length - 1;
+const targetOf = (S, round = S.round, stage = S.stage || 0) => Math.round(TARGETS[round - 1] * LEVELS[stage].x / 10) * 10;
 /* Every market has a boss vendor with one house rule (Balatro's boss blind).
    Rule keys: debuff (a suit scores nothing), debuffFace (J, Q, K score nothing), hands, discards, handSize.
    why = the short word stamped on a card that does not score. Names and lines are to be checked. */
@@ -845,7 +868,7 @@ function previewScore(played, S) {
 /* ---- game flow ---- */
 function newGame() {
   return {
-    phase: 'play', round: 1, kina: 4, wantok: [STARTER], gender: { [STARTER]: rollGender() }, slots: 5, levels: {},
+    phase: 'play', round: 1, stage: 0, kina: 4, wantok: [STARTER], gender: { [STARTER]: rollGender() }, slots: 5, levels: {},
     deck: [], hand: [], discard: [], sel: new Set(), handsLeft: 0, discardsLeft: 0,
     score: 0, twist: null, shop: null, last: null, sort: 'rank', payout: null, stats: { handsPlayed: 0, bestHand: 0 },
   };
@@ -860,7 +883,7 @@ function drawUp(S) {
   sortHand(S);
 }
 function startRound(S) {
-  S.twist = TWISTS[S.round] || null;
+  S.twist = (S.stage || 0) === BOSS_STAGE ? (TWISTS[S.round] || null) : null;   // the boss rule only in the boss round
   const d = derived(S);
   S.deck = shuffle(makeDeck());
   S.hand = []; S.discard = []; S.sel = new Set();
@@ -884,7 +907,7 @@ function commitHand(S, played, res) {
   S.stats.bestHand = Math.max(S.stats.bestHand, res.total);
   S.last = { type: res.type, total: res.total };
   drawUp(S);
-  if (S.score >= TARGETS[S.round - 1]) return 'won';
+  if (S.score >= targetOf(S)) return 'won';
   if (S.handsLeft < 1 || !S.hand.length) return 'lost';
   return 'continue';
 }
@@ -899,8 +922,15 @@ function discardSel(S) {
   drawUp(S);
   return true;
 }
+/* after a round is won: next round in the same market, or on to the next market after the boss */
+function nextRound(S) {
+  if ((S.stage || 0) < BOSS_STAGE) S.stage = (S.stage || 0) + 1;
+  else { S.round += 1; S.stage = 0; }
+  startRound(S);
+}
+const isLastRound = S => S.round >= MAX_ROUND && (S.stage || 0) >= BOSS_STAGE;
 function roundPayout(S) {
-  const base = 3 + Math.ceil(S.round / 2);
+  const base = LEVELS[S.stage || 0].pay;
   const spare = S.handsLeft * (1 + sumPassive(S, 'spareBonus'));
   const interest = Math.min(5 + sumPassive(S, 'interestCap'), Math.floor(S.kina / 5));
   const shell = S.wantok.reduce((n, id) => n + (WANTOK[id].payout || 0), 0);
@@ -1696,18 +1726,18 @@ function bilumHTML() {
 }
 
 function headerHTML() {
-  const rd = ui.screen === 'title' ? '' : `<span class="chip mk">${MARKETS[Math.min(S.round, MAX_ROUND) - 1].short} <b>${Math.min(S.round, MAX_ROUND)}</b> of ${MAX_ROUND}</span><span class="chip">Kina <b>$${S.kina}</b></span>`;
+  const rd = ui.screen === 'title' ? '' : `<span class="chip mk">${MARKETS[Math.min(S.round, MAX_ROUND) - 1].short} <b>${Math.min(S.round, MAX_ROUND)}</b>/${MAX_ROUND} · ${LEVELS[S.stage || 0].name}</span><span class="chip">Kina <b>$${S.kina}</b></span>`;
   const btns = ui.screen === 'title' ? '' : `<button class="ghost${sfx.on ? '' : ' off'}" data-act="sound" aria-pressed="${sfx.on}" title="Sound effects">Sound<span class="lg">${sfx.on ? ' on' : ' off'}</span></button><button class="ghost" data-act="hands">Hands</button><button class="ghost" data-act="restart">New<span class="lg"> game</span></button>`;
   return `<div class="bar"><div class="brand">MAMAI<i></i></div>${rd}${btns}</div>`;
 }
 
 function asideHTML() {
-  const target = TARGETS[S.round - 1];
+  const target = targetOf(S);
   const pct = Math.min(100, Math.round(100 * S.score / target));
-  const tw = S.twist;
+  const tw = S.twist, boss = curBoss();
   return `
-    <div class="rhead"><div class="tag">Market ${S.round} of ${MAX_ROUND}</div><div class="round-name">${MARKETS[S.round - 1].name}</div><div class="round-sub">${MARKETS[S.round - 1].line}</div></div>
-    ${tw ? bossHTML(tw) : ''}
+    <div class="rhead"><div class="tag">Market ${S.round} of ${MAX_ROUND}</div><div class="round-name">${MARKETS[S.round - 1].name}</div>${dayHTML()}<div class="round-sub">${MARKETS[S.round - 1].line}</div></div>
+    ${tw ? bossHTML(tw) : bossHTML(boss, true)}
     <div class="target"><div class="lbl">Sales target</div><div class="big"><span>${S.score}</span><span class="of">of</span><span class="goal">${target}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
     <div class="stats">
       <div class="stat hands"><div class="n">${S.handsLeft}</div><div class="t">Hands</div></div>
@@ -1753,8 +1783,19 @@ function renderPlay() {
   syncBoard();
 }
 
-function bossHTML(b) {
-  return `<div class="boss"><div class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</div><div><div class="bn">${esc(b.name)}</div><div class="br">Boss vendor · ${esc(b.role)}</div>${esc(b.text)}<span class="says">\u201c${esc(b.says)}\u201d</span></div></div>`;
+/* the boss card: live in the boss round, a heads-up "later today" card in Moning and Belo */
+function bossHTML(b, later) {
+  return `<div class="boss${later ? ' later' : ''}"><div class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</div><div>${later ? '<div class="br">Boss later today</div>' : ''}<div class="bn">${esc(b.name)}</div><div class="br">${later ? '' : 'Boss vendor · '}${esc(b.role)}</div>${esc(b.text)}${later ? '' : `<span class="says">\u201c${esc(b.says)}\u201d</span>`}</div></div>`;
+}
+const curBoss = () => MARKETS[Math.min(S.round, MAX_ROUND) - 1].boss;
+/* the day at one market: Moning, Belo, then the boss */
+function dayHTML(shown) {
+  const st = shown == null ? (S.stage || 0) : shown, b = curBoss();
+  return `<ol class="day" aria-label="Rounds at this market">${LEVELS.map((l, i) => {
+    const cls = i < st ? 'done' : i === st ? 'here' : '';
+    const label = i === BOSS_STAGE ? `${chiefArt(b.id, b.g, 'bf')}Boss` : l.name;
+    return `<li class="${cls}${i === BOSS_STAGE ? ' bosslvl' : ''}"${i === st ? ' aria-current="step"' : ''} title="${esc(l.en)}">${i < st ? '\u2713 ' : ''}${label}</li>`;
+  }).join('<li class="sep" aria-hidden="true"></li>')}</ol>`;
 }
 /* The PMV route: eight stops. cur = the market you are at (0 = not started, 9 = all done). */
 function routeHTML(cur, stuck, full) {
@@ -1768,12 +1809,16 @@ function routeHTML(cur, stuck, full) {
 function payoutHTML() {
   const p = S.payout;
   return `<div class="center-col"><div class="sheet">
-    <div class="tag">Market ${S.round} of ${MAX_ROUND}</div>
-    <h2>Sold out at ${MARKETS[S.round - 1].short}.</h2>
-    <p class="round-sub" style="margin:-6px 0 0">You beat ${esc(MARKETS[S.round - 1].boss.name)}, the ${esc(MARKETS[S.round - 1].boss.role.toLowerCase())}.</p>
-    ${routeHTML(S.round + 1)}
+    <div class="tag">Market ${S.round} of ${MAX_ROUND} · ${LEVELS[S.stage].name}</div>
+    ${S.stage === BOSS_STAGE
+      ? `<h2>Sold out at ${MARKETS[S.round - 1].short}.</h2>
+    <p class="round-sub" style="margin:-6px 0 0">You beat ${esc(curBoss().name)}, the ${esc(curBoss().role.toLowerCase())}.</p>
+    ${routeHTML(S.round + 1)}`
+      : `<h2>${LEVELS[S.stage].name} done at ${MARKETS[S.round - 1].short}.</h2>
+    <p class="round-sub" style="margin:-6px 0 0">Next: ${S.stage + 1 === BOSS_STAGE ? `the boss, ${esc(curBoss().name)}` : `${LEVELS[S.stage + 1].name}, then the boss, ${esc(curBoss().name)}`}.</p>
+    ${dayHTML(S.stage + 1)}`}
     <div class="lines">
-      <div><span>Market takings</span><span>$${p.base}</span></div>
+      <div><span>${LEVELS[S.stage].name} takings</span><span>$${p.base}</span></div>
       <div><span>Hands left over (${p.spare})</span><span>$${p.spare}</span></div>
       <div><span>Savings interest</span><span>$${p.interest}</span></div>
       ${p.shell ? `<div><span>Kina Shell</span><span>$${p.shell}</span></div>` : ''}
@@ -1800,12 +1845,12 @@ function itemHTML(it, i) {
 function shopHTML() {
   const rr = 3 + ui.rerolls;
   return `<div class="center-col" style="max-width:860px"><div class="sheet">
-    <div class="market-head"><div><div class="tag">After ${MARKETS[S.round - 1].name}</div><h2>Stoa</h2></div><div class="chip">Kina <b>$${S.kina}</b></div></div>
-    ${routeHTML(S.round + 1)}
+    <div class="market-head"><div><div class="tag">After ${S.stage === BOSS_STAGE ? MARKETS[S.round - 1].name : LEVELS[S.stage].name + ' at ' + MARKETS[S.round - 1].short}</div><h2>Stoa</h2></div><div class="chip">Kina <b>$${S.kina}</b></div></div>
+    ${S.stage === BOSS_STAGE ? routeHTML(S.round + 1) : routeHTML(S.round)}
     <div class="market">${S.shop.map(itemHTML).join('')}</div>
     <div class="actions" style="justify-content:space-between">
       <button class="btn small disc" data-act="reroll" ${S.kina >= rr ? '' : 'disabled'}>Reroll $${rr}</button>
-      <button class="btn go" data-act="next">Catch the PMV to ${MARKETS[S.round].short}</button>
+      <button class="btn go" data-act="next">${S.stage === BOSS_STAGE ? `Catch the PMV to ${MARKETS[S.round].short}` : S.stage + 1 === BOSS_STAGE ? `Face ${esc(curBoss().name)}` : `Back for ${LEVELS[S.stage + 1].name}`}</button>
     </div>
   </div>${bilumHTML()}</div>`;
 }
@@ -1818,11 +1863,11 @@ function titleHTML() {
     ${ui.best ? `<div class="chip">Furthest: ${MARKETS[Math.min(ui.best, MAX_ROUND) - 1].name}, <b>${ui.best}</b> of ${MAX_ROUND}${ui.best >= MAX_ROUND ? ' (all done)' : ''}</div>` : ''}
     ${routeHTML(0, false, true)}
     <details class="how"${innerWidth > 760 ? ' open' : ''}><summary><h3>How it works</h3></summary><ul>
-      <li>Each <b>market</b> has a sales target to reach. You have a few <b>hands</b> and <b>discards</b> there.</li>
+      <li>Each <b>market</b> is a day of three rounds: <b>Moning</b>, <b>Belo</b> (midday), then the <b>boss vendor</b>. Each round has a sales target, and you get a few <b>hands</b> and <b>discards</b> to reach it.</li>
       <li>Your hand is drawn from the bilum. Pick up to 5 cards and play them as a poker hand. Score is <b>Chips x Mult</b>.</li>
-      <li>Hit the target, collect <b>Kina</b>, and spend it at the <b>Stoa</b> (trade store) on Chiefs to guide you, hand upgrades and a wider circle for more guides.</li>
+      <li>After every round, collect <b>Kina</b> and spend it at the <b>Stoa</b> (trade store) on Chiefs to guide you, hand upgrades and a wider circle for more guides.</li>
       <li>You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.</li>
-      <li>Every market has a <b>boss vendor</b> with a house rule that makes it harder. Sell out at all ${MAX_ROUND}, ending at Gordons, to win.</li>
+      <li>The boss round has a bigger target and the boss's house rule. Beat all ${MAX_ROUND} bosses, ending at Gordons, to win.</li>
     </ul>
     <p class="note">A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 22 Chiefs, one for every province, each wearing that province's icon and carrying two powers. The Chiefs are comic caricatures of the idea of the "big man", played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.</p></details>
     <div class="suitkey">${SUITS.map((u, i) => `<div class="sk s${i}">${suitSvg(i, '')}<b>${u.name}</b><span>${u.en}</span></div>`).join('')}</div>
@@ -1830,18 +1875,20 @@ function titleHTML() {
 }
 
 /* When you lose, the boss vendor who beat you has a few words. */
-function pickTaunt() { const b = S.twist, list = (b && b.taunts) || []; let i = Math.floor(Math.random() * list.length); if (list.length > 1 && i === ui.tauntI) i = (i + 1) % list.length; ui.tauntI = i; }
+const EARLY_TAUNTS = ['Not even lunchtime and you are done?', 'You did not even make it to my stall.', 'I was still setting up and you already left.'];
+const tauntList = () => ((S.stage || 0) < BOSS_STAGE ? EARLY_TAUNTS : curBoss().taunts);
+function pickTaunt() { const list = tauntList(); let i = Math.floor(Math.random() * list.length); if (list.length > 1 && i === ui.tauntI) i = (i + 1) % list.length; ui.tauntI = i; }
 function tauntHTML(target) {
-  const b = S.twist; if (!b || !b.taunts) return '';
+  const b = curBoss(), list = tauntList();
   if (ui.tauntI == null) pickTaunt();
   const near = S.score >= target * 0.8;
   return `<div class="taunt"><div class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</div>
-    <div class="speech"><b>${esc(b.name)}</b><p>${near ? 'So close! ' : ''}${esc(b.taunts[ui.tauntI])}</p><button class="ghost small" data-act="taunt">Another one</button></div></div>`;
+    <div class="speech"><b>${esc(b.name)}</b><p>${near ? 'So close! ' : ''}${esc(list[ui.tauntI] || list[0])}</p><button class="ghost small" data-act="taunt">Another one</button></div></div>`;
 }
 function endHTML(won) {
-  const target = TARGETS[Math.min(S.round, MAX_ROUND) - 1];
+  const target = targetOf(S, Math.min(S.round, MAX_ROUND), Math.min(S.stage || 0, BOSS_STAGE));
   return `<div class="center-col"><div class="sheet">
-    <div class="tag">${won ? 'All ' + MAX_ROUND + ' markets done' : 'Market ' + S.round + ' of ' + MAX_ROUND}</div>
+    <div class="tag">${won ? 'All ' + MAX_ROUND + ' markets done' : 'Market ' + S.round + ' of ' + MAX_ROUND + ' · ' + LEVELS[S.stage || 0].name}</div>
     <h2>${won ? 'Port Moresby is yours.' : 'The hands ran out at ' + MARKETS[Math.min(S.round, MAX_ROUND) - 1].short + '.'}</h2>
     ${routeHTML(won ? MAX_ROUND + 1 : S.round, !won)}
     ${won ? '' : tauntHTML(target)}
@@ -1891,7 +1938,11 @@ function startGame() {
   render();
   announceBoss();
 }
-function announceBoss() { const b = S.twist; if (b) setTimeout(() => say(`${b.name}: \u201c${b.says}\u201d`), 500); }
+function announceBoss() {
+  const b = S.twist, m = MARKETS[S.round - 1];
+  if (b) setTimeout(() => say(`Boss round! ${b.name}: \u201c${b.says}\u201d`), 500);
+  else if (!S.stage) setTimeout(() => say(`${m.name}. Boss later today: ${curBoss().name}`), 500);
+}
 async function doPlay() {
   if (ui.busy) return;
   const p = playHand(S);
@@ -1908,7 +1959,7 @@ async function doPlay() {
     sfx.step(res.steps[i], res.steps[i].k === 'card' ? cardN++ : cardN);
     await sleep(beat);
   }
-  ui.anim.i = res.steps.length; render(); fxTotal(res); sfx.total(S.score + res.total >= TARGETS[S.round - 1]);
+  ui.anim.i = res.steps.length; render(); fxTotal(res); sfx.total(S.score + res.total >= targetOf(S));
   await sleep(REDUCED ? 200 : 950);
   const out = commitHand(S, p.played, res);
   ui.anim = null;
@@ -1918,8 +1969,8 @@ async function doPlay() {
   ui.busy = false;
   if (out === 'won') sfx.win(); else sfx.lose();
   if (out === 'won') {
-    saveBest(S.round);
-    if (S.round >= MAX_ROUND) ui.screen = 'won';
+    if (S.stage === BOSS_STAGE) saveBest(S.round);
+    if (isLastRound(S)) ui.screen = 'won';
     else { S.payout = roundPayout(S); ui.screen = 'payout'; }
   } else { ui.screen = 'lost'; ui.tauntI = null; pickTaunt(); saveBest(S.round - 1); setTimeout(() => sfx.laugh(), 900); }
   render();
@@ -1945,7 +1996,7 @@ document.addEventListener('click', e => {
   if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
   if (act === 'buy') { const it = S.shop[+el.dataset.i]; if (buy(S, it)) { say(it.kind === 'wantok' ? `${WANTOK[it.id].name} joins your guides` : it.kind === 'stori' ? `${HANDS[it.type].name} is now level ${S.levels[it.type]}` : 'Your circle of guides has grown'); } return; }
   if (act === 'reroll') { const cost = 3 + ui.rerolls; if (S.kina >= cost) { S.kina -= cost; ui.rerolls++; S.shop = genShop(S); render(); } return; }
-  if (act === 'next') { S.round += 1; startRound(S); ui.screen = 'play'; ui.picked = null; render(); return announceBoss(); }
+  if (act === 'next') { nextRound(S); ui.screen = 'play'; ui.picked = null; render(); return announceBoss(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.overlay) { ui.overlay = null; render(); } });
 
