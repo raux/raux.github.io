@@ -186,7 +186,46 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tkb svg { width: 28px; height: 28px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)); }
 .mwin .tkb svg { width: 36px; height: 36px; }
 @media (max-width: 760px) { .chip.money .tk svg { width: 18px; height: 18px; } .chip.money { font-size: 14px; } .tkb svg { width: 22px; height: 22px; } .mwin .tkb svg { width: 30px; height: 30px; } }
-.boss { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: start; border-radius: 12px; padding: 9px 10px; background: rgba(211,22,44,.12); border: 1px solid rgba(211,22,44,.5); font-size: 13px; }
+/* icons in place of words */
+.ic { width: 1.25em; height: 1.25em; flex: none; vertical-align: -.25em; }
+.ghost.icon { padding: 5px 9px; display: inline-grid; place-items: center; color: var(--ink); }
+.ghost.icon .ic { width: 20px; height: 20px; }
+.ghost.icon[aria-pressed="false"] { color: var(--muted); }
+.stat { display: grid; justify-items: center; gap: 1px; }
+.stat .ic { width: 20px; height: 20px; opacity: .85; }
+.stat.hands .ic { color: #ff8a97; } .stat.disc .ic { color: var(--gold); } .stat.deck .ic { color: var(--muted); }
+.target .big .goal { display: inline-flex; align-items: center; gap: 4px; }
+.target .big .goal .tg { width: 22px; height: 22px; }
+.readout.quiet { min-height: 0; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 6px 12px; opacity: .8; }
+.readout.quiet .ro-sum { font-size: 22px; color: var(--muted); }
+.bilum-label { display: inline-flex; align-items: center; gap: 5px; }
+.bilum-label .ic { width: 18px; height: 18px; }
+.btn.disc { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.disc .ic { width: 24px; height: 24px; }
+.sortbtns button { display: inline-flex; align-items: center; gap: 1px; padding: 5px 8px; color: var(--ink); }
+.sortbtns button .ic { width: 18px; height: 18px; }
+.sortbtns button:not(.on) { opacity: .6; }
+.day li { padding: 2px 7px; }
+.day li .ic { width: 15px; height: 15px; }
+.day .bf { margin: -2px -3px; }
+.ri { position: relative; display: inline-flex; align-items: center; gap: 2px; padding: 3px 7px; border-radius: 8px; background: var(--card); color: var(--card-ink); font-family: var(--f-big); font-size: 15px; line-height: 1; flex: none; }
+.ri .ic { width: 20px; height: 20px; }
+.ri b { font-weight: 400; color: var(--red); }
+.ri .jqk { color: var(--card-ink); letter-spacing: .02em; }
+.ri.strike::after { content: ''; position: absolute; left: 3px; right: 3px; top: 50%; height: 3px; margin-top: -1.5px; background: var(--red); border-radius: 2px; transform: rotate(-35deg); box-shadow: 0 0 0 1px var(--card); }
+.mrow .ml { display: inline-flex; align-items: center; gap: 4px; color: #f4d9b0; }
+.mrow .ml .ic { width: 26px; height: 26px; }
+.mrow .ml small { font-family: var(--f-big); font-size: 16px; }
+.boss { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border-radius: 12px; padding: 7px 10px; background: rgba(211,22,44,.12); border: 1px solid rgba(211,22,44,.5); font-size: 13px; color: inherit; }
+.boss .bn { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.boss .face { position: relative; flex: none; display: block; }
+.boss .face svg.later-ic { position: absolute; right: -6px; bottom: -6px; width: 20px; height: 20px; color: var(--gold); }
+@media (min-width: 761px) { #aside .boss .face { width: 44px; height: 44px; border-radius: 10px; } #aside .boss .bn { font-size: 15px; } }
+@media (max-width: 760px) {
+  #aside .stat { display: flex; align-items: center; justify-content: center; gap: 3px; padding: 6px 2px; }
+  #aside .stat .ic { width: 14px; height: 14px; }
+  #aside .boss .face svg.later-ic { width: 15px; height: 15px; right: -4px; bottom: -4px; }
+}
 .boss .face { width: 58px; height: 58px; border-radius: 12px; background: var(--tint, #555); border: 2px solid rgba(255,255,255,.2); }
 .boss .face svg { width: 100%; height: 100%; display: block; }
 .boss .bn { font-family: var(--f-display); font-size: 16px; line-height: 1.1; color: #ff8a97; }
@@ -597,6 +636,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
   <defs>
     <!-- suits, 32 x 32 -->
     <!-- Chief portraits are added by chiefs.js -->
+    <!-- small UI icons, 24 x 24, drawn in currentColor -->
+    <symbol id="i-hand" viewBox="0 0 24 24"><g fill="currentColor" stroke="#15110f" stroke-width="1.200"><rect x="3" y="6" width="9" height="13" rx="2" transform="rotate(-18 7.500 12.500)"/><rect x="7.500" y="4.500" width="9" height="13" rx="2"/><rect x="12" y="6" width="9" height="13" rx="2" transform="rotate(18 16.500 12.500)"/></g></symbol>
+    <symbol id="i-disc" viewBox="0 0 24 24"><rect x="3" y="5" width="10" height="14" rx="2" fill="currentColor"/><path d="M14 9.500h5.500l-2.500-2.500M19.500 9.500l-2.500 2.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.500 14v5.500h5v-5.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M8 9c0-6 8-6 8 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.500 9h15l1.500 12H3z" fill="currentColor"/><path d="M6.500 12l3 3-3 3M11 12l3 3-3 3M15.500 12l3 3-3 3" fill="none" stroke="#15110f" stroke-width="1.100" opacity=".6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500" fill="none" stroke="currentColor" stroke-width="2.200"/><circle cx="12" cy="12" r="5.500" fill="none" stroke="currentColor" stroke-width="2.200"/><circle cx="12" cy="12" r="1.800" fill="currentColor"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9.500h4l5-4.500v14l-5-4.500H3z" fill="currentColor"/><path d="M15.500 8.500c1.500 2 1.500 5 0 7M18.500 6c2.800 3.300 2.800 8.700 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9.500h4l5-4.500v14l-5-4.500H3z" fill="currentColor"/><path d="M15.500 9l6 6M21.500 9l-6 6" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="4.500" cy="6" r="1.800"/><circle cx="4.500" cy="12" r="1.800"/><circle cx="4.500" cy="18" r="1.800"/><rect x="8.500" y="4.800" width="13" height="2.400" rx="1.200"/><rect x="8.500" y="10.800" width="13" height="2.400" rx="1.200"/><rect x="8.500" y="16.800" width="13" height="2.400" rx="1.200"/></g></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><path d="M19.800 3.500v4.800H15" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rise" viewBox="0 0 24 24"><path d="M5.500 17a6.500 6.500 0 0 1 13 0z" fill="currentColor"/><path d="M2 19.500h20M12 4v3M4.500 8.500l2 2M19.500 8.500l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-guides" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="8" cy="8" r="3.500"/><path d="M1.500 20c0-4.500 3-7 6.500-7s6.500 2.500 6.500 7z"/><circle cx="16.500" cy="7" r="3"/><path d="M14.500 12.800c.6-.2 1.300-.3 2-.3 3.200 0 5.700 2.300 5.700 6.500h-6"/></g></symbol>
+    <symbol id="i-rank" viewBox="0 0 24 24"><text x="1" y="17" font-family="Lilita One, sans-serif" font-size="15" fill="currentColor">A</text><path d="M17.500 4v15M13.800 15.500l3.700 3.700 3.700-3.700" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-interest" viewBox="0 0 24 24"><path d="M5 19L19 5" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><circle cx="6.500" cy="6.500" r="3" fill="none" stroke="currentColor" stroke-width="2.200"/><circle cx="17.500" cy="17.500" r="3" fill="none" stroke="currentColor" stroke-width="2.200"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#15110f"/><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5.500l3.500 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <!-- money: a curved pig tusk, the traditional wealth of the Highlands, bound with cord at the root -->
     <symbol id="tusk" viewBox="0 0 24 24"><path d="M3.600 2.600C2 12 6.800 20.800 14.600 20.800c4.700 0 7.600-3.700 7.100-9.300l-3.900.4c.2 3.200-1.500 5.300-3.800 5.300C9.400 17.200 5.500 11.500 3.600 2.600z" fill="#f6edd5" stroke="#6b4a2b" stroke-width="1.300" stroke-linejoin="round"/><path d="M6.200 8.500c1.600 4.300 4.200 7 7.400 7.600" fill="none" stroke="#c9b48a" stroke-width="1" stroke-linecap="round"/><path d="M17.700 13.300l4-.4M17.600 15l4.100-.1" stroke="#b8302a" stroke-width="1.300" stroke-linecap="round"/></symbol>
     <symbol id="suit-pis" viewBox="0 0 32 32"><path fill="currentColor" d="M2 16C6 9 14 7 20 11L29 5V27L20 21C14 25 6 23 2 16z"/><circle cx="8.800" cy="14.500" r="1.600" fill="var(--card)"/><path d="M14 11.500c2.200 2.800 2.200 6.200 0 9M18 12.800c1.200 1.800 1.200 4.600 0 6.400" fill="none" stroke="var(--card)" stroke-width="1.400" stroke-linecap="round" opacity=".75"/></symbol>
@@ -1520,7 +1574,7 @@ function layoutBoard() {
     const off = isDebuffed(S, c); el._card.classList.toggle('soaked', off); if (off) el._card.dataset.why = (tw && tw.why) || 'no score';
   }
   // piles and play-zone label
-  const pile = (id, n, label) => { const p = $(id); if (!p) return; p.classList.toggle('empty', n < 1); p.innerHTML = `<i></i><i></i><i></i><b>${label} ${n}</b>`; };
+  const pile = (id, n, label) => { const p = $(id); if (!p) return; p.classList.toggle('empty', n < 1); p.title = label; p.innerHTML = `<i></i><i></i><i></i><b aria-label="${label}: ${n}">${n}</b>`; };
   pile('#deckpile', S.deck.length, 'Bilum'); pile('#discpile', S.discard.length, 'Discard');
   const dp = $('#deckpile'), xp = $('#discpile');
   if (dp) pose(dp, board.deck.x, board.deck.y, 0, 1);
@@ -1530,7 +1584,7 @@ function layoutBoard() {
     const sel = S.hand.filter(c => S.sel.has(c.id));
     if (a) zl.textContent = `${HANDS[a.res.type].name} · level ${a.res.level}`;
     else if (sel.length) { const pv = previewScore(sel, S); zl.innerHTML = `${HANDS[pv.type].name} <span class="zc">${pv.chips}</span><span class="zx">x</span><span class="zm">${pv.mult}</span>`; }
-    else zl.textContent = 'Play zone';
+    else zl.textContent = '';
     board.zone.classList.toggle('live', !!a);
   }
 }
@@ -1924,19 +1978,16 @@ function readoutHTML() {
   if (sel.length) {
     const pv = previewScore(sel, S);
     return `<div class="readout"><div class="ro-name">${HANDS[pv.type].name}<small>${HANDS[pv.type].tp}</small></div>
-      <div class="ro-sum"><span class="c">${pv.chips}</span><span class="x">x</span><span class="m">${pv.mult}</span></div>
-      <div class="ro-note">Chief bonuses are added when you play.</div></div>`;
+      <div class="ro-sum"><span class="c">${pv.chips}</span><span class="x">x</span><span class="m">${pv.mult}</span></div></div>`;
   }
   const l = S.last;
-  return `<div class="readout"><div class="ro-name">${l ? HANDS[l.type].name : 'Pick your cards'}<small>${l ? HANDS[l.type].tp : ''}</small></div>
-    <div class="ro-sum" style="font-size:22px;color:var(--muted)">${l ? 'scored ' + l.total : 'Choose up to 5'}</div>
-    <div class="ro-note">${l ? 'Last hand' : 'Poker hands score. Chiefs make them bigger.'}</div></div>`;
+  return l ? `<div class="readout quiet" title="Last hand"><div class="ro-name">${HANDS[l.type].name}</div><div class="ro-sum">+${l.total}</div></div>` : '';
 }
 
 function infoHTML() {
   const id = ui.picked;
   if (!id || !S.wantok.includes(id)) {
-    return `<div class="wt-info"><span class="hint">${S.wantok.length ? 'Tap a Chief to hear what they do.' : 'No guides yet. Chiefs turn up at the market, loudly.'}</span></div>`;
+    return '';
   }
   const w = WANTOK[id];
   const canSell = !ui.busy;
@@ -1950,12 +2001,12 @@ function bilumHTML() {
     const id = S.wantok[i];
     cells.push(id ? wantokHTML(id, { on: ui.picked === id, pop: lit === id }) : '<div class="slot"></div>');
   }
-  return `<div class="bilum"><div class="bilum-label">Guides<span>${S.wantok.length}/${S.slots} Chiefs</span></div><div class="slots">${cells.join('')}</div>${infoHTML()}</div>`;
+  return `<div class="bilum"><div class="bilum-label" title="Guides: your Chiefs" aria-label="Guides: ${S.wantok.length} of ${S.slots} seats">${IC('guides')}<span>${S.wantok.length}/${S.slots}</span></div><div class="slots">${cells.join('')}</div>${infoHTML()}</div>`;
 }
 
 function headerHTML() {
-  const rd = ui.screen === 'title' ? '' : `<span class="chip mk">${MARKETS[Math.min(S.round, MAX_ROUND) - 1].short} <b>${Math.min(S.round, MAX_ROUND)}</b>/${MAX_ROUND} · ${LEVELS[S.stage || 0].name}</span><span class="chip money" title="Pig tusks: your money">${TK(S.kina)}</span>`;
-  const btns = ui.screen === 'title' ? '' : `<button class="ghost${sfx.on ? '' : ' off'}" data-act="sound" aria-pressed="${sfx.on}" title="Sound effects">Sound<span class="lg">${sfx.on ? ' on' : ' off'}</span></button><button class="ghost" data-act="hands">Hands</button><button class="ghost" data-act="restart">New<span class="lg"> game</span></button>`;
+  const rd = ui.screen === 'title' ? '' : `<span class="chip money" title="Pig tusks: your money">${TK(S.kina)}</span>`;
+  const btns = ui.screen === 'title' ? '' : `<button class="ghost icon" data-act="sound" aria-pressed="${sfx.on}" title="Sound ${sfx.on ? 'on' : 'off'}" aria-label="Sound effects">${IC(sfx.on ? 'sound' : 'mute')}</button><button class="ghost icon" data-act="hands" title="Poker hands" aria-label="Poker hands">${IC('list')}</button><button class="ghost icon" data-act="restart" title="New game" aria-label="New game">${IC('restart')}</button>`;
   return `<div class="bar"><div class="brand">MAMAI<i></i></div>${rd}${btns}</div>`;
 }
 
@@ -1964,13 +2015,13 @@ function asideHTML() {
   const pct = Math.min(100, Math.round(100 * S.score / target));
   const tw = S.twist, boss = curBoss();
   return `
-    <div class="rhead"><div class="tag">Market ${S.round} of ${MAX_ROUND}</div><div class="round-name">${MARKETS[S.round - 1].name}</div>${dayHTML()}<div class="round-sub">${MARKETS[S.round - 1].line}</div></div>
+    <div class="rhead" title="Market ${S.round} of ${MAX_ROUND}: ${esc(MARKETS[S.round - 1].line)}"><div class="round-name">${MARKETS[S.round - 1].name}</div>${dayHTML()}</div>
     ${tw ? bossHTML(tw) : bossHTML(boss, true)}
-    <div class="target"><div class="lbl">Sales target</div><div class="big"><span>${S.score}</span><span class="of">of</span><span class="goal">${target}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
+    <div class="target" title="Sales target"><div class="big"><span>${S.score}</span><span class="of">/</span><span class="goal">${IC('target', 'tg')}${target}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
     <div class="stats">
-      <div class="stat hands"><div class="n">${S.handsLeft}</div><div class="t">Hands</div></div>
-      <div class="stat disc"><div class="n">${S.discardsLeft}</div><div class="t">Discards</div></div>
-      <div class="stat deck"><div class="n">${S.deck.length}</div><div class="t">In bilum</div></div>
+      <div class="stat hands" title="Hands left" aria-label="${S.handsLeft} hands left">${IC('hand')}<div class="n">${S.handsLeft}</div></div>
+      <div class="stat disc" title="Discards left" aria-label="${S.discardsLeft} discards left">${IC('disc')}<div class="n">${S.discardsLeft}</div></div>
+      <div class="stat deck" title="Cards left in your bilum" aria-label="${S.deck.length} cards in your bilum">${IC('bag')}<div class="n">${S.deck.length}</div></div>
     </div>
     ${R ? rivalRowHTML() : ''}
     ${readoutHTML()}`;
@@ -1979,29 +2030,28 @@ function asideHTML() {
 function rivalRowHTML() {
   const t = targetOf(R), shown = Math.min(ui.rShown, t), pct = Math.min(100, Math.round(100 * shown / t));
   const chiefs = R.wantok.map(id => { const w = WANTOK[id]; return `<button class="rc" style="--tint:${w.tint}" data-act="rchief" data-id="${id}" title="Chief ${esc(w.name)}: ${esc(w.text)}" aria-label="${esc(R.name)}'s Chief ${esc(w.name)}">${chiefArt(w.art, genderOf(R, id), '')}</button>`; }).join('');
-  return `<div class="rivalbox"><div class="rchiefs"><span class="rl">${esc(R.name)}'s Chiefs</span>${chiefs || '<span class="rnone">none yet</span>'}</div>
-    <div class="rivalrow" title="${esc(R.name)} is racing you to the same target"><span class="rf">${chiefArt('rival', R.g, '')}</span><span class="rn">${esc(R.name)}</span><div class="rbar"><i style="width:${pct}%"></i></div><b>${shown}</b></div></div>`;
+  return `<div class="rivalbox">${chiefs ? `<div class="rchiefs" aria-label="${esc(R.name)}'s Chiefs">${chiefs}</div>` : ''}
+    <div class="rivalrow" title="${esc(R.name)} is racing you to the same target" aria-label="${esc(R.name)}: ${shown}"><span class="rf">${chiefArt('rival', R.g, '')}</span><div class="rbar"><i style="width:${pct}%"></i></div><b>${shown}</b></div></div>`;
 }
 function actionsHTML() {
   const n = S.sel.size;
   const canPlay = !ui.busy && n >= 1 && n <= 5 && S.handsLeft > 0;
   const canDisc = !ui.busy && n >= 1 && S.discardsLeft > 0;
-  return `<button class="btn play" data-act="play" ${canPlay ? '' : 'disabled'}>Play hand</button>
-      <button class="btn disc" data-act="discard" ${canDisc ? '' : 'disabled'}>Discard${S.discardsLeft ? ' (' + S.discardsLeft + ')' : ''}</button>
-      <div class="sortbtns"><span class="lbl">Sort</span> <button class="${S.sort === 'rank' ? 'on' : ''}" data-act="sort" data-by="rank">Rank</button><button class="${S.sort === 'suit' ? 'on' : ''}" data-act="sort" data-by="suit">Suit</button></div>`;
+  return `<button class="btn play" data-act="play" ${canPlay ? '' : 'disabled'}>Play</button>
+      <button class="btn disc" data-act="discard" ${canDisc ? '' : 'disabled'} title="Discard" aria-label="Discard, ${S.discardsLeft} left">${IC('disc')}${S.discardsLeft}</button>
+      <div class="sortbtns"><button class="${S.sort === 'rank' ? 'on' : ''}" data-act="sort" data-by="rank" title="Sort by rank" aria-label="Sort by rank">${IC('rank')}</button><button class="${S.sort === 'suit' ? 'on' : ''}" data-act="sort" data-by="suit" title="Sort by suit" aria-label="Sort by suit">${SUIT_ICON(0)}${SUIT_ICON(2)}</button></div>`;
 }
 function playSkeleton() {
   return `<div class="table"><aside class="panel" id="aside"></aside><section class="board">
     <div id="bilumwrap"></div>
     <div class="felt" id="felt" role="group" aria-label="The card table">
-      <div class="zone" id="zone"><span id="zlabel">Play zone</span></div>
+      <div class="zone" id="zone"><span id="zlabel"></span></div>
       <div class="pile" id="discpile"></div><div class="pile" id="deckpile"></div>
       <div class="cards" id="cards"></div>
       <div class="tally" id="tally" aria-live="polite"></div>
       <div class="turnb" id="turnb" aria-live="polite"></div>
       <div class="rtally" id="rtally" aria-live="polite"></div>
     </div>
-    <div class="hint-line">Tap cards to pick them. Drag to re-order your hand.</div>
     <div class="actions" id="actions"></div>
   </section></div>`;
 }
@@ -2022,19 +2072,33 @@ function renderPlay() {
 
 /* the boss card: live in the boss round, a heads-up "later today" card in Moning and Belo */
 function bossHTML(b, later) {
-  return `<div class="boss${later ? ' later' : ''}"><div class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</div><div>${later ? '<div class="br">Boss later today</div>' : ''}<div class="bn">${esc(b.name)}</div><div class="br">${later ? '' : 'Boss vendor · '}${esc(b.role)}</div>${esc(b.text)}${later ? '' : `<span class="says">\u201c${esc(b.says)}\u201d</span>`}</div></div>`;
+  return `<button class="boss${later ? ' later' : ''}" data-act="bossinfo" title="${later ? 'Boss later today: ' : 'Boss: '}${esc(b.name)}, ${esc(b.role)}. ${esc(b.text)}"><span class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}${later ? IC('clock', 'later-ic') : ''}</span><span class="bn">${esc(b.name)}</span>${ruleIcon(b)}</button>`;
 }
 /* money is counted in pig tusks: TK(n) draws the tusk and the number; tuskify turns any "$n" in a text into tusks */
 const TK = (n, cls = '') => `<span class="tk${cls ? ' ' + cls : ''}" aria-label="${n} pig tusk${n === 1 ? '' : 's'}"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tusk"/></svg>${n}</span>`;
 const tuskify = html => String(html).replace(/\$(\d+)/g, (_, n) => TK(+n));
+/* icons: IC('hand') draws one; every icon that stands in for words keeps them as a tooltip and for screen readers */
+const IC = (id, cls = '') => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const SUIT_ICON = s => `<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><use href="#suit-${SUITS[s].id}"/></svg>`;
+/* the boss rule as an icon: a struck-out suit, JQK struck out, or a discard / hand-size penalty */
+function ruleIcon(b) {
+  let inner = '', strike = false;
+  if (b.debuff !== undefined) { inner = SUIT_ICON(b.debuff); strike = true; }
+  else if (b.debuffFace) { inner = '<b class="jqk">JQK</b>'; strike = true; }
+  else if (b.discards <= -99) { inner = IC('disc'); strike = true; }
+  else if (b.discards) { inner = IC('disc') + `<b>${b.discards}</b>`; }
+  else if (b.handSize) { inner = IC('hand') + `<b>${b.handSize}</b>`; }
+  else if (b.hands) { inner = IC('hand') + `<b>${b.hands}</b>`; }
+  return `<span class="ri${strike ? ' strike' : ''}" title="${esc(b.text)}">${inner}</span>`;
+}
 const curBoss = () => MARKETS[Math.min(S.round, MAX_ROUND) - 1].boss;
 /* the day at one market: Moning, Belo, then the boss */
 function dayHTML(shown) {
   const st = shown == null ? (S.stage || 0) : shown, b = curBoss();
   return `<ol class="day" aria-label="Rounds at this market">${LEVELS.map((l, i) => {
     const cls = i < st ? 'done' : i === st ? 'here' : '';
-    const label = i === BOSS_STAGE ? `${chiefArt(b.id, b.g, 'bf')}Boss` : l.name;
-    return `<li class="${cls}${i === BOSS_STAGE ? ' bosslvl' : ''}"${i === st ? ' aria-current="step"' : ''} title="${esc(l.en)}">${i < st ? '\u2713 ' : ''}${label}</li>`;
+    const label = i === BOSS_STAGE ? chiefArt(b.id, b.g, 'bf') : IC(i === 0 ? 'rise' : 'sun');
+    return `<li class="${cls}${i === BOSS_STAGE ? ' bosslvl' : ''}"${i === st ? ' aria-current="step"' : ''} title="${esc(l.name)} (${esc(l.en)})" aria-label="${esc(l.name)}">${label}</li>`;
   }).join('<li class="sep" aria-hidden="true"></li>')}</ol>`;
 }
 /* The PMV route: eight stops. cur = the market you are at (0 = not started, 9 = all done). */
@@ -2055,8 +2119,8 @@ function rivalPayoutHTML() {
 }
 /* ---- the Kina Masin: the payout as a slot machine. Each line's reels spin and land in turn, then the WIN. ---- */
 function slotRows(p) {
-  return [[`${LEVELS[S.stage].name} takings`, p.base], [`Hands left over (${S.handsLeft})`, p.spare], ['Savings interest', p.interest]]
-    .concat(p.shell ? [['Chief bonuses', p.shell]] : []);
+  return [[IC(S.stage === BOSS_STAGE ? 'target' : S.stage ? 'sun' : 'rise'), p.base, `${LEVELS[S.stage].name} takings`], [IC('hand') + `<small>x${S.handsLeft}</small>`, p.spare, 'Hands left over'], [IC('interest'), p.interest, 'Savings interest']]
+    .concat(p.shell ? [[IC('guides'), p.shell, 'Chief bonuses']] : []);
 }
 function reels(v, width, spinning) {
   const ds = String(v).padStart(width, ' ').split('');
@@ -2070,9 +2134,9 @@ function masinHTML(p) {
   return `<div class="masin${done ? ' won' : ''}" data-act="slotskip" role="group" aria-label="Kina Masin: what you earned"${done ? '' : ' title="Tap to stop the reels"'}>
     <div class="bulbs" aria-hidden="true"></div>
     <div class="mhead"><span>Kina Masin</span></div>
-    <div class="mrows">${rows.map(([label, v], i) => {
+    <div class="mrows">${rows.map(([label, v, words], i) => {
       const landed = i < sl.n;
-      return `<div class="mrow${landed ? ' land' : ''}"><span class="ml">${esc(label)}</span><span class="mv" aria-label="${landed ? v + ' pig tusks' : 'spinning'}"><b class="tkb"><svg viewBox="0 0 24 24"><use href="#tusk"/></svg></b>${reels(v, 2, !landed)}</span></div>`;
+      return `<div class="mrow${landed ? ' land' : ''}" title="${esc(words)}"><span class="ml" aria-label="${esc(words)}">${label}</span><span class="mv" aria-label="${landed ? v + ' pig tusks' : 'spinning'}"><b class="tkb"><svg viewBox="0 0 24 24"><use href="#tusk"/></svg></b>${reels(v, 2, !landed)}</span></div>`;
     }).join('')}</div>
     <div class="mwin${done ? ' land' : ''}" aria-live="polite"><span class="ml">Win</span><span class="mv" aria-label="${done ? p.total + ' pig tusks' : 'spinning'}"><b class="tkb"><svg viewBox="0 0 24 24"><use href="#tusk"/></svg></b>${reels(p.total, 3, !done)}</span></div>
     <div class="lever${sl.n === 0 && !done ? ' pull' : ''}" aria-hidden="true"><i></i></div>
@@ -2308,7 +2372,7 @@ document.addEventListener('click', e => {
   if (act === 'restart') { ui.screen = 'title'; ui.overlay = null; return render(); }
   if (act === 'hands') { ui.overlay = 'hands'; return render(); }
   if (act === 'taunt') { pickTaunt(); sfx.laugh(); return render(); }
-  if (act === 'sound') { sfx.toggle(); el.innerHTML = `Sound<span class="lg">${sfx.on ? ' on' : ' off'}</span>`; el.classList.toggle('off', !sfx.on); el.setAttribute('aria-pressed', sfx.on); return; }
+  if (act === 'sound') { sfx.toggle(); el.innerHTML = IC(sfx.on ? 'sound' : 'mute'); el.title = 'Sound ' + (sfx.on ? 'on' : 'off'); el.setAttribute('aria-pressed', sfx.on); return; }
   if (act === 'closeov') { ui.overlay = null; return render(); }
   if (!S || ui.busy) return;
   if (act === 'sort') { S.sort = el.dataset.by; sortHand(S); return render(); }
@@ -2317,6 +2381,7 @@ document.addEventListener('click', e => {
   if (act === 'pickw') { ui.picked = ui.picked === el.dataset.id ? null : el.dataset.id; ui.shoutN = (ui.shoutN || 0) + 1; return render(); }
   if (act === 'sell') { const id = el.dataset.id; S.kina += sellPrice(id); S.wantok = S.wantok.filter(w => w !== id); delete S.gender[id]; ui.picked = null; say(`${WANTOK[id].name} sold for $${sellPrice(id)}`); return; }
   if (act === 'rchief') { const w = WANTOK[el.dataset.id]; return say(`${R ? R.name + "'s " : ''}Chief ${w.name}: ${w.text}`); }
+  if (act === 'bossinfo') { const b = curBoss(); return say(`${S.twist ? '' : 'Later today: '}${b.name}. ${b.text}`); }
   if (act === 'slotskip') return finishSlot();
   if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
   if (act === 'buy') { const it = S.shop[+el.dataset.i]; if (buy(S, it)) { say(it.kind === 'wantok' ? `${WANTOK[it.id].name} joins your guides` : it.kind === 'stori' ? `${HANDS[it.type].name} is now level ${S.levels[it.type]}` : 'Your circle of guides has grown'); } return; }
