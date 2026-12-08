@@ -26,6 +26,7 @@
   --f-display: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
   --f-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
   --f-num: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --f-big: 'Lilita One', 'Arial Rounded MT Bold', 'Arial Black', sans-serif;   /* chunky numbers for scores and targets */
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -54,7 +55,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand { font-family: var(--f-display); font-size: 28px; letter-spacing: .04em; line-height: 1; margin-right: auto; display: flex; flex-direction: column; gap: 5px; }
 .brand i { display: block; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--red) 0 34%, #000 34% 66%, var(--gold) 66%); box-shadow: 0 0 0 1px var(--line); }
 .chip { font-family: var(--f-num); font-size: 13px; padding: 6px 10px; border-radius: 999px; background: var(--ground-2); border: 1px solid var(--line); white-space: nowrap; }
-.chip b { color: var(--gold); font-weight: 500; }
+.chip b { color: var(--gold); font-family: var(--f-big); font-weight: 400; font-size: 15px; }
 .ghost { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .ghost:hover { color: var(--ink); border-color: var(--muted); }
 
@@ -65,6 +66,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .panel { background: var(--ground-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .round-name { font-family: var(--f-display); font-size: 24px; line-height: 1.05; }
 .round-sub { color: var(--muted); font-size: 13px; }
+.taunt { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; }
+.taunt .face { width: 96px; height: 96px; border-radius: 18px; background: var(--tint, #555); border: 2px solid rgba(255,255,255,.2); animation: gloat 1.6s ease-in-out infinite; }
+.taunt .face svg { width: 100%; height: 100%; display: block; }
+.taunt .speech { position: relative; background: var(--ink); color: var(--ground); border-radius: 14px; padding: 10px 14px; }
+.taunt .speech::before { content: ''; position: absolute; left: -9px; top: 50%; margin-top: -9px; border: 9px solid transparent; border-left: 0; border-right-color: var(--ink); }
+.taunt .speech b { font-family: var(--f-display); font-weight: 400; font-size: 15px; color: var(--red-deep); }
+.taunt .speech p { margin: 2px 0 8px; font-size: 17px; font-weight: 800; line-height: 1.3; }
+.taunt .speech .ghost { color: #5b4f46; border-color: rgba(0,0,0,.2); padding: 4px 10px; font-size: 12px; }
+@keyframes gloat { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-2px); } }
+.rm .taunt .face { animation: none; }
+@media (prefers-reduced-motion: reduce) { .taunt .face { animation: none; } }
 .boss { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: start; border-radius: 12px; padding: 9px 10px; background: rgba(211,22,44,.12); border: 1px solid rgba(211,22,44,.5); font-size: 13px; }
 .boss .face { width: 58px; height: 58px; border-radius: 12px; background: var(--tint, #555); border: 2px solid rgba(255,255,255,.2); }
 .boss .face svg { width: 100%; height: 100%; display: block; }
@@ -75,12 +87,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .twist b { font-family: var(--f-display); font-weight: 400; font-size: 16px; display: block; color: #ff8a97; }
 .target { display: grid; gap: 6px; }
 .target .lbl { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
-.target .big { font-family: var(--f-num); font-size: 30px; line-height: 1; }
-.bar-track { height: 12px; border-radius: 8px; background: var(--ground); border: 1px solid var(--line); overflow: hidden; }
+.target .big { font-family: var(--f-big); font-size: 38px; line-height: 1; display: flex; align-items: baseline; gap: 8px; letter-spacing: .01em; text-shadow: 0 2px 0 rgba(0,0,0,.55); }
+.target .big .of { color: var(--muted); font-size: 22px; }
+.target .big .goal { color: var(--gold); font-size: 34px; padding: 0 8px; border-radius: 8px; background: rgba(252,209,22,.12); box-shadow: inset 0 0 0 2px rgba(252,209,22,.45); }
+.target .lbl { font-weight: 800; color: var(--gold); }
+.bar-track { height: 16px; border-radius: 8px; background: var(--ground); border: 1px solid var(--line); overflow: hidden; }
 .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--red), var(--gold)); transition: width .45s ease; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .stat { background: var(--ground); border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; text-align: center; }
-.stat .n { font-family: var(--f-num); font-size: 22px; line-height: 1.1; }
+.stat .n { font-family: var(--f-big); font-size: 28px; line-height: 1.05; text-shadow: 0 2px 0 rgba(0,0,0,.5); }
 .stat .t { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .stat.hands .n { color: #ff8a97; }
 .stat.disc .n { color: var(--gold); }
@@ -90,10 +105,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .readout { background: var(--ground); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 4px; min-height: 92px; }
 .ro-name { font-family: var(--f-display); font-size: 19px; line-height: 1.1; }
 .ro-name small { font-family: var(--f-body); font-weight: 700; font-size: 12px; color: var(--muted); margin-left: 6px; }
-.ro-sum { display: flex; align-items: center; gap: 8px; font-family: var(--f-num); font-size: 26px; }
-.ro-sum .c { background: #2d62b0; color: #fff; border-radius: 8px; padding: 2px 10px; min-width: 64px; text-align: center; }
-.ro-sum .m { background: var(--red); color: #fff; border-radius: 8px; padding: 2px 10px; min-width: 64px; text-align: center; }
-.ro-sum .x { color: var(--muted); font-size: 20px; }
+.ro-sum { display: flex; align-items: center; gap: 8px; font-family: var(--f-big); font-size: 32px; line-height: 1; }
+.ro-sum .c { background: #2d62b0; color: #fff; border-radius: 10px; padding: 5px 12px 3px; min-width: 70px; text-align: center; box-shadow: inset 0 0 0 3px rgba(255,255,255,.28), 0 3px 0 #173a6e; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.ro-sum .m { background: var(--red); color: #fff; border-radius: 10px; padding: 5px 12px 3px; min-width: 70px; text-align: center; box-shadow: inset 0 0 0 3px rgba(255,255,255,.3), 0 3px 0 var(--red-deep), 0 0 16px rgba(211,22,44,.45); text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.ro-sum .x { color: var(--ink); font-size: 26px; }
 .ro-note { font-size: 12px; color: var(--muted); min-height: 17px; }
 .ro-note.live { color: var(--gold); font-weight: 700; }
 
@@ -210,6 +225,30 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bc .card.popin { animation: popin .3s ease-out; }
 .felt.rm .bc, .felt.rm .bc * { transition: none !important; animation: none !important; }
 /* floating numbers and speech bubbles */
+/* the scoreboard on the table and the tags above scored cards */
+.tally { position: absolute; left: 50%; z-index: 300; transform: translate(-50%, -6px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  min-width: min(440px, 92%); max-width: 96%; display: grid; justify-items: center; gap: 4px; padding: 10px 16px 9px; border-radius: 14px;
+  background: rgba(16,12,10,.94); border: 2px solid var(--gold-deep); box-shadow: 0 10px 24px -8px rgba(0,0,0,.8); text-align: center; }
+.tally.on { opacity: 1; transform: translate(-50%, 0); }
+.tally.done { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(252,209,22,.18), 0 10px 24px -8px rgba(0,0,0,.8); }
+.t-hand { font-family: var(--f-display); font-size: 18px; line-height: 1; color: var(--ink); }
+.t-hand small { font-family: var(--f-body); font-size: 12px; color: var(--muted); margin-left: 4px; }
+.t-sum { display: flex; align-items: center; gap: 9px; font-family: var(--f-big); font-size: 36px; line-height: 1; }
+.t-sum .c, .t-sum .m { min-width: 76px; padding: 6px 12px 4px; border-radius: 11px; color: #fff; text-align: center; display: inline-block; text-shadow: 0 2px 0 rgba(0,0,0,.35); }
+.t-sum .c { background: #2d62b0; box-shadow: inset 0 0 0 3px rgba(255,255,255,.28), 0 3px 0 #173a6e; }
+.t-sum .m { background: var(--red); box-shadow: inset 0 0 0 3px rgba(255,255,255,.3), 0 3px 0 var(--red-deep), 0 0 18px rgba(211,22,44,.55); }
+.t-sum .x, .t-sum .eq { color: var(--ink); font-size: 28px; }
+.t-sum .t { color: var(--gold); min-width: 80px; text-align: left; display: inline-block; text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 14px rgba(252,209,22,.35); }
+.tally.done .t-sum .t { font-size: 44px; }
+.t-step { font-size: 13px; font-weight: 700; color: var(--gold); min-height: 1.3em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bump { animation: bump .32s ease-out; }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+.tag-pill { position: absolute; left: 50%; top: -13px; transform: translateX(-50%); display: flex; gap: 3px; z-index: 5; opacity: 0; pointer-events: none; white-space: nowrap; }
+.tag-pill.on { opacity: 1; }
+.tag-pill span { font-family: var(--f-big); font-size: 15px; line-height: 1; padding: 4px 7px 3px; border-radius: 7px; color: #fff; box-shadow: 0 2px 0 rgba(0,0,0,.4); }
+.tag-pill .c { background: #2d62b0; } .tag-pill .m { background: var(--red); }
+.rm .bump { animation: none; }
+@media (max-width: 520px) { .t-sum { font-size: 26px; gap: 6px; } .t-sum .x, .t-sum .eq { font-size: 20px; } .t-sum .c, .t-sum .m { min-width: 54px; padding: 5px 8px 3px; } .tally.done .t-sum .t { font-size: 32px; } .t-hand { font-size: 16px; } .tag-pill span { font-size: 11px; padding: 2px 4px; } }
 #fx { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
 .float { position: fixed; transform: translate(-50%, 0); font-family: var(--f-num); font-weight: 500; font-size: 20px; white-space: nowrap; opacity: 0; text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 10px rgba(0,0,0,.5); animation: floatup 1.1s ease-out forwards; }
 .float.chips { color: #8fb8ff; } .float.mult { color: #ff8a97; } .float.xmult { color: var(--gold); font-size: 24px; } .float.wet { color: #9fb6c4; font-size: 15px; }
@@ -255,7 +294,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sheet h2 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0; line-height: 1.05; }
 .lines { display: grid; gap: 6px; font-family: var(--f-num); font-size: 15px; }
 .lines div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 5px; }
-.lines .tot { color: var(--gold); border-bottom: 0; font-size: 18px; }
+.lines .tot { color: var(--gold); border-bottom: 0; font-family: var(--f-big); font-size: 26px; }
 .market { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .item { background: var(--ground); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .item .tile { aspect-ratio: 1.3; border-radius: 10px; display: grid; place-items: center; background: var(--tint, #555); color: #f7f0e3; }
@@ -573,25 +612,33 @@ const TARGETS = [300, 500, 870, 1500, 2550, 4300, 7000, 11000];
    why = the short word stamped on a card that does not score. Names and lines are to be checked. */
 const BOSSES = [
   { id: 'bkaukau', g: 'f', name: 'Aunty Kaukau', role: 'Sweet potato seller', discards: -1,
-    text: 'Haggles over every toea. One less discard.', says: 'That is my best price. That is also my worst price.' },
+    text: 'Haggles over every toea. One less discard.', says: 'That is my best price. That is also my worst price.',
+    taunts: ['Three hundred kina target and you brought small change?', 'Go home, eat some kaukau, try again tomorrow.', 'My grandson plays better than this, and he is four.'] },
   { id: 'bpikjoe', g: 'm', name: 'Pikman Joe', role: 'Pig seller', debuff: PIK, why: 'loose',
-    text: 'His pigs got loose. Pik cards score nothing.', says: 'Has anyone seen a pig? Big one. Answers to Joe.' },
+    text: 'His pigs got loose. Pik cards score nothing.', says: 'Has anyone seen a pig? Big one. Answers to Joe.',
+    taunts: ['You lost to a man who cannot find his own pig.', 'Even my pig did better, and my pig ran away.', 'Come back when you can catch something.'] },
   { id: 'bambrela', g: 'm', name: 'Mista Ambrela', role: 'Umbrella seller', debuff: HANTA, why: 'wet',
-    text: 'It is raining and he is the only one smiling. Hanta cards are soaked and score nothing.', says: 'Rain is my best friend.' },
+    text: 'It is raining and he is the only one smiling. Hanta cards are soaked and score nothing.', says: 'Rain is my best friend.',
+    taunts: ['You should have bought an umbrella. And better cards.', 'Ten kina for an umbrella. You can cry under it.', 'The rain stopped. Your luck did not start.'] },
   { id: 'baibika', g: 'f', name: 'Mama Aibika', role: 'Greens seller', debuff: GADEN, why: 'wilted',
-    text: 'Says hers are the only greens worth buying. Gaden cards score nothing.', says: 'Your greens are tired. Mine are fresh.' },
+    text: 'Says hers are the only greens worth buying. Gaden cards score nothing.', says: 'Your greens are tired. Mine are fresh.',
+    taunts: ['Your hand wilted faster than my greens.', 'Fresh greens, tired player.', 'Go plant something. Maybe that will grow better.'] },
   { id: 'bolgeta', g: 'f', name: 'Mama Olgeta', role: 'Sells everything', handSize: -1,
-    text: 'Her stall spills into yours. Your hand holds one card less.', says: 'Move over, I need room for the soap.' },
+    text: 'Her stall spills into yours. Your hand holds one card less.', says: 'Move over, I need room for the soap.',
+    taunts: ['I sell everything except a winning hand. You needed one.', 'Move over, the next customer is better.', 'No refunds, no returns, no second chances. Okay, one.'] },
   { id: 'bkapten', g: 'm', name: 'Kapten Pis', role: 'Fish boss', debuff: PIS, why: 'off',
-    text: 'Nobody sells fish at Koki but him. Pis cards score nothing.', says: 'My fish. My wharf. My rules.' },
+    text: 'Nobody sells fish at Koki but him. Pis cards score nothing.', says: 'My fish. My wharf. My rules.',
+    taunts: ['You came all the way to Koki and the fish beat you.', 'Throw this one back. Too small.', 'My wharf, my rules, your loss.'] },
   { id: 'bsikon', g: 'f', name: 'Mama Sikon', role: 'Scone seller', debuffFace: true, why: 'no change',
-    text: 'Only takes small change. J, Q and K score nothing.', says: 'No big notes. Small coins only.' },
+    text: 'Only takes small change. J, Q and K score nothing.', says: 'No big notes. Small coins only.',
+    taunts: ['Small change, small hand, small score.', 'Here, take a scone. You look like you need it.', 'That game was half-baked.'] },
   { id: 'bkwin', g: 'f', name: 'Kwin Bilong Gordons', role: 'Market queen', discards: -99,
-    text: 'Gordons is packed and she runs it. No discards.', says: 'Everything here goes through me.' },
+    text: 'Gordons is packed and she runs it. No discards.', says: 'Everything here goes through me.',
+    taunts: ['So close to the crown. Close is not a crown.', 'Gordons is too big for you, liklik.', 'Everybody in Moresby saw that. Everybody.'] },
 ];
 MARKETS.forEach((m, i) => { m.boss = BOSSES[i]; });
 const TWISTS = Object.fromEntries(MARKETS.map((m, i) => [i + 1, m.boss]));
-const isDebuffed = (S, c) => { const tw = S && S.twist; return !!tw && ((tw.debuff !== undefined && c.suit === tw.debuff) || (tw.debuffFace && c.rank >= 11 && c.rank <= 13)); };
+const isDebuffed = (S, c) => { const tw = S && S.twist; return !!(tw && ((tw.debuff !== undefined && c.suit === tw.debuff) || (tw.debuffFace && c.rank >= 11 && c.rank <= 13))); };
 const MAX_ROUND = TARGETS.length;
 
 function derived(S) {
@@ -1008,6 +1055,7 @@ function makeCardEl(c) {
   el.setAttribute('aria-label', cardName(c)); el.setAttribute('aria-pressed', 'false');
   el.innerHTML = `<div class="fid"><div class="tilt"><div class="card s${c.suit}">${cardFace(c)}</div></div></div>`;
   el._card = el.querySelector('.card'); el._tilt = el.querySelector('.tilt');
+  el._tag = document.createElement('div'); el._tag.className = 'tag-pill'; el._tag.setAttribute('aria-hidden', 'true'); el.appendChild(el._tag);
   const rnd = (a, b) => a + Math.random() * (b - a);
   el.style.setProperty('--fd', rnd(0.42, 0.72).toFixed(2) + 's');
   el.style.setProperty('--fdel', (-rnd(0, 0.7)).toFixed(2) + 's');
@@ -1081,6 +1129,20 @@ function layoutBoard() {
       pose(el, zs[j].x, zs[j].y, zs[j].r, lit === c.id ? 1.14 : 1.04, 80 + j);
     });
   }
+  // what each played card has added so far, shown as a tag above it
+  const adds = new Map();
+  if (a) for (let k = 0; k <= Math.min(a.i, a.res.steps.length - 1); k++) {
+    const st = a.res.steps[k], id = st.k === 'card' ? st.id : st.cardId;
+    if (id == null || st.debuffed) continue;
+    const t = adds.get(id) || { c: 0, m: 0, x: 1 };
+    t.c += st.c || 0; t.m += st.m || 0; if (st.x) t.x *= st.x; adds.set(id, t);
+  }
+  for (const [id, el] of board.els) {
+    const t = adds.get(id);
+    const html = t ? `${t.c ? `<span class="c">+${t.c}</span>` : ''}${t.m ? `<span class="m">+${t.m}</span>` : ''}${t.x > 1 ? `<span class="m">x${t.x}</span>` : ''}` : '';
+    if (el._tag && el._tag.innerHTML !== html) { el._tag.innerHTML = html; el._tag.classList.toggle('on', !!html); if (html) { el._tag.classList.remove('bump'); void el._tag.offsetWidth; el._tag.classList.add('bump'); } }
+  }
+  layoutTally();
   for (const c of S.hand) {
     const el = board.els.get(c.id); if (!el) continue;
     const off = isDebuffed(S, c); el._card.classList.toggle('soaked', off); if (off) el._card.dataset.why = (tw && tw.why) || 'no score';
@@ -1107,6 +1169,26 @@ function boardNope(id) {
   setTimeout(() => el.classList.remove('nope'), 420);
 }
 
+/* ---- the scoreboard: hand, Chips x Mult, running total and what just happened ---- */
+function layoutTally() {
+  const tl = $('#tally'); if (!tl) return;
+  const a = ui.anim;
+  if (!a) { tl.classList.remove('on'); return; }
+  const last = a.i >= a.res.steps.length, st = a.res.steps[Math.max(0, a.i)] || a.res.steps[0];
+  const chips = last ? a.res.chips : st.chips, mult = last ? a.res.mult : st.mult;
+  const fm = v => Number.isInteger(v) ? v : v.toFixed(1);
+  const total = Math.floor(chips * mult);
+  const note = a.i < 0 ? 'Counting...' : last ? `Scored ${a.res.total}` : stepText(st, a.res, a.played);
+  const set = (sel, v) => { const e = tl.querySelector(sel); if (e && e.textContent !== String(v)) { e.textContent = v; e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); } };
+  if (!tl.firstChild) tl.innerHTML = `<div class="t-hand"></div><div class="t-sum"><span class="c"></span><span class="x">x</span><span class="m"></span><span class="eq">=</span><span class="t"></span></div><div class="t-step"></div>`;
+  tl.querySelector('.t-hand').innerHTML = `${HANDS[a.res.type].name} <small>level ${a.res.level}</small>`;
+  set('.t-sum .c', chips); set('.t-sum .m', fm(mult)); set('.t-sum .t', total);
+  tl.querySelector('.t-step').textContent = note;
+  tl.classList.toggle('done', last);
+  tl.style.top = (board.zoneY + board.ch / 2 + 22) + 'px';
+  tl.classList.add('on');
+}
+
 /* ---- floating numbers and speech bubbles ---- */
 function floatAt(target, text, cls, delay = 0) {
   if (!target || REDUCED) return;
@@ -1122,24 +1204,19 @@ function bubbleAt(target, text) {
   if (!target || REDUCED || !text) return;
   const r = target.getBoundingClientRect();
   const b = document.createElement('div');
+  document.querySelectorAll('#fx .bubble').forEach(x => x.remove());   // one voice at a time
   b.className = 'bubble'; b.textContent = '“' + text + '”';
   b.style.left = clampN(r.left + r.width / 2, 110, innerWidth - 110) + 'px'; b.style.top = (r.bottom + 6) + 'px';
   $('#fx').appendChild(b);
   setTimeout(() => b.remove(), 1500);
 }
+// the numbers now live on the scoreboard and the card tags; Chiefs just speak up
 function fxStep(st, res) {
-  if (st.k === 'card') { const el = board.els.get(st.id); if (st.debuffed) floatAt(el, (S.twist && S.twist.why) || 'no score', 'wet'); else floatAt(el, '+' + st.c, 'chips'); return; }
   if (st.k !== 'wantok') return;
-  const tile = document.querySelector(`.wt[data-id="${st.id}"]`);
-  let d = 0;
-  if (st.c) floatAt(tile, '+' + st.c + ' Chips', 'chips', d += 0);
-  if (st.m) floatAt(tile, '+' + st.m + ' Mult', 'mult', d += 140);
-  if (st.x) floatAt(tile, 'x' + st.x + ' Mult', 'xmult', d += 140);
-  bubbleAt(tile, shoutOf(st, res));
+  bubbleAt(document.querySelector(`.wt[data-id="${st.id}"]`), shoutOf(st, res));
 }
 function fxTotal(res) {
   const z = board.zone; if (!z || REDUCED) return;
-  floatAt(z, '+' + res.total, 'total');
   board.felt.classList.remove('shake'); void board.felt.offsetWidth; board.felt.classList.add('shake');
   setTimeout(() => board.felt && board.felt.classList.remove('shake'), 450);
 }
@@ -1325,6 +1402,11 @@ const sfx = (() => {
       [0, 4, 7, 12].forEach((s, i) => { tone(hz(s), 0.4, { type: 'triangle', vol: 0.2, at: i * 0.13 }); kundu(130 + i * 15, i * 0.13, 0.3); });
       tone(hz(16), 1.1, { type: 'triangle', vol: 0.2, at: 0.55 }); tone(hz(19), 1.1, { type: 'sine', vol: 0.12, at: 0.55 });
     },
+    // a cheeky "ha ha ha" from the vendor
+    laugh() {
+      if (!ready()) return;
+      [0, 0.16, 0.32, 0.5].forEach((t, i) => { const f = hz(12 - i * 2); tone(f, 0.12, { type: 'square', vol: 0.07, at: t, to: f * 0.82 }); noise(0.05, { vol: 0.05, at: t, freq: 1800, q: 1.5 }); });
+    },
     lose() {
       if (!ready()) return;
       [7, 4, 0, -5].forEach((s, i) => tone(hz(s), 0.45, { type: 'triangle', vol: 0.18, at: i * 0.2 }));
@@ -1462,7 +1544,7 @@ function asideHTML() {
   return `
     <div><div class="tag">Market ${S.round} of ${MAX_ROUND}</div><div class="round-name">${MARKETS[S.round - 1].name}</div><div class="round-sub">${MARKETS[S.round - 1].line}</div></div>
     ${tw ? bossHTML(tw) : ''}
-    <div class="target"><div class="lbl">Sales target</div><div class="big">${S.score} <span style="color:var(--muted);font-size:18px">/ ${target}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
+    <div class="target"><div class="lbl">Sales target</div><div class="big"><span>${S.score}</span><span class="of">of</span><span class="goal">${target}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
     <div class="stats">
       <div class="stat hands"><div class="n">${S.handsLeft}</div><div class="t">Hands</div></div>
       <div class="stat disc"><div class="n">${S.discardsLeft}</div><div class="t">Discards</div></div>
@@ -1486,6 +1568,7 @@ function playSkeleton() {
       <div class="zone" id="zone"><span id="zlabel">Play zone</span></div>
       <div class="pile" id="discpile"></div><div class="pile" id="deckpile"></div>
       <div class="cards" id="cards"></div>
+      <div class="tally" id="tally" aria-live="polite"></div>
     </div>
     <div class="hint-line">Tap cards to pick them. Drag to re-order your hand.</div>
     <div class="actions" id="actions"></div>
@@ -1582,12 +1665,22 @@ function titleHTML() {
   </div>`;
 }
 
+/* When you lose, the boss vendor who beat you has a few words. */
+function pickTaunt() { const b = S.twist, list = (b && b.taunts) || []; let i = Math.floor(Math.random() * list.length); if (list.length > 1 && i === ui.tauntI) i = (i + 1) % list.length; ui.tauntI = i; }
+function tauntHTML(target) {
+  const b = S.twist; if (!b || !b.taunts) return '';
+  if (ui.tauntI == null) pickTaunt();
+  const near = S.score >= target * 0.8;
+  return `<div class="taunt"><div class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</div>
+    <div class="speech"><b>${esc(b.name)}</b><p>${near ? 'So close! ' : ''}${esc(b.taunts[ui.tauntI])}</p><button class="ghost small" data-act="taunt">Another one</button></div></div>`;
+}
 function endHTML(won) {
   const target = TARGETS[Math.min(S.round, MAX_ROUND) - 1];
   return `<div class="center-col"><div class="sheet">
     <div class="tag">${won ? 'All ' + MAX_ROUND + ' markets done' : 'Market ' + S.round + ' of ' + MAX_ROUND}</div>
     <h2>${won ? 'Port Moresby is yours.' : 'The hands ran out at ' + MARKETS[Math.min(S.round, MAX_ROUND) - 1].short + '.'}</h2>
     ${routeHTML(won ? MAX_ROUND + 1 : S.round, !won)}
+    ${won ? '' : tauntHTML(target)}
     <div class="lines">
       ${won ? '' : `<div><span>Sales</span><span>${S.score} / ${target}</span></div>`}
       <div><span>Hands played</span><span>${S.stats.handsPlayed}</span></div>
@@ -1664,7 +1757,7 @@ async function doPlay() {
     saveBest(S.round);
     if (S.round >= MAX_ROUND) ui.screen = 'won';
     else { S.payout = roundPayout(S); ui.screen = 'payout'; }
-  } else { ui.screen = 'lost'; saveBest(S.round - 1); }
+  } else { ui.screen = 'lost'; ui.tauntI = null; pickTaunt(); saveBest(S.round - 1); setTimeout(() => sfx.laugh(), 900); }
   render();
 }
 
@@ -1676,6 +1769,7 @@ document.addEventListener('click', e => {
   if (act === 'start') return startGame();
   if (act === 'restart') { ui.screen = 'title'; ui.overlay = null; return render(); }
   if (act === 'hands') { ui.overlay = 'hands'; return render(); }
+  if (act === 'taunt') { pickTaunt(); sfx.laugh(); return render(); }
   if (act === 'sound') { sfx.toggle(); el.textContent = sfx.on ? 'Sound on' : 'Sound off'; el.setAttribute('aria-pressed', sfx.on); return; }
   if (act === 'closeov') { ui.overlay = null; return render(); }
   if (!S || ui.busy) return;
