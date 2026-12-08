@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Mamai: a Balatro-style card game with Papua New Guinea culture. Take the PMV to eight big markets in Port Moresby: two build-up rounds, then the boss vendor, with comic big-man Chiefs as your guides."><meta name="theme-color" content="#15110f"><title>Mamai | raux.github.io</title><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Mamai: a Balatro-style card game with Papua New Guinea culture. Take the PMV to eight big markets in Port Moresby, race your cousins the Kazens turn by turn, and beat each boss vendor with poker hands."><meta name="theme-color" content="#15110f"><title>Mamai | raux.github.io</title><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
@@ -89,6 +89,35 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .boss.later { background: rgba(255,255,255,.03); border-color: var(--line); border-style: dashed; }
 .boss.later .bn { color: var(--ink); }
 .boss.later .face { filter: saturate(.75); }
+/* the race against the Kazens */
+.rf { display: inline-block; width: 26px; height: 26px; border-radius: 50%; overflow: hidden; background: #1e6b74; flex: 0 0 auto; }
+.rf svg { width: 100%; height: 100%; display: block; }
+.rivalrow { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; color: #8fd8e0; }
+.rivalrow .rn { white-space: nowrap; }
+.rivalrow .rbar { flex: 1 1 auto; height: 9px; border-radius: 6px; background: var(--ground); border: 1px solid var(--line); overflow: hidden; min-width: 30px; }
+.rivalrow .rbar i { display: block; height: 100%; background: linear-gradient(90deg, #1e6b74, #8fd8e0); transition: width .6s ease; }
+.rivalrow b { font-family: var(--f-big); font-weight: 400; font-size: 15px; color: #8fd8e0; min-width: 34px; text-align: right; }
+.turnb { position: absolute; left: 50%; top: 2px; transform: translate(-50%, -4px); z-index: 260; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; font-family: var(--f-display); font-size: 14px; letter-spacing: .03em; white-space: nowrap; }
+.turnb.on { opacity: 1; transform: translate(-50%, 0); }
+.turnb.you { background: var(--gold); color: #2a1f00; }
+.turnb.them { background: #1e6b74; color: #fff; box-shadow: 0 0 0 3px rgba(143,216,224,.25); }
+.turnb .tf { width: 20px; height: 20px; border-radius: 50%; background: rgba(0,0,0,.2); margin-left: -6px; }
+.rtally { position: absolute; left: 50%; z-index: 300; transform: translate(-50%, -6px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 14px; background: rgba(12,30,33,.95); border: 2px solid #1e6b74; color: var(--ink); font-size: 15px; white-space: nowrap; box-shadow: 0 10px 24px -8px rgba(0,0,0,.8); }
+.rtally.on { opacity: 1; transform: translate(-50%, 0); }
+.rtally .rf { width: 34px; height: 34px; }
+.rtally b { color: #8fd8e0; }
+.rtally .rs { font-family: var(--f-big); font-size: 28px; color: #8fd8e0; text-shadow: 0 2px 0 rgba(0,0,0,.5); }
+.bc.rival { pointer-events: none; }
+.bc.rival .card { box-shadow: 0 0 0 2px #1e6b74, 0 10px 14px -8px rgba(0,0,0,.75); }
+.rivalnote { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); background: rgba(30,107,116,.15); border: 1px solid rgba(30,107,116,.6); border-radius: 12px; padding: 8px 10px; }
+.rivalnote .rf { width: 34px; height: 34px; }
+.rivalnote b { color: #8fd8e0; }
+.rivalpick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; font-weight: 800; font-size: 14px; }
+.rivalpick button { background: var(--ground-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 13px; color: var(--muted); }
+.rivalpick button.on { background: #1e6b74; border-color: #8fd8e0; color: #fff; }
+@media (max-width: 760px) { #aside .rivalrow { grid-column: 1 / -1; font-size: 11px; } #aside .rivalrow .rf { width: 20px; height: 20px; } .rtally { font-size: 13px; padding: 6px 10px; gap: 8px; } .rtally .rs { font-size: 22px; } .turnb { font-size: 12px; padding: 2px 10px; } }
 .boss { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: start; border-radius: 12px; padding: 9px 10px; background: rgba(211,22,44,.12); border: 1px solid rgba(211,22,44,.5); font-size: 13px; }
 .boss .face { width: 58px; height: 58px; border-radius: 12px; background: var(--tint, #555); border: 2px solid rgba(255,255,255,.2); }
 .boss .face svg { width: 100%; height: 100%; display: block; }
@@ -179,7 +208,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sortbtns button.on { color: var(--ink); border-color: var(--muted); }
 
 /* the board: a card table with a deck, a discard pile, a play zone and a fanned hand */
-.felt { position: relative; width: 100%; min-height: 0; border-radius: 22px; border: 2px solid var(--line); contain: layout;
+.felt { position: relative; width: 100%; min-height: 0; overflow: hidden; border-radius: 22px; border: 2px solid var(--line); contain: layout;
   background:
     repeating-linear-gradient(60deg, transparent 0 13px, rgba(252,209,22,.045) 13px 14px),
     repeating-linear-gradient(-60deg, transparent 0 13px, rgba(252,209,22,.045) 13px 14px),
@@ -447,8 +476,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .route:not(.full) li.here span, .route:not(.full) li.stuck span { display: block; position: absolute; top: 33px; font-size: 10px; max-width: none; }
   .route:not(.full) li.here, .route:not(.full) li.stuck { padding-bottom: 14px; }
   /* title */
-  .hero { margin-top: 4px; gap: 12px; }
-  .hero h1 { font-size: 64px; }
+  .hero { margin-top: 2px; gap: 10px; }
+  .hero h1 { font-size: 58px; }
+  .rivalpick { font-size: 13px; gap: 5px; } .rivalpick button { padding: 4px 10px; font-size: 12px; } .rivalpick .rf { width: 22px; height: 22px; }
   .hero p.lead { font-size: 15px; line-height: 1.35; }
   .hero .btn.play { font-size: 20px !important; padding: 11px 34px !important; }
   .route.full i { width: 36px; height: 36px; }
@@ -964,6 +994,78 @@ function buy(S, item) {
   return true;
 }
 
+/* ---- the AI vendor ----------------------------------------------------------------
+   One bot plays every AI seat: the rival cousin in the race, and the balance tests.
+   It tries every set of up to 5 cards, discards toward a better hand when its best
+   play is too weak for the hands it has left, and shops for Chiefs it likes. */
+const AI_CHIEFS = ['famili', 'kundu', 'wev', 'karkar', 'mumu', 'tackle', 'kanu', 'trikangaru', 'kopi', 'panpaip', 'toksave', 'singsing', 'tapa', 'saksak', 'riif', 'muruk', 'sakkol', 'kokonas', 'kumul', 'lakatoi', 'kaukau', 'kina'];
+const AI_STORI = ['pair', 'twopair', 'three', 'flush', 'straight', 'fh', 'high', 'four', 'sf'];
+function botBest(S) {
+  const h = S.hand, n = h.length; let best = null;
+  for (let m = 1; m < (1 << n); m++) {
+    let bits = 0; for (let i = 0; i < n; i++) if (m & (1 << i)) bits++;
+    if (bits > 5) continue;
+    const cards = h.filter((_, i) => m & (1 << i)), res = computeScore(cards, S);
+    if (!best || res.total > best.res.total) best = { cards, res };
+  }
+  return best;
+}
+/* one turn: discard as needed (care = how picky: 0 never discards), then play one hand.
+   eff scales the score, which sets how strong a rival is. Returns what happened, for the screen. */
+function botTurn(S, care = 1.15, eff = 1) {
+  const target = targetOf(S), tossed = [];
+  for (;;) {
+    const best = botBest(S);
+    const need = (target - S.score) / Math.max(1, S.handsLeft);
+    if (care > 0 && S.discardsLeft > 0 && best.res.total * eff < need * care) {
+      const keep = new Set(best.res.scoring.map(c => c.id));
+      const toss = S.hand.filter(c => !keep.has(c.id)).sort((a, b) => a.rank - b.rank).slice(0, 5);
+      if (toss.length) { tossed.push(...toss); S.sel = new Set(toss.map(c => c.id)); discardSel(S); continue; }
+    }
+    S.sel = new Set(best.cards.map(c => c.id));
+    const p = playHand(S);
+    if (eff !== 1) p.res = { ...p.res, total: Math.floor(p.res.total * eff) };
+    const out = commitHand(S, p.played, p.res);
+    return { tossed, played: p.played, res: p.res, out };
+  }
+}
+function botShop(S) {
+  const shop = genShop(S);
+  const rank = x => x.kind === 'wantok' ? AI_CHIEFS.indexOf(x.id) : x.kind === 'stori' ? 5 + AI_STORI.indexOf(x.type) * 0.1 : 20;
+  const order = [...shop].sort((a, b) => rank(a) - rank(b)), bought = [];
+  if (S.wantok.includes('lepei') && S.wantok.length >= S.slots && shop.some(x => x.kind === 'wantok' && x.cost <= S.kina)) S.wantok = S.wantok.filter(w => w !== 'lepei');
+  for (const it of order) {
+    if (it.kind === 'bilum' && S.wantok.length < S.slots) continue;
+    if (it.kind === 'stori' && !['pair', 'twopair', 'three', 'flush', 'straight', 'fh', 'high'].includes(it.type)) continue;
+    if (buy(S, it)) bought.push(it);
+  }
+  return bought;
+}
+
+/* ---- the rival: one of the Kazens (your cousins) runs a stall at the same markets, one hand per turn ---- */
+const RIVAL_MODES = {
+  off:  null,
+  easy: { label: 'Easy', care: 0.8,  eff: [0.22, 0.5] },    // strength at the first market, and at Gordons
+  hard: { label: 'Hard', care: 1.15, eff: [0.28, 0.9] },
+};
+const RIVALS = { m: { name: 'Kazen Kev', he: 'he' }, f: { name: 'Kazen Kat', he: 'she' } };
+function newRival(mode, g = rollGender()) {
+  const m = RIVAL_MODES[mode]; if (!m) return null;
+  const R = newGame();
+  Object.assign(R, { mode, care: m.care, effRange: m.eff, g, name: RIVALS[g].name, id: 'rival' });
+  return R;
+}
+/* start the rival's round to match yours */
+function rivalStart(R, S) { R.round = S.round; R.stage = S.stage || 0; startRound(R); R.sort = 'rank'; }
+/* the rival's turn; out is 'won' when they reach the target first */
+function rivalTurn(R) {
+  if (R.handsLeft < 1 || R.score >= targetOf(R) || !R.hand.length) return null;
+  const [e0, e1] = R.effRange, eff = e0 + (e1 - e0) * (R.round - 1) / (MAX_ROUND - 1);   // the Kazens get better market by market
+  return botTurn(R, R.care, eff);
+}
+/* between rounds the rival is paid and shops too */
+function rivalBetween(R) { R.kina += roundPayout(R).total; return botShop(R); }
+
 
 /* ------------------------------------------------------------------
    CHIEF portraits. One comic face, many hats. Every chief is a gentle
@@ -1121,6 +1223,11 @@ const NOLASH = ['shades', 'glasses'];
 CHIEFS.lepei = { skin: 'c', vest: '#6f6a64', eyes: 'squint', brows: 'flat', mouth: 'o', back: '', front: '',
   prop: `<text x="34" y="13" font-size="7.500" font-weight="800" font-family="sans-serif" fill="#f7f0e3" opacity=".85">z</text><text x="39" y="8" font-size="5.500" font-weight="800" font-family="sans-serif" fill="#f7f0e3" opacity=".65">z</text>` };
 
+/* The Kazens: your cousins and rivals. Cap on backwards, shades up, phone out. */
+CHIEFS.rival = { skin: 'b', vest: '#1e6b74', eyes: 'side', brows: 'smug', mouth: 'smirk', back: '',
+  front: `<path d="M11 17.500c1-8.500 6-12.500 13-12.500s12 4 13 12.500z" fill="#fcd116"/><path d="M11 17.500H4.500c0-1.800 2.500-3 6.500-3z" fill="#d3162c"/><path d="M14 11.500h20" stroke="#d3162c" stroke-width="1.600"/><g fill="#1b1210"><rect x="14.500" y="13.200" width="8" height="3.400" rx="1.500"/><rect x="25.500" y="13.200" width="8" height="3.400" rx="1.500"/></g><path d="M22.500 14.800h3" stroke="#1b1210" stroke-width="1"/>`,
+  prop: `<g><path d="M6 47L16 38" stroke="#b8860b" stroke-width="2.400"/><rect x="36.500" y="35" width="8" height="12" rx="1.600" fill="#2b2b2b" stroke="#111" stroke-width=".6"/><rect x="37.600" y="36.300" width="5.800" height="8.600" rx=".8" fill="#8fd3ff"/></g>` };
+
 /* Boss vendors, one for each market. Same comic face, market props. */
 const scarf = (col, dots = '#f7f0e3') => `<path d="M10 19.500C10 9 16 4.500 24 4.500S38 9 38 19.500c-4-3-9-4.200-14-4.200s-10 1.200-14 4.200z" fill="${col}"/><g fill="${dots}" opacity=".85"><circle cx="16" cy="11" r="1"/><circle cx="24" cy="8" r="1"/><circle cx="32" cy="11" r="1"/><circle cx="20" cy="14" r=".8"/><circle cx="28" cy="14" r=".8"/></g>`;
 Object.assign(CHIEFS, {
@@ -1201,7 +1308,7 @@ function boardMeasure() {
     const act = document.getElementById('actions'), actH = act ? act.offsetHeight : 64;
     const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
     const avail = vh - top - actH - 10;
-    const maxCh = (avail - 50) / 2.44;              // felt height is about 2.44 card heights plus 50px of gaps
+    const maxCh = (avail - 64) / 2.44;              // felt height is 2.44 card heights plus 62px of fixed gaps
     cw = clampN(Math.min(cw, Math.floor(maxCh / 1.4)), 44, 72);
   }
   const ch = Math.round(cw * 1.4);
@@ -1337,6 +1444,7 @@ function layoutBoard() {
     if (el._tag && el._tag.innerHTML !== html) { el._tag.innerHTML = html; el._tag.classList.toggle('on', !!html); if (html) { el._tag.classList.remove('bump'); void el._tag.offsetWidth; el._tag.classList.add('bump'); } }
   }
   layoutTally();
+  turnBanner();
   for (const c of S.hand) {
     const el = board.els.get(c.id); if (!el) continue;
     const off = isDebuffed(S, c); el._card.classList.toggle('soaked', off); if (off) el._card.dataset.why = (tw && tw.why) || 'no score';
@@ -1361,6 +1469,40 @@ function boardNope(id) {
   const el = board.els.get(id); if (!el) return;
   el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope');
   setTimeout(() => el.classList.remove('nope'), 420);
+}
+
+/* ---- the rival's turn: their cards slide in from their side, face up, then leave ---- */
+function showRivalPlay(t, R) {
+  return new Promise(done => {
+    if (!board.felt || !document.body.contains(board.felt)) return done();
+    const zs = zoneSlots(t.played.length), offX = board.W + board.cw, els = [];
+    t.played.forEach((c, j) => {
+      const el = makeCardEl(c);
+      el.classList.add('rival'); el.dataset.id = 'r' + c.id; el.tabIndex = -1; el.setAttribute('aria-hidden', 'true');
+      el.style.transition = 'none'; pose(el, offX, board.zoneY - board.ch * 0.3, 24, 0.9, 200 + j);
+      board.cards.appendChild(el); void el.offsetWidth; el.style.transition = '';
+      els.push(el);
+      setTimeout(() => { pose(el, zs[j].x, zs[j].y, zs[j].r, 1.04, 200 + j); }, REDUCED ? 0 : 60 + j * 90);
+      setTimeout(() => el.classList.remove('fd'), REDUCED ? 0 : 260 + j * 90);
+    });
+    const rt = $('#rtally');
+    if (rt) {
+      rt.innerHTML = `<span class="rf">${chiefArt('rival', R.g, '')}</span><span><b>${esc(R.name)}</b> played ${HANDS[t.res.type].name}</span><span class="rs">+${t.res.total}</span>`;
+      rt.style.top = (board.zoneY + board.ch / 2 + 22) + 'px';
+      setTimeout(() => rt.classList.add('on'), REDUCED ? 0 : 420);
+    }
+    setTimeout(() => {
+      if (rt) rt.classList.remove('on');
+      els.forEach((el, j) => { el.classList.add('exiting'); pose(el, offX, board.zoneY - board.ch * 0.4, -18, 0.85, 200 + j); });
+      setTimeout(() => { els.forEach(el => el.remove()); done(); }, REDUCED ? 0 : 520);
+    }, REDUCED ? 500 : 1900);
+  });
+}
+function turnBanner() {
+  const tb = $('#turnb'); if (!tb) return;
+  if (!R || ui.screen !== 'play') { tb.className = 'turnb'; return; }
+  tb.className = 'turnb on ' + (ui.turn === 'rival' ? 'them' : 'you');
+  tb.innerHTML = ui.turn === 'rival' ? `${chiefArt('rival', R.g, 'tf')}${esc(R.name)}'s turn` : 'Your turn';
 }
 
 /* ---- the scoreboard: hand, Chips x Mult, running total and what just happened ---- */
@@ -1423,7 +1565,7 @@ function boardIds() {
 function onBoardDown(e) {
   if (e.button > 0) return;
   const el = e.target.closest('.bc');
-  if (!el || ui.busy || el.classList.contains('exiting')) return;
+  if (!el || ui.busy || el.classList.contains('exiting') || el.classList.contains('rival')) return;
   const id = +el.dataset.id, r = board.felt.getBoundingClientRect();
   const p = el._pos || { x: 0, y: 0 };
   board.drag = { id, el, sx: e.clientX, sy: e.clientY, moved: false, gx: e.clientX - r.left - p.x, gy: e.clientY - r.top - p.y, lx: e.clientX, rot: 0 };
@@ -1485,7 +1627,7 @@ function onBoardLeave(e) {
 }
 function onBoardClick(e) {
   if (e.detail !== 0) return;               // a real mouse or touch click was already handled on pointer up
-  const el = e.target.closest('.bc'); if (el) toggleSel(+el.dataset.id);
+  const el = e.target.closest('.bc'); if (el && !el.classList.contains('rival')) toggleSel(+el.dataset.id);
 }
 function onBoardKey(e) {
   if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -1596,6 +1738,8 @@ const sfx = (() => {
       [0, 4, 7, 12].forEach((s, i) => { tone(hz(s), 0.4, { type: 'triangle', vol: 0.2, at: i * 0.13 }); kundu(130 + i * 15, i * 0.13, 0.3); });
       tone(hz(16), 1.1, { type: 'triangle', vol: 0.2, at: 0.55 }); tone(hz(19), 1.1, { type: 'sine', vol: 0.12, at: 0.55 });
     },
+    // the rival's turn: two quick taps on a different drum
+    rival() { if (!ready()) return; kundu(230, 0, 0.35); kundu(180, 0.12, 0.3); knock(hz(9), 0.22, 0.18); },
     // a cheeky "ha ha ha" from the vendor
     laugh() {
       if (!ready()) return;
@@ -1618,7 +1762,9 @@ const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 let S = null;
-const ui = { screen: 'title', overlay: null, picked: null, anim: null, busy: false, toast: '', best: 0, rerolls: 0 };
+let R = null;          // the rival Kazen, when racing
+const ui = { screen: 'title', overlay: null, picked: null, anim: null, busy: false, toast: '', best: 0, rerolls: 0, turn: 'you', lostTo: null, rShown: 0, rivalBought: [], rivalMode: 'easy' };
+try { const m = localStorage.getItem('mamai-rival'); if (m && m in RIVAL_MODES) ui.rivalMode = m; } catch (e) {}
 try { ui.best = +localStorage.getItem('mamai-best') || 0; } catch (e) {}
 function saveBest(r) { if (r > ui.best) { ui.best = r; try { localStorage.setItem('mamai-best', String(r)); } catch (e) {} } }
 
@@ -1744,9 +1890,14 @@ function asideHTML() {
       <div class="stat disc"><div class="n">${S.discardsLeft}</div><div class="t">Discards</div></div>
       <div class="stat deck"><div class="n">${S.deck.length}</div><div class="t">In bilum</div></div>
     </div>
+    ${R ? rivalRowHTML() : ''}
     ${readoutHTML()}`;
 }
 
+function rivalRowHTML() {
+  const t = targetOf(R), shown = Math.min(ui.rShown, t), pct = Math.min(100, Math.round(100 * shown / t));
+  return `<div class="rivalrow" title="${esc(R.name)} is racing you to the same target"><span class="rf">${chiefArt('rival', R.g, '')}</span><span class="rn">${esc(R.name)}</span><div class="rbar"><i style="width:${pct}%"></i></div><b>${shown}</b></div>`;
+}
 function actionsHTML() {
   const n = S.sel.size;
   const canPlay = !ui.busy && n >= 1 && n <= 5 && S.handsLeft > 0;
@@ -1763,6 +1914,8 @@ function playSkeleton() {
       <div class="pile" id="discpile"></div><div class="pile" id="deckpile"></div>
       <div class="cards" id="cards"></div>
       <div class="tally" id="tally" aria-live="polite"></div>
+      <div class="turnb" id="turnb" aria-live="polite"></div>
+      <div class="rtally" id="rtally" aria-live="polite"></div>
     </div>
     <div class="hint-line">Tap cards to pick them. Drag to re-order your hand.</div>
     <div class="actions" id="actions"></div>
@@ -1806,6 +1959,13 @@ function routeHTML(cur, stuck, full) {
   }).join('')}</ol>`;
 }
 
+function rivalPayoutHTML() {
+  const bought = ui.rivalBought.filter(it => it.kind === 'wantok').map(it => 'Chief ' + WANTOK[it.id].name);
+  const other = ui.rivalBought.filter(it => it.kind !== 'wantok').length;
+  const P = R.g === 'f' ? 'She' : 'He';
+  const what = bought.length ? `${P} went shopping: ${bought.join(', ')}${other ? ' and more' : ''}.` : other ? `${P} bought a hand upgrade.` : `${P} saved the Kina.`;
+  return `<div class="rivalnote"><span class="rf">${chiefArt('rival', R.g, '')}</span><div>You beat <b>${esc(R.name)}</b> to it. ${P} had ${Math.min(R.score, targetOf(R))} of ${targetOf(R)}. ${esc(what)}</div></div>`;
+}
 function payoutHTML() {
   const p = S.payout;
   return `<div class="center-col"><div class="sheet">
@@ -1817,6 +1977,7 @@ function payoutHTML() {
       : `<h2>${LEVELS[S.stage].name} done at ${MARKETS[S.round - 1].short}.</h2>
     <p class="round-sub" style="margin:-6px 0 0">Next: ${S.stage + 1 === BOSS_STAGE ? `the boss, ${esc(curBoss().name)}` : `${LEVELS[S.stage + 1].name}, then the boss, ${esc(curBoss().name)}`}.</p>
     ${dayHTML(S.stage + 1)}`}
+    ${R ? rivalPayoutHTML() : ''}
     <div class="lines">
       <div><span>${LEVELS[S.stage].name} takings</span><span>$${p.base}</span></div>
       <div><span>Hands left over (${p.spare})</span><span>$${p.spare}</span></div>
@@ -1860,6 +2021,7 @@ function titleHTML() {
     <h1>MAMAI</h1><i></i>
     <p class="lead">Eight big markets in Port Moresby, one PMV ride after another. Play poker hands at each market. Your goal is to play cards from your bilum, because they hold the goods you see on the cards: fish, spears, pigs and garden food. Chiefs are your guides, and each one bends the rules of a hand so it counts for more.</p>
     <button class="btn play" data-act="start" style="font-size:24px;padding:14px 38px">Start</button>
+    <div class="rivalpick" role="group" aria-label="Race the Kazens"><span class="rf">${chiefArt('rival', 'f', '')}</span><span>Race the Kazens</span>${Object.keys(RIVAL_MODES).map(m => `<button class="${ui.rivalMode === m ? 'on' : ''}" data-act="rival" data-m="${m}" aria-pressed="${ui.rivalMode === m}">${m === 'off' ? 'Off' : RIVAL_MODES[m].label}</button>`).join('')}</div>
     ${ui.best ? `<div class="chip">Furthest: ${MARKETS[Math.min(ui.best, MAX_ROUND) - 1].name}, <b>${ui.best}</b> of ${MAX_ROUND}${ui.best >= MAX_ROUND ? ' (all done)' : ''}</div>` : ''}
     ${routeHTML(0, false, true)}
     <details class="how"${innerWidth > 760 ? ' open' : ''}><summary><h3>How it works</h3></summary><ul>
@@ -1867,6 +2029,7 @@ function titleHTML() {
       <li>Your hand is drawn from the bilum. Pick up to 5 cards and play them as a poker hand. Score is <b>Chips x Mult</b>.</li>
       <li>After every round, collect <b>Kina</b> and spend it at the <b>Stoa</b> (trade store) on Chiefs to guide you, hand upgrades and a wider circle for more guides.</li>
       <li>You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.</li>
+      <li>Racing the <b>Kazens</b>: your cousin Kazen Kev or Kazen Kat sets up at the same markets. You take turns, one hand each. If your cousin reaches the target first, you lose the round. They get tougher market by market.</li>
       <li>The boss round has a bigger target and the boss's house rule. Beat all ${MAX_ROUND} bosses, ending at Gordons, to win.</li>
     </ul>
     <p class="note">A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 22 Chiefs, one for every province, each wearing that province's icon and carrying two powers. The Chiefs are comic caricatures of the idea of the "big man", played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.</p></details>
@@ -1876,10 +2039,12 @@ function titleHTML() {
 
 /* When you lose, the boss vendor who beat you has a few words. */
 const EARLY_TAUNTS = ['Not even lunchtime and you are done?', 'You did not even make it to my stall.', 'I was still setting up and you already left.'];
-const tauntList = () => ((S.stage || 0) < BOSS_STAGE ? EARLY_TAUNTS : curBoss().taunts);
+const RIVAL_TAUNTS = ['Sori kazen! Family discount does not apply.', 'Same grandmother, different luck.', 'I will buy you a scone with my winnings.', 'Tell Aunty I said hello. From the winner.'];
+const tauntList = () => (ui.lostTo === 'rival' ? RIVAL_TAUNTS : (S.stage || 0) < BOSS_STAGE ? EARLY_TAUNTS : curBoss().taunts);
 function pickTaunt() { const list = tauntList(); let i = Math.floor(Math.random() * list.length); if (list.length > 1 && i === ui.tauntI) i = (i + 1) % list.length; ui.tauntI = i; }
 function tauntHTML(target) {
-  const b = curBoss(), list = tauntList();
+  const byRival = ui.lostTo === 'rival' && R;
+  const b = byRival ? { id: 'rival', g: R.g, name: R.name } : curBoss(), list = tauntList();
   if (ui.tauntI == null) pickTaunt();
   const near = S.score >= target * 0.8;
   return `<div class="taunt"><div class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</div>
@@ -1889,7 +2054,8 @@ function endHTML(won) {
   const target = targetOf(S, Math.min(S.round, MAX_ROUND), Math.min(S.stage || 0, BOSS_STAGE));
   return `<div class="center-col"><div class="sheet">
     <div class="tag">${won ? 'All ' + MAX_ROUND + ' markets done' : 'Market ' + S.round + ' of ' + MAX_ROUND + ' · ' + LEVELS[S.stage || 0].name}</div>
-    <h2>${won ? 'Port Moresby is yours.' : 'The hands ran out at ' + MARKETS[Math.min(S.round, MAX_ROUND) - 1].short + '.'}</h2>
+    <h2>${won ? 'Port Moresby is yours.' : ui.lostTo === 'rival' && R ? esc(R.name) + ' sold out first at ' + MARKETS[Math.min(S.round, MAX_ROUND) - 1].short + '.' : 'The hands ran out at ' + MARKETS[Math.min(S.round, MAX_ROUND) - 1].short + '.'}</h2>
+    ${won && R ? `<p class="round-sub" style="margin:-6px 0 0">And you beat ${esc(R.name)} at every single round.</p>` : ''}
     ${routeHTML(won ? MAX_ROUND + 1 : S.round, !won)}
     ${won ? '' : tauntHTML(target)}
     <div class="lines">
@@ -1933,8 +2099,10 @@ function say(msg) { ui.toast = msg; render(); clearTimeout(say.t); say.t = setTi
 /* ---- actions ---- */
 function startGame() {
   S = newGame();
+  R = newRival(ui.rivalMode);
   ui.screen = 'play'; ui.picked = null; ui.anim = null; ui.busy = false; ui.overlay = null; ui.boardBuilt = false;
   startRound(S);
+  rivalSync();
   render();
   announceBoss();
 }
@@ -1942,6 +2110,24 @@ function announceBoss() {
   const b = S.twist, m = MARKETS[S.round - 1];
   if (b) setTimeout(() => say(`Boss round! ${b.name}: \u201c${b.says}\u201d`), 500);
   else if (!S.stage) setTimeout(() => say(`${m.name}. Boss later today: ${curBoss().name}`), 500);
+}
+function rivalSync() { ui.turn = 'you'; ui.lostTo = null; ui.rivalBought = []; if (R) { rivalStart(R, S); ui.rShown = 0; } }
+/* the rival's turn, shown on the table: they may swap cards, then play one hand */
+async function rivalMove() {
+  await sleep(REDUCED ? 100 : 650);                 // let your cards leave and the new ones land
+  const before = R.score, t = rivalTurn(R);
+  if (!t) return null;                              // out of hands: your cousin just watches
+  ui.turn = 'rival'; ui.rShown = before; render();
+  if (t.tossed.length) { say(`${R.name} swaps ${t.tossed.length} card${t.tossed.length > 1 ? 's' : ''}`); await sleep(REDUCED ? 100 : 750); }
+  sfx.rival();
+  await showRivalPlay(t, R);
+  ui.rShown = R.score; ui.turn = 'you';
+  if (t.out === 'won') {
+    ui.busy = false; ui.lostTo = 'rival'; sfx.lose();
+    ui.screen = 'lost'; ui.tauntI = null; pickTaunt(); saveBest(S.round - 1); setTimeout(() => sfx.laugh(), 900);
+    render(); return 'won';
+  }
+  render(); return t.out;
 }
 async function doPlay() {
   if (ui.busy) return;
@@ -1963,12 +2149,17 @@ async function doPlay() {
   await sleep(REDUCED ? 200 : 950);
   const out = commitHand(S, p.played, res);
   ui.anim = null;
-  if (out === 'continue') { ui.busy = false; render(); return; }   // played cards fly to the discard pile, new ones are dealt
+  if (out === 'continue') {                     // played cards fly to the discard pile, new ones are dealt
+    render();
+    if (R && (await rivalMove()) === 'won') return;
+    ui.busy = false; render(); return;
+  }
   render();
   await sleep(REDUCED ? 60 : 800);
   ui.busy = false;
   if (out === 'won') sfx.win(); else sfx.lose();
   if (out === 'won') {
+    if (R) ui.rivalBought = rivalBetween(R);       // your cousin gets paid and shops too
     if (S.stage === BOSS_STAGE) saveBest(S.round);
     if (isLastRound(S)) ui.screen = 'won';
     else { S.payout = roundPayout(S); ui.screen = 'payout'; }
@@ -1982,6 +2173,7 @@ document.addEventListener('click', e => {
   if (el.classList.contains('veil') && e.target.closest('[data-keep]')) return;
   const act = el.dataset.act;
   if (act === 'start') return startGame();
+  if (act === 'rival') { ui.rivalMode = el.dataset.m; try { localStorage.setItem('mamai-rival', ui.rivalMode); } catch (e) {} return render(); }
   if (act === 'restart') { ui.screen = 'title'; ui.overlay = null; return render(); }
   if (act === 'hands') { ui.overlay = 'hands'; return render(); }
   if (act === 'taunt') { pickTaunt(); sfx.laugh(); return render(); }
@@ -1996,7 +2188,7 @@ document.addEventListener('click', e => {
   if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
   if (act === 'buy') { const it = S.shop[+el.dataset.i]; if (buy(S, it)) { say(it.kind === 'wantok' ? `${WANTOK[it.id].name} joins your guides` : it.kind === 'stori' ? `${HANDS[it.type].name} is now level ${S.levels[it.type]}` : 'Your circle of guides has grown'); } return; }
   if (act === 'reroll') { const cost = 3 + ui.rerolls; if (S.kina >= cost) { S.kina -= cost; ui.rerolls++; S.shop = genShop(S); render(); } return; }
-  if (act === 'next') { nextRound(S); ui.screen = 'play'; ui.picked = null; render(); return announceBoss(); }
+  if (act === 'next') { nextRound(S); rivalSync(); ui.screen = 'play'; ui.picked = null; render(); return announceBoss(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.overlay) { ui.overlay = null; render(); } });
 
