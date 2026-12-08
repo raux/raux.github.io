@@ -221,6 +221,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bc .card.popin { animation: popin .3s ease-out; }
 .felt.rm .bc, .felt.rm .bc * { transition: none !important; animation: none !important; }
 /* floating numbers and speech bubbles */
+/* the scoreboard on the table and the tags above scored cards */
+.tally { position: absolute; left: 50%; z-index: 300; transform: translate(-50%, -6px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  min-width: min(440px, 92%); max-width: 96%; display: grid; justify-items: center; gap: 4px; padding: 10px 16px 9px; border-radius: 14px;
+  background: rgba(16,12,10,.94); border: 2px solid var(--gold-deep); box-shadow: 0 10px 24px -8px rgba(0,0,0,.8); text-align: center; }
+.tally.on { opacity: 1; transform: translate(-50%, 0); }
+.tally.done { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(252,209,22,.18), 0 10px 24px -8px rgba(0,0,0,.8); }
+.t-hand { font-family: var(--f-display); font-size: 18px; line-height: 1; color: var(--ink); }
+.t-hand small { font-family: var(--f-body); font-size: 12px; color: var(--muted); margin-left: 4px; }
+.t-sum { display: flex; align-items: center; gap: 8px; font-family: var(--f-num); font-size: 26px; line-height: 1; }
+.t-sum .c, .t-sum .m { min-width: 66px; padding: 4px 10px; border-radius: 9px; color: #fff; text-align: center; display: inline-block; }
+.t-sum .c { background: #2d62b0; } .t-sum .m { background: var(--red); }
+.t-sum .x, .t-sum .eq { color: var(--muted); font-size: 20px; }
+.t-sum .t { color: var(--gold); min-width: 70px; text-align: left; display: inline-block; }
+.tally.done .t-sum .t { font-size: 32px; }
+.t-step { font-size: 13px; font-weight: 700; color: var(--gold); min-height: 1.3em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bump { animation: bump .32s ease-out; }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+.tag-pill { position: absolute; left: 50%; top: -13px; transform: translateX(-50%); display: flex; gap: 3px; z-index: 5; opacity: 0; pointer-events: none; white-space: nowrap; }
+.tag-pill.on { opacity: 1; }
+.tag-pill span { font-family: var(--f-num); font-size: 13px; font-weight: 500; line-height: 1; padding: 3px 6px; border-radius: 7px; color: #fff; box-shadow: 0 2px 0 rgba(0,0,0,.4); }
+.tag-pill .c { background: #2d62b0; } .tag-pill .m { background: var(--red); }
+.rm .bump { animation: none; }
+@media (max-width: 520px) { .t-sum { font-size: 21px; gap: 6px; } .t-sum .c, .t-sum .m { min-width: 50px; padding: 3px 7px; } .tally.done .t-sum .t { font-size: 25px; } .t-hand { font-size: 16px; } .tag-pill span { font-size: 11px; padding: 2px 4px; } }
 #fx { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
 .float { position: fixed; transform: translate(-50%, 0); font-family: var(--f-num); font-weight: 500; font-size: 20px; white-space: nowrap; opacity: 0; text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 10px rgba(0,0,0,.5); animation: floatup 1.1s ease-out forwards; }
 .float.chips { color: #8fb8ff; } .float.mult { color: #ff8a97; } .float.xmult { color: var(--gold); font-size: 24px; } .float.wet { color: #9fb6c4; font-size: 15px; }
@@ -610,7 +633,7 @@ const BOSSES = [
 ];
 MARKETS.forEach((m, i) => { m.boss = BOSSES[i]; });
 const TWISTS = Object.fromEntries(MARKETS.map((m, i) => [i + 1, m.boss]));
-const isDebuffed = (S, c) => { const tw = S && S.twist; return !!tw && ((tw.debuff !== undefined && c.suit === tw.debuff) || (tw.debuffFace && c.rank >= 11 && c.rank <= 13)); };
+const isDebuffed = (S, c) => { const tw = S && S.twist; return !!(tw && ((tw.debuff !== undefined && c.suit === tw.debuff) || (tw.debuffFace && c.rank >= 11 && c.rank <= 13))); };
 const MAX_ROUND = TARGETS.length;
 
 function derived(S) {
@@ -1027,6 +1050,7 @@ function makeCardEl(c) {
   el.setAttribute('aria-label', cardName(c)); el.setAttribute('aria-pressed', 'false');
   el.innerHTML = `<div class="fid"><div class="tilt"><div class="card s${c.suit}">${cardFace(c)}</div></div></div>`;
   el._card = el.querySelector('.card'); el._tilt = el.querySelector('.tilt');
+  el._tag = document.createElement('div'); el._tag.className = 'tag-pill'; el._tag.setAttribute('aria-hidden', 'true'); el.appendChild(el._tag);
   const rnd = (a, b) => a + Math.random() * (b - a);
   el.style.setProperty('--fd', rnd(0.42, 0.72).toFixed(2) + 's');
   el.style.setProperty('--fdel', (-rnd(0, 0.7)).toFixed(2) + 's');
@@ -1100,6 +1124,20 @@ function layoutBoard() {
       pose(el, zs[j].x, zs[j].y, zs[j].r, lit === c.id ? 1.14 : 1.04, 80 + j);
     });
   }
+  // what each played card has added so far, shown as a tag above it
+  const adds = new Map();
+  if (a) for (let k = 0; k <= Math.min(a.i, a.res.steps.length - 1); k++) {
+    const st = a.res.steps[k], id = st.k === 'card' ? st.id : st.cardId;
+    if (id == null || st.debuffed) continue;
+    const t = adds.get(id) || { c: 0, m: 0, x: 1 };
+    t.c += st.c || 0; t.m += st.m || 0; if (st.x) t.x *= st.x; adds.set(id, t);
+  }
+  for (const [id, el] of board.els) {
+    const t = adds.get(id);
+    const html = t ? `${t.c ? `<span class="c">+${t.c}</span>` : ''}${t.m ? `<span class="m">+${t.m}</span>` : ''}${t.x > 1 ? `<span class="m">x${t.x}</span>` : ''}` : '';
+    if (el._tag && el._tag.innerHTML !== html) { el._tag.innerHTML = html; el._tag.classList.toggle('on', !!html); if (html) { el._tag.classList.remove('bump'); void el._tag.offsetWidth; el._tag.classList.add('bump'); } }
+  }
+  layoutTally();
   for (const c of S.hand) {
     const el = board.els.get(c.id); if (!el) continue;
     const off = isDebuffed(S, c); el._card.classList.toggle('soaked', off); if (off) el._card.dataset.why = (tw && tw.why) || 'no score';
@@ -1126,6 +1164,26 @@ function boardNope(id) {
   setTimeout(() => el.classList.remove('nope'), 420);
 }
 
+/* ---- the scoreboard: hand, Chips x Mult, running total and what just happened ---- */
+function layoutTally() {
+  const tl = $('#tally'); if (!tl) return;
+  const a = ui.anim;
+  if (!a) { tl.classList.remove('on'); return; }
+  const last = a.i >= a.res.steps.length, st = a.res.steps[Math.max(0, a.i)] || a.res.steps[0];
+  const chips = last ? a.res.chips : st.chips, mult = last ? a.res.mult : st.mult;
+  const fm = v => Number.isInteger(v) ? v : v.toFixed(1);
+  const total = Math.floor(chips * mult);
+  const note = a.i < 0 ? 'Counting...' : last ? `Scored ${a.res.total}` : stepText(st, a.res, a.played);
+  const set = (sel, v) => { const e = tl.querySelector(sel); if (e && e.textContent !== String(v)) { e.textContent = v; e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); } };
+  if (!tl.firstChild) tl.innerHTML = `<div class="t-hand"></div><div class="t-sum"><span class="c"></span><span class="x">x</span><span class="m"></span><span class="eq">=</span><span class="t"></span></div><div class="t-step"></div>`;
+  tl.querySelector('.t-hand').innerHTML = `${HANDS[a.res.type].name} <small>level ${a.res.level}</small>`;
+  set('.t-sum .c', chips); set('.t-sum .m', fm(mult)); set('.t-sum .t', total);
+  tl.querySelector('.t-step').textContent = note;
+  tl.classList.toggle('done', last);
+  tl.style.top = (board.zoneY + board.ch / 2 + 22) + 'px';
+  tl.classList.add('on');
+}
+
 /* ---- floating numbers and speech bubbles ---- */
 function floatAt(target, text, cls, delay = 0) {
   if (!target || REDUCED) return;
@@ -1141,24 +1199,19 @@ function bubbleAt(target, text) {
   if (!target || REDUCED || !text) return;
   const r = target.getBoundingClientRect();
   const b = document.createElement('div');
+  document.querySelectorAll('#fx .bubble').forEach(x => x.remove());   // one voice at a time
   b.className = 'bubble'; b.textContent = '“' + text + '”';
   b.style.left = clampN(r.left + r.width / 2, 110, innerWidth - 110) + 'px'; b.style.top = (r.bottom + 6) + 'px';
   $('#fx').appendChild(b);
   setTimeout(() => b.remove(), 1500);
 }
+// the numbers now live on the scoreboard and the card tags; Chiefs just speak up
 function fxStep(st, res) {
-  if (st.k === 'card') { const el = board.els.get(st.id); if (st.debuffed) floatAt(el, (S.twist && S.twist.why) || 'no score', 'wet'); else floatAt(el, '+' + st.c, 'chips'); return; }
   if (st.k !== 'wantok') return;
-  const tile = document.querySelector(`.wt[data-id="${st.id}"]`);
-  let d = 0;
-  if (st.c) floatAt(tile, '+' + st.c + ' Chips', 'chips', d += 0);
-  if (st.m) floatAt(tile, '+' + st.m + ' Mult', 'mult', d += 140);
-  if (st.x) floatAt(tile, 'x' + st.x + ' Mult', 'xmult', d += 140);
-  bubbleAt(tile, shoutOf(st, res));
+  bubbleAt(document.querySelector(`.wt[data-id="${st.id}"]`), shoutOf(st, res));
 }
 function fxTotal(res) {
   const z = board.zone; if (!z || REDUCED) return;
-  floatAt(z, '+' + res.total, 'total');
   board.felt.classList.remove('shake'); void board.felt.offsetWidth; board.felt.classList.add('shake');
   setTimeout(() => board.felt && board.felt.classList.remove('shake'), 450);
 }
@@ -1510,6 +1563,7 @@ function playSkeleton() {
       <div class="zone" id="zone"><span id="zlabel">Play zone</span></div>
       <div class="pile" id="discpile"></div><div class="pile" id="deckpile"></div>
       <div class="cards" id="cards"></div>
+      <div class="tally" id="tally" aria-live="polite"></div>
     </div>
     <div class="hint-line">Tap cards to pick them. Drag to re-order your hand.</div>
     <div class="actions" id="actions"></div>
