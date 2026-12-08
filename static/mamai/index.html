@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Mamai: a Balatro-style card game with Papua New Guinea culture. Take the PMV to eight big markets in Port Moresby, race your cousins the Kazens turn by turn, and beat each boss vendor with poker hands."><meta name="theme-color" content="#15110f"><title>Mamai | raux.github.io</title><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Mamai: a Balatro-style card game with Papua New Guinea culture. Take the PMV to eight big markets in Port Moresby, race your cousins the Kazens turn by turn, beat each boss vendor, and cash out on the Kina Masin."><meta name="theme-color" content="#15110f"><title>Mamai | raux.github.io</title><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
@@ -118,6 +118,56 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rivalpick button { background: var(--ground-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 13px; color: var(--muted); }
 .rivalpick button.on { background: #1e6b74; border-color: #8fd8e0; color: #fff; }
 @media (max-width: 760px) { #aside .rivalrow { grid-column: 1 / -1; font-size: 11px; } #aside .rivalrow .rf { width: 20px; height: 20px; } .rtally { font-size: 13px; padding: 6px 10px; gap: 8px; } .rtally .rs { font-size: 22px; } .turnb { font-size: 12px; padding: 2px 10px; } }
+/* the Kina Masin */
+.masin { position: relative; border-radius: 22px 22px 16px 16px; padding: 14px 54px 14px 14px; cursor: pointer; user-select: none;
+  background: linear-gradient(180deg, #8a1424, #5a0c17); border: 4px solid #c99a0a; box-shadow: inset 0 0 0 3px #3a0a10, 0 12px 26px -12px rgba(0,0,0,.9); display: grid; gap: 8px; }
+.masin .bulbs { position: absolute; inset: 5px 46px 5px 5px; border-radius: 16px 16px 11px 11px; border: 4px dotted #fcd116; pointer-events: none; animation: bulbs .5s steps(2) infinite; }
+.masin.won .bulbs { animation-duration: .18s; }
+@keyframes bulbs { 0% { border-color: #fcd116; } 50% { border-color: #ff5a6e; } 100% { border-color: #fcd116; } }
+.mhead { text-align: center; margin-top: 4px; }
+.mhead span { font-family: var(--f-display); font-size: 20px; letter-spacing: .12em; text-transform: uppercase; color: #fcd116; text-shadow: 0 2px 0 #3a0a10, 0 0 12px rgba(252,209,22,.5); }
+.mrows { display: grid; gap: 6px; }
+.mrow, .mwin { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #1b0d0f; border-radius: 10px; padding: 6px 8px 6px 12px; box-shadow: inset 0 2px 6px rgba(0,0,0,.7); }
+.mrow .ml { font-size: 14px; font-weight: 800; color: #f4d9b0; }
+.mv { display: inline-flex; align-items: center; gap: 3px; }
+.mv > b { font-family: var(--f-big); font-weight: 400; color: #fcd116; font-size: 22px; margin-right: 2px; }
+.reel { display: inline-block; width: 26px; height: 34px; overflow: hidden; border-radius: 5px; text-align: center; font-family: var(--f-big); font-size: 26px; line-height: 34px; color: #1b1210;
+  background: linear-gradient(180deg, #cfc6b5, #fbf6ea 30%, #fbf6ea 70%, #cfc6b5); box-shadow: inset 0 0 0 1px rgba(0,0,0,.4); }
+.reel.blank { color: transparent; }
+.reel.spin .strip { display: block; line-height: 34px; animation: spinreel .32s linear infinite; animation-delay: calc(var(--rd, 0s) * -1); filter: blur(1.4px); }
+@keyframes spinreel { from { transform: translateY(0); } to { transform: translateY(-340px); } }
+.mrow.land .reel, .mwin.land .reel { animation: reelland .32s ease-out; }
+@keyframes reelland { 0% { transform: translateY(-10px); } 60% { transform: translateY(3px); } 100% { transform: translateY(0); } }
+.mwin { padding: 8px 8px 8px 14px; background: #120708; border: 2px solid #c99a0a; }
+.mwin .ml { font-family: var(--f-display); font-size: 26px; letter-spacing: .1em; text-transform: uppercase; color: #fcd116; }
+.mwin .reel { width: 36px; height: 46px; line-height: 46px; font-size: 38px; }
+.mwin .reel.spin .strip { line-height: 46px; animation-name: spinreel46; }
+@keyframes spinreel46 { from { transform: translateY(0); } to { transform: translateY(-460px); } }
+.mwin > .mv > b { font-size: 30px; }
+.masin.won .mwin { box-shadow: 0 0 0 3px rgba(252,209,22,.4), 0 0 26px rgba(252,209,22,.45), inset 0 2px 6px rgba(0,0,0,.7); }
+.masin.won .mwin .reel { color: #9b0f20; }
+.lever { position: absolute; right: 10px; top: 30px; width: 30px; height: 110px; }
+.lever::before { content: ''; position: absolute; left: 11px; top: 14px; width: 8px; height: 84px; border-radius: 4px; background: linear-gradient(90deg, #8a8a8a, #e6e6e6, #8a8a8a); transform-origin: 50% 100%; }
+.lever i { position: absolute; left: 3px; top: 0; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff8a97, #d3162c 55%, #7a0c18); box-shadow: 0 3px 0 rgba(0,0,0,.4); }
+.lever::after { content: ''; position: absolute; left: 4px; bottom: 0; width: 22px; height: 14px; border-radius: 6px; background: #3a0a10; }
+.lever.pull::before { animation: leverstick .7s ease-in-out; }
+.lever.pull i { animation: leverball .7s ease-in-out; }
+@keyframes leverstick { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(-.15); } }
+@keyframes leverball { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(84px); } }
+.coins { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.coins i { position: absolute; top: -24px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3b0, #fcd116 45%, #b8860b); box-shadow: inset 0 0 0 2px rgba(122,80,8,.6);
+  animation: coinfall var(--sp, 1s) cubic-bezier(.4,.1,.7,1) forwards; }
+.coins i::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; border: 2px solid rgba(122,80,8,.55); }
+@keyframes coinfall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(420px) rotate(540deg); opacity: 0; } }
+@media (max-width: 760px) {
+  .masin { padding: 10px 44px 10px 10px; gap: 6px; } .masin .bulbs { inset: 4px 38px 4px 4px; }
+  .mhead span { font-size: 16px; } .mrow { padding: 4px 6px 4px 10px; } .mrow .ml { font-size: 12.5px; }
+  .reel { width: 22px; height: 28px; line-height: 28px; font-size: 22px; } .reel.spin .strip { line-height: 28px; animation-name: spinreel28; }
+  @keyframes spinreel28 { from { transform: translateY(0); } to { transform: translateY(-280px); } }
+  .mwin .reel { width: 30px; height: 38px; line-height: 38px; font-size: 32px; } .mwin .reel.spin .strip { line-height: 38px; animation-name: spinreel38; }
+  @keyframes spinreel38 { from { transform: translateY(0); } to { transform: translateY(-380px); } }
+  .mwin .ml { font-size: 21px; } .lever { right: 6px; top: 24px; transform: scale(.85); transform-origin: top center; }
+}
 .boss { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: start; border-radius: 12px; padding: 9px 10px; background: rgba(211,22,44,.12); border: 1px solid rgba(211,22,44,.5); font-size: 13px; }
 .boss .face { width: 58px; height: 58px; border-radius: 12px; background: var(--tint, #555); border: 2px solid rgba(255,255,255,.2); }
 .boss .face svg { width: 100%; height: 100%; display: block; }
@@ -1740,6 +1790,17 @@ const sfx = (() => {
     },
     // the rival's turn: two quick taps on a different drum
     rival() { if (!ready()) return; kundu(230, 0, 0.35); kundu(180, 0.12, 0.3); knock(hz(9), 0.22, 0.18); },
+    // the Kina Masin: pull the lever, the reels tick, each line lands, then the jackpot
+    lever() { if (!ready()) return; noise(0.12, { vol: 0.28, freq: 500, q: 0.7, type: 'lowpass' }); tone(160, 0.2, { type: 'square', vol: 0.08, to: 70 }); knock(hz(-5), 0.16, 0.25); },
+    tick() { if (!ready()) return; tone(hz(24) + Math.random() * 80, 0.025, { type: 'square', vol: 0.025 }); },
+    clunk(n = 1) { if (!ready()) return; knock(hz(n * 2), 0, 0.3); tone(hz(n * 2 + 12), 0.12, { type: 'triangle', vol: 0.1, at: 0.03 }); },
+    jackpot(amount = 10) {
+      if (!ready()) return;
+      [0, 4, 7, 12, 16, 19].forEach((s, i) => tone(hz(s), 0.35, { type: 'square', vol: 0.07, at: i * 0.07 }));
+      tone(hz(24), 0.9, { type: 'triangle', vol: 0.14, at: 0.42 });
+      const pings = Math.min(14, 5 + Math.floor(amount / 3));
+      for (let i = 0; i < pings; i++) tone(hz(26 + (i % 4) * 3), 0.09, { type: 'triangle', vol: 0.07, at: 0.45 + i * 0.075 });   // coins dropping
+    },
     // a cheeky "ha ha ha" from the vendor
     laugh() {
       if (!ready()) return;
@@ -1966,6 +2027,57 @@ function rivalPayoutHTML() {
   const what = bought.length ? `${P} went shopping: ${bought.join(', ')}${other ? ' and more' : ''}.` : other ? `${P} bought a hand upgrade.` : `${P} saved the Kina.`;
   return `<div class="rivalnote"><span class="rf">${chiefArt('rival', R.g, '')}</span><div>You beat <b>${esc(R.name)}</b> to it. ${P} had ${Math.min(R.score, targetOf(R))} of ${targetOf(R)}. ${esc(what)}</div></div>`;
 }
+/* ---- the Kina Masin: the payout as a slot machine. Each line's reels spin and land in turn, then the WIN. ---- */
+function slotRows(p) {
+  return [[`${LEVELS[S.stage].name} takings`, p.base], [`Hands left over (${S.handsLeft})`, p.spare], ['Savings interest', p.interest]]
+    .concat(p.shell ? [['Chief bonuses', p.shell]] : []);
+}
+function reels(v, width, spinning) {
+  const ds = String(v).padStart(width, ' ').split('');
+  return ds.map((d, i) => spinning
+    ? `<span class="reel spin" style="--rd:${(i * 0.07 + (v % 3) * 0.05).toFixed(2)}s"><span class="strip">${'7905138264'.split('').join('<br>')}<br>7</span></span>`
+    : `<span class="reel${d === ' ' ? ' blank' : ''}">${d === ' ' ? '&nbsp;' : d}</span>`).join('');
+}
+function masinHTML(p) {
+  const rows = slotRows(p), sl = ui.slot || { n: rows.length + 1, done: true }, done = sl.done;
+  const coins = done && !REDUCED ? `<div class="coins" aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 6.3 + (i % 3) * 3) % 96}%;animation-delay:${(i % 8) * 0.09}s;--sp:${0.9 + (i % 5) * 0.15}s"></i>`).join('')}</div>` : '';
+  return `<div class="masin${done ? ' won' : ''}" data-act="slotskip" role="group" aria-label="Kina Masin: what you earned"${done ? '' : ' title="Tap to stop the reels"'}>
+    <div class="bulbs" aria-hidden="true"></div>
+    <div class="mhead"><span>Kina Masin</span></div>
+    <div class="mrows">${rows.map(([label, v], i) => {
+      const landed = i < sl.n;
+      return `<div class="mrow${landed ? ' land' : ''}"><span class="ml">${esc(label)}</span><span class="mv" aria-label="${landed ? '$' + v : 'spinning'}"><b>$</b>${reels(v, 2, !landed)}</span></div>`;
+    }).join('')}</div>
+    <div class="mwin${done ? ' land' : ''}" aria-live="polite"><span class="ml">Win</span><span class="mv" aria-label="${done ? '$' + p.total : 'spinning'}"><b>$</b>${reels(p.total, 3, !done)}</span></div>
+    <div class="lever${sl.n === 0 && !done ? ' pull' : ''}" aria-hidden="true"><i></i></div>
+    ${coins}
+  </div>
+  <button class="btn go" data-act="market" ${done ? '' : 'disabled'}>${done ? `Collect $${p.total} and go to the Stoa` : 'Spinning...'}</button>`;
+}
+function runSlot() {
+  const rows = slotRows(S.payout).length;
+  if (ui.slot) { clearTimeout(ui.slot.t); clearInterval(ui.slot.tk); }
+  ui.slot = { n: 0, done: !!REDUCED };
+  if (REDUCED) { ui.slot.n = rows + 1; return; }
+  sfx.lever();
+  const sl = ui.slot;
+  sl.tk = setInterval(() => { if (sl.done) clearInterval(sl.tk); else sfx.tick(); }, 95);
+  const step = () => {
+    if (ui.slot !== sl || sl.done || ui.screen !== 'payout') return;
+    sl.n++;
+    if (sl.n > rows) return finishSlot();
+    sfx.clunk(sl.n); render();
+    sl.t = setTimeout(step, 520);
+  };
+  sl.t = setTimeout(step, 800);
+}
+function finishSlot() {
+  const sl = ui.slot; if (!sl || sl.done) return;
+  clearTimeout(sl.t); clearInterval(sl.tk);
+  sl.n = slotRows(S.payout).length + 1; sl.done = true;
+  sfx.jackpot(S.payout.total); render();
+}
+
 function payoutHTML() {
   const p = S.payout;
   return `<div class="center-col"><div class="sheet">
@@ -1978,14 +2090,7 @@ function payoutHTML() {
     <p class="round-sub" style="margin:-6px 0 0">Next: ${S.stage + 1 === BOSS_STAGE ? `the boss, ${esc(curBoss().name)}` : `${LEVELS[S.stage + 1].name}, then the boss, ${esc(curBoss().name)}`}.</p>
     ${dayHTML(S.stage + 1)}`}
     ${R ? rivalPayoutHTML() : ''}
-    <div class="lines">
-      <div><span>${LEVELS[S.stage].name} takings</span><span>$${p.base}</span></div>
-      <div><span>Hands left over (${p.spare})</span><span>$${p.spare}</span></div>
-      <div><span>Savings interest</span><span>$${p.interest}</span></div>
-      ${p.shell ? `<div><span>Kina Shell</span><span>$${p.shell}</span></div>` : ''}
-      <div class="tot"><span>Earned</span><span>$${p.total}</span></div>
-    </div>
-    <button class="btn go" data-act="market">To the Stoa</button>
+    ${masinHTML(p)}
   </div></div>`;
 }
 
@@ -2162,7 +2267,7 @@ async function doPlay() {
     if (R) ui.rivalBought = rivalBetween(R);       // your cousin gets paid and shops too
     if (S.stage === BOSS_STAGE) saveBest(S.round);
     if (isLastRound(S)) ui.screen = 'won';
-    else { S.payout = roundPayout(S); ui.screen = 'payout'; }
+    else { S.payout = roundPayout(S); ui.screen = 'payout'; runSlot(); }
   } else { ui.screen = 'lost'; ui.tauntI = null; pickTaunt(); saveBest(S.round - 1); setTimeout(() => sfx.laugh(), 900); }
   render();
 }
@@ -2185,6 +2290,7 @@ document.addEventListener('click', e => {
   if (act === 'discard') { if (discardSel(S)) { if (S.lastDiscardPay) say(`+$${S.lastDiscardPay} from the discard`); else render(); } return; }
   if (act === 'pickw') { ui.picked = ui.picked === el.dataset.id ? null : el.dataset.id; ui.shoutN = (ui.shoutN || 0) + 1; return render(); }
   if (act === 'sell') { const id = el.dataset.id; S.kina += sellPrice(id); S.wantok = S.wantok.filter(w => w !== id); delete S.gender[id]; ui.picked = null; say(`${WANTOK[id].name} sold for $${sellPrice(id)}`); return; }
+  if (act === 'slotskip') return finishSlot();
   if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
   if (act === 'buy') { const it = S.shop[+el.dataset.i]; if (buy(S, it)) { say(it.kind === 'wantok' ? `${WANTOK[it.id].name} joins your guides` : it.kind === 'stori' ? `${HANDS[it.type].name} is now level ${S.levels[it.type]}` : 'Your circle of guides has grown'); } return; }
   if (act === 'reroll') { const cost = 3 + ui.rerolls; if (S.kina >= cost) { S.kina -= cost; ui.rerolls++; S.shop = genShop(S); render(); } return; }
