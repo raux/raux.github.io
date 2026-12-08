@@ -44,11 +44,11 @@ body {
   min-height: 100vh;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 12px 28px;
+  padding-block: 12px 16px;
 }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.app { max-width: 1120px; margin: 0 auto; display: grid; gap: 14px; }
+.app { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 
 /* top bar */
 .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
@@ -119,7 +119,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bilum-label { position: absolute; top: -12px; left: 18px; background: var(--ground); border: 1px solid var(--gold-deep); color: var(--gold); border-radius: 999px; font-family: var(--f-display); font-size: 14px; letter-spacing: .05em; padding: 1px 12px; }
 .bilum-label span { font-family: var(--f-num); font-size: 12px; color: var(--muted); margin-left: 6px; }
 .slots { display: flex; gap: 8px; }
-.slot, .wt { flex: 1 1 0; min-width: 0; max-width: 112px; aspect-ratio: 1 / 1.12; border-radius: 12px; }
+.slot, .wt { flex: 1 1 0; min-width: 0; max-width: 96px; aspect-ratio: 1 / 1.12; border-radius: 12px; }
 .slot { border: 2px dashed var(--line); }
 .wt { position: relative; border: 2px solid rgba(255,255,255,.18); background: var(--tint, #555); display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 6px 4px 5px; color: #f7f0e3; transition: transform .15s ease, box-shadow .15s ease; }
 .wt .art { width: 84%; max-width: 84px; height: auto; aspect-ratio: 1; color: #f7f0e3; }
@@ -127,7 +127,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .wt:hover { transform: translateY(-3px); }
 .wt.on { box-shadow: 0 0 0 3px var(--gold); transform: translateY(-4px); }
 .wt.pop { animation: pop .38s ease; box-shadow: 0 0 0 3px var(--gold), 0 0 22px rgba(252,209,22,.6); }
-.wt-info { margin-top: 10px; min-height: 40px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 14px; }
+.wt-info { margin-top: 8px; min-height: 24px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 14px; }
 .wt-info b { font-family: var(--f-display); font-weight: 400; font-size: 17px; color: var(--gold); }
 .wt-info .hint { color: var(--muted); }
 .sell { background: transparent; border: 1px solid var(--muted); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 800; color: var(--ink); }
@@ -167,7 +167,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sortbtns button.on { color: var(--ink); border-color: var(--muted); }
 
 /* the board: a card table with a deck, a discard pile, a play zone and a fanned hand */
-.felt { position: relative; width: 100%; min-height: 380px; border-radius: 22px; border: 2px solid var(--line); contain: layout;
+.felt { position: relative; width: 100%; min-height: 0; border-radius: 22px; border: 2px solid var(--line); contain: layout;
   background:
     repeating-linear-gradient(60deg, transparent 0 13px, rgba(252,209,22,.045) 13px 14px),
     repeating-linear-gradient(-60deg, transparent 0 13px, rgba(252,209,22,.045) 13px 14px),
@@ -179,7 +179,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .zone.live { border-color: rgba(252,209,22,.65); background: rgba(252,209,22,.06); }
 #zlabel { position: absolute; left: 12px; bottom: 5px; font-family: var(--f-display); font-size: 15px; letter-spacing: .04em; color: rgba(244,236,223,.7); white-space: nowrap; }
 .zone.live #zlabel { color: var(--gold); }
-.pile { position: absolute; left: 0; top: 0; width: var(--cw); height: calc(var(--cw) * 1.4); pointer-events: none; transition: opacity .3s; z-index: 1; }
+.pile { position: absolute; left: 0; top: 0; width: var(--pw, var(--cw)); height: calc(var(--pw, var(--cw)) * 1.4); pointer-events: none; transition: opacity .3s; z-index: 1; }
 .pile.empty { opacity: .45; }
 .pile i { position: absolute; inset: 0; border-radius: 9px; border: 1px solid rgba(0,0,0,.55);
   background: repeating-linear-gradient(60deg, transparent 0 6px, rgba(252,209,22,.38) 6px 7px), repeating-linear-gradient(-60deg, transparent 0 6px, rgba(252,209,22,.38) 6px 7px), #9b0f20;
@@ -187,7 +187,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pile i:nth-child(1) { transform: translate(-3px, 3px); filter: brightness(.7); }
 .pile i:nth-child(2) { transform: translate(-1.5px, 1.5px); filter: brightness(.85); }
 .pile.empty i:nth-child(2), .pile.empty i:nth-child(3) { display: none; }
-.pile b { position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%); font-family: var(--f-num); font-weight: 500; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.pile b { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); font-family: var(--f-num); font-weight: 500; font-size: 12px; color: var(--muted); white-space: nowrap; }
 .cards { position: absolute; inset: 0; }
 .bc { position: absolute; left: 0; top: 0; width: var(--cw); height: calc(var(--cw) * 1.4); padding: 0; margin: 0; border: 0; background: none; color: inherit;
   transition: transform .42s cubic-bezier(.22,.9,.25,1), opacity .3s ease; touch-action: none; cursor: pointer; will-change: transform; -webkit-tap-highlight-color: transparent; }
@@ -326,6 +326,73 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .slots { gap: 5px; } .bilum { padding: 22px 8px 12px; }
   .handrow, .stage { gap: 3px; }
   .wt .nm { font-size: 10px; }
+}
+/* ---- phones and small tablets: the side panel becomes a compact heads-up strip above the tray ---- */
+.ghost.off { text-decoration: line-through; opacity: .7; }
+@media (max-width: 760px) {
+  body { padding-block: 8px 0; }
+  .app { gap: 10px; }
+  .bar { gap: 6px; flex-wrap: nowrap; }
+  .brand { font-size: 22px; gap: 4px; }
+  .bar .mk, .bar .lg { display: none; }
+  .bar .ghost { padding: 5px 9px; font-size: 12px; }
+  .bar .chip { padding: 5px 8px; font-size: 12px; }
+  .table { gap: 10px; }
+  .board { gap: 10px; }
+  #aside.panel { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; padding: 10px; }
+  #aside .rhead, #aside .boss, #aside .readout { grid-column: 1 / -1; }
+  #aside .rhead { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  #aside .rhead .tag { order: 2; margin: 0; }
+  #aside .round-name { font-size: 19px; }
+  #aside .round-sub { display: none; }
+  #aside .boss { grid-template-columns: 40px minmax(0, 1fr); gap: 8px; padding: 6px 8px; font-size: 12px; line-height: 1.3; }
+  #aside .boss .face { width: 40px; height: 40px; border-radius: 9px; }
+  #aside .boss .bn { font-size: 14px; display: inline; margin-right: 6px; }
+  #aside .boss .br, #aside .boss .says { display: none; }
+  #aside .target { gap: 4px; align-self: end; }
+  #aside .target .lbl { font-size: 10px; }
+  #aside .target .big { font-size: 28px; gap: 6px; }
+  #aside .target .big .of { font-size: 16px; }
+  #aside .target .big .goal { font-size: 24px; padding: 0 6px; }
+  #aside .bar-track { height: 10px; }
+  #aside .stats { grid-template-columns: repeat(3, 52px); gap: 5px; align-self: end; }
+  #aside .stat { padding: 4px 2px 3px; }
+  #aside .stat .n { font-size: 21px; }
+  #aside .stat .t { font-size: 9px; letter-spacing: .02em; }
+  #aside .readout { min-height: 0; padding: 6px 10px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; }
+  #aside .ro-name { font-size: 16px; }
+  #aside .ro-sum { font-size: 22px; grid-row: 1 / span 2; grid-column: 2; }
+  #aside .ro-sum .c, #aside .ro-sum .m { min-width: 48px; padding: 4px 8px 2px; }
+  #aside .ro-sum .x { font-size: 18px; }
+  #aside .ro-note { font-size: 11px; min-height: 0; }
+  .bilum { padding: 18px 8px 8px; }
+  .slots { gap: 6px; }
+  .slot, .wt { max-width: 64px; border-radius: 10px; padding: 3px 2px 3px; }
+  .wt .nm { font-size: 9px; }
+  .wt-info { margin-top: 6px; font-size: 12px; min-height: 0; }
+  .wt-info .hint { display: none; }
+  .wt-info b { font-size: 15px; }
+  .hint-line { display: none; }
+  .pile b { font-size: 10px; white-space: normal; width: calc(var(--pw) + 16px); text-align: center; line-height: 1.1; bottom: -25px; }
+  .toast { bottom: auto; top: max(10px, env(safe-area-inset-top, 0px)); font-size: 13px; padding: 7px 14px; border-radius: 14px; }
+}
+/* keep Play and Discard in reach on phones and short screens */
+@media (max-width: 760px), (max-height: 560px) {
+  .actions { position: sticky; bottom: 0; z-index: 25; margin: 0 -16px; padding: 10px 16px max(10px, env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to bottom, rgba(21,17,15,0), var(--ground) 28%); }
+}
+@media (max-width: 380px) {
+  #aside .stats { grid-template-columns: repeat(3, 46px); gap: 4px; }
+  #aside .target { min-width: 0; } #aside .target .big { font-size: 23px; gap: 4px; } #aside .target .big .of { font-size: 13px; } #aside .target .big .goal { font-size: 19px; padding: 0 5px; }
+  #aside .stat .n { font-size: 19px; } #aside .stat .t { font-size: 8px; }
+}
+@media (max-width: 760px) { .actions .btn { flex: 1 1 0; min-width: 0; max-width: 220px; } .sortbtns { flex-basis: 100%; justify-content: center; } }
+/* landscape phones: keep the two columns, but compact */
+@media (max-height: 560px) and (min-width: 761px) {
+  .table { grid-template-columns: 220px minmax(0, 1fr); gap: 10px; }
+  #aside .round-sub, #aside .boss .says, #aside .boss .br, #aside .ro-note { display: none; }
+  #aside .boss { grid-template-columns: 40px minmax(0, 1fr); font-size: 12px; } #aside .boss .face { width: 40px; height: 40px; }
+  .slot, .wt { max-width: 70px; } .wt-info .hint, .hint-line { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
@@ -1013,24 +1080,29 @@ const clampN = (v, a, b) => Math.max(a, Math.min(b, v));
 function boardMeasure() {
   const f = board.felt;
   const W = f.clientWidth || 640;
-  const cw = clampN(Math.round(W / 9), 54, 90), ch = Math.round(cw * 1.4);
-  Object.assign(board, { W, cw, ch });
+  // phones get bigger cards that overlap in the fan, and slimmer piles so the play zone stays wide
+  const narrow = W < 560;
+  const cw = narrow ? clampN(Math.round(W / 5.6), 54, 72) : clampN(Math.round(W / 9), 54, 90), ch = Math.round(cw * 1.4);
+  const pw = narrow ? Math.round(cw * 0.66) : cw, ph = Math.round(pw * 1.4), gap = narrow ? 8 : 14;
+  Object.assign(board, { W, cw, ch, pw, narrow });
   board.zoneY = 20 + ch / 2;
-  board.handY = 20 + ch + 44 + ch * 0.34 + ch / 2;
-  board.H = Math.round(board.handY + ch / 2 + ch * 0.1 + 18);
-  board.deck = { x: W - cw / 2 - 14, y: board.zoneY };
-  board.disc = { x: cw / 2 + 14, y: board.zoneY };
-  board.zoneW = Math.max(120, W - 2 * (cw + 30));
+  board.handY = 20 + ch + (narrow ? 30 : 44) + ch * 0.34 + ch / 2;
+  board.H = Math.round(board.handY + ch / 2 + ch * 0.1 + (narrow ? 12 : 18));
+  board.deck = { x: W - pw / 2 - gap, y: 20 + ph / 2 };
+  board.disc = { x: pw / 2 + gap, y: 20 + ph / 2 };
+  board.zoneW = Math.max(120, W - 2 * (pw + gap + (narrow ? 8 : 16)));
   f.style.height = board.H + 'px';
-  f.style.setProperty('--cw', cw + 'px');
+  f.style.setProperty('--cw', cw + 'px'); f.style.setProperty('--pw', pw + 'px');
   const z = board.zone;
-  z.style.left = (cw + 30) + 'px'; z.style.width = board.zoneW + 'px';
+  z.style.left = (pw + gap + (narrow ? 8 : 16)) + 'px'; z.style.width = board.zoneW + 'px';
   z.style.top = '12px'; z.style.height = (ch + 16) + 'px';
 }
 
 function pose(el, x, y, r, s, z) {
   el._pos = { x, y };
-  el.style.transform = `translate3d(${(x - board.cw / 2).toFixed(1)}px, ${(y - board.ch / 2).toFixed(1)}px, 0) rotate(${r.toFixed(2)}deg) scale(${s})`;
+  // piles can be slimmer than cards on phones, so centre each element on its own size
+  const w = el.classList.contains('pile') ? board.pw : board.cw, h = Math.round(w * 1.4);
+  el.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px, ${(y - h / 2).toFixed(1)}px, 0) rotate(${r.toFixed(2)}deg) scale(${s})`;
   if (z !== undefined) el.style.zIndex = z;
 }
 
@@ -1532,8 +1604,8 @@ function bilumHTML() {
 }
 
 function headerHTML() {
-  const rd = ui.screen === 'title' ? '' : `<span class="chip">${MARKETS[Math.min(S.round, MAX_ROUND) - 1].short} <b>${Math.min(S.round, MAX_ROUND)}</b> of ${MAX_ROUND}</span><span class="chip">Kina <b>$${S.kina}</b></span>`;
-  const btns = ui.screen === 'title' ? '' : `<button class="ghost" data-act="sound" aria-pressed="${sfx.on}" title="Sound effects">${sfx.on ? 'Sound on' : 'Sound off'}</button><button class="ghost" data-act="hands">Hands</button><button class="ghost" data-act="restart">New game</button>`;
+  const rd = ui.screen === 'title' ? '' : `<span class="chip mk">${MARKETS[Math.min(S.round, MAX_ROUND) - 1].short} <b>${Math.min(S.round, MAX_ROUND)}</b> of ${MAX_ROUND}</span><span class="chip">Kina <b>$${S.kina}</b></span>`;
+  const btns = ui.screen === 'title' ? '' : `<button class="ghost${sfx.on ? '' : ' off'}" data-act="sound" aria-pressed="${sfx.on}" title="Sound effects">Sound<span class="lg">${sfx.on ? ' on' : ' off'}</span></button><button class="ghost" data-act="hands">Hands</button><button class="ghost" data-act="restart">New<span class="lg"> game</span></button>`;
   return `<div class="bar"><div class="brand">MAMAI<i></i></div>${rd}${btns}</div>`;
 }
 
@@ -1542,7 +1614,7 @@ function asideHTML() {
   const pct = Math.min(100, Math.round(100 * S.score / target));
   const tw = S.twist;
   return `
-    <div><div class="tag">Market ${S.round} of ${MAX_ROUND}</div><div class="round-name">${MARKETS[S.round - 1].name}</div><div class="round-sub">${MARKETS[S.round - 1].line}</div></div>
+    <div class="rhead"><div class="tag">Market ${S.round} of ${MAX_ROUND}</div><div class="round-name">${MARKETS[S.round - 1].name}</div><div class="round-sub">${MARKETS[S.round - 1].line}</div></div>
     ${tw ? bossHTML(tw) : ''}
     <div class="target"><div class="lbl">Sales target</div><div class="big"><span>${S.score}</span><span class="of">of</span><span class="goal">${target}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
     <div class="stats">
@@ -1770,7 +1842,7 @@ document.addEventListener('click', e => {
   if (act === 'restart') { ui.screen = 'title'; ui.overlay = null; return render(); }
   if (act === 'hands') { ui.overlay = 'hands'; return render(); }
   if (act === 'taunt') { pickTaunt(); sfx.laugh(); return render(); }
-  if (act === 'sound') { sfx.toggle(); el.textContent = sfx.on ? 'Sound on' : 'Sound off'; el.setAttribute('aria-pressed', sfx.on); return; }
+  if (act === 'sound') { sfx.toggle(); el.innerHTML = `Sound<span class="lg">${sfx.on ? ' on' : ' off'}</span>`; el.classList.toggle('off', !sfx.on); el.setAttribute('aria-pressed', sfx.on); return; }
   if (act === 'closeov') { ui.overlay = null; return render(); }
   if (!S || ui.busy) return;
   if (act === 'sort') { S.sort = el.dataset.by; sortHand(S); return render(); }
