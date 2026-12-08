@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Mamai: a Balatro-style card game with Papua New Guinea culture. Take the PMV to eight big markets in Port Moresby, race your cousins the Kazens turn by turn, beat each boss vendor, and cash out on the Kina Masin."><meta name="theme-color" content="#15110f"><title>Mamai | raux.github.io</title><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Mamai: a Balatro-style card game with Papua New Guinea culture. Take the PMV to eight big markets in Port Moresby, race your cousins the Kazens, beat each boss vendor, and win pig tusks on the Kina Masin."><meta name="theme-color" content="#15110f"><title>Mamai | raux.github.io</title><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
@@ -97,9 +97,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rivalrow .rbar { flex: 1 1 auto; height: 9px; border-radius: 6px; background: var(--ground); border: 1px solid var(--line); overflow: hidden; min-width: 30px; }
 .rivalrow .rbar i { display: block; height: 100%; background: linear-gradient(90deg, #1e6b74, #8fd8e0); transition: width .6s ease; }
 .rivalrow b { font-family: var(--f-big); font-weight: 400; font-size: 15px; color: #8fd8e0; min-width: 34px; text-align: right; }
-.turnb { position: absolute; left: 50%; top: 2px; transform: translate(-50%, -4px); z-index: 260; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+.turnb { position: absolute; left: 50%; top: 2px; transform: translate(-50%, -50%) translateY(4px); z-index: 260; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
   display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; font-family: var(--f-display); font-size: 14px; letter-spacing: .03em; white-space: nowrap; }
-.turnb.on { opacity: 1; transform: translate(-50%, 0); }
+.turnb.on { opacity: 1; transform: translate(-50%, -50%); }
 .turnb.you { background: var(--gold); color: #2a1f00; }
 .turnb.them { background: #1e6b74; color: #fff; box-shadow: 0 0 0 3px rgba(143,216,224,.25); }
 .turnb .tf { width: 20px; height: 20px; border-radius: 50%; background: rgba(0,0,0,.2); margin-left: -6px; }
@@ -155,9 +155,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes leverstick { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(-.15); } }
 @keyframes leverball { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(84px); } }
 .coins { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
-.coins i { position: absolute; top: -24px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff3b0, #fcd116 45%, #b8860b); box-shadow: inset 0 0 0 2px rgba(122,80,8,.6);
-  animation: coinfall var(--sp, 1s) cubic-bezier(.4,.1,.7,1) forwards; }
-.coins i::after { content: ''; position: absolute; inset: 6px; border-radius: 50%; border: 2px solid rgba(122,80,8,.55); }
+.coins i { position: absolute; top: -28px; width: 26px; height: 26px; animation: coinfall var(--sp, 1s) cubic-bezier(.4,.1,.7,1) forwards; }
+.coins i svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
 @keyframes coinfall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(420px) rotate(540deg); opacity: 0; } }
 @media (max-width: 760px) {
   .masin { padding: 10px 44px 10px 10px; gap: 6px; } .masin .bulbs { inset: 4px 38px 4px 4px; }
@@ -168,6 +167,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   @keyframes spinreel38 { from { transform: translateY(0); } to { transform: translateY(-380px); } }
   .mwin .ml { font-size: 21px; } .lever { right: 6px; top: 24px; transform: scale(.85); transform-origin: top center; }
 }
+/* pig tusk money */
+.tk { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tk svg { width: 1.15em; height: 1.15em; flex: none; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
+.chip.money { display: inline-flex; align-items: center; font-family: var(--f-big); font-size: 16px; color: var(--gold); padding-block: 3px; }
+.chip.money .tk svg { width: 22px; height: 22px; }
+.tkb { display: inline-flex; margin-right: 3px; }
+.tkb svg { width: 28px; height: 28px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)); }
+.mwin .tkb svg { width: 36px; height: 36px; }
+@media (max-width: 760px) { .chip.money .tk svg { width: 18px; height: 18px; } .chip.money { font-size: 14px; } .tkb svg { width: 22px; height: 22px; } .mwin .tkb svg { width: 30px; height: 30px; } }
 .boss { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: start; border-radius: 12px; padding: 9px 10px; background: rgba(211,22,44,.12); border: 1px solid rgba(211,22,44,.5); font-size: 13px; }
 .boss .face { width: 58px; height: 58px; border-radius: 12px; background: var(--tint, #555); border: 2px solid rgba(255,255,255,.2); }
 .boss .face svg { width: 100%; height: 100%; display: block; }
@@ -270,7 +278,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .zone.live { border-color: rgba(252,209,22,.65); background: rgba(252,209,22,.06); }
 #zlabel .zc, #zlabel .zm { font-family: var(--f-big); color: #fff; padding: 1px 7px; border-radius: 7px; margin-left: 6px; font-size: 15px; }
 #zlabel .zc { background: #2d62b0; } #zlabel .zm { background: var(--red); margin-left: 0; } #zlabel .zx { margin: 0 4px; color: var(--ink); }
-#zlabel { position: absolute; left: 12px; bottom: 5px; font-family: var(--f-display); font-size: 15px; letter-spacing: .04em; color: rgba(244,236,223,.7); white-space: nowrap; }
+#zlabel { position: absolute; left: 12px; top: 5px; font-family: var(--f-display); font-size: 15px; letter-spacing: .04em; color: rgba(244,236,223,.7); white-space: nowrap; }
 .zone.live #zlabel { color: var(--gold); opacity: 0; }   /* the scoreboard names the hand while scoring */
 .pile { position: absolute; left: 0; top: 0; width: var(--pw, var(--cw)); height: calc(var(--pw, var(--cw)) * 1.4); pointer-events: none; transition: opacity .3s; z-index: 1; }
 .pile.empty { opacity: .45; }
@@ -579,6 +587,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   <defs>
     <!-- suits, 32 x 32 -->
     <!-- Chief portraits are added by chiefs.js -->
+    <!-- money: a curved pig tusk, the traditional wealth of the Highlands, bound with cord at the root -->
+    <symbol id="tusk" viewBox="0 0 24 24"><path d="M3.600 2.600C2 12 6.800 20.800 14.600 20.800c4.700 0 7.600-3.700 7.100-9.300l-3.900.4c.2 3.200-1.500 5.300-3.800 5.300C9.400 17.200 5.500 11.500 3.600 2.600z" fill="#f6edd5" stroke="#6b4a2b" stroke-width="1.300" stroke-linejoin="round"/><path d="M6.200 8.500c1.600 4.300 4.200 7 7.400 7.600" fill="none" stroke="#c9b48a" stroke-width="1" stroke-linecap="round"/><path d="M17.700 13.300l4-.4M17.600 15l4.100-.1" stroke="#b8302a" stroke-width="1.300" stroke-linecap="round"/></symbol>
     <symbol id="suit-pis" viewBox="0 0 32 32"><path fill="currentColor" d="M2 16C6 9 14 7 20 11L29 5V27L20 21C14 25 6 23 2 16z"/><circle cx="8.800" cy="14.500" r="1.600" fill="var(--card)"/><path d="M14 11.500c2.200 2.800 2.200 6.200 0 9M18 12.800c1.200 1.800 1.200 4.600 0 6.400" fill="none" stroke="var(--card)" stroke-width="1.400" stroke-linecap="round" opacity=".75"/></symbol>
     <symbol id="suit-hanta" viewBox="0 0 32 32"><g transform="rotate(40 16 16)"><path fill="currentColor" d="M16 0.500c6 4.800 6.400 10.200 0 15.500-6.400-5.300-6-10.700 0-15.500z"/><rect x="14.700" y="14" width="2.600" height="17" rx="1.300" fill="currentColor"/><path d="M16 4.500v9" stroke="var(--card)" stroke-width="1.300" opacity=".7"/><path d="M11 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 31.500l-4-4M16 31.500l4-4M16 27.500l-3.200-3.400M16 27.500l3.200-3.400" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" fill="none"/></g></symbol>
     <symbol id="suit-pik" viewBox="0 0 32 32"><path fill="currentColor" d="M4 4.500l10 4.500-6.500 6.500zM28 4.500l-10 4.500 6.500 6.500z"/><ellipse cx="16" cy="18" rx="12" ry="10.500" fill="currentColor"/><ellipse cx="16" cy="21" rx="6" ry="4.300" fill="var(--card)"/><ellipse cx="13.800" cy="21" rx="1.100" ry="1.700" fill="currentColor"/><ellipse cx="18.200" cy="21" rx="1.100" ry="1.700" fill="currentColor"/><circle cx="10.800" cy="14.200" r="1.500" fill="var(--card)"/><circle cx="21.200" cy="14.200" r="1.500" fill="var(--card)"/><path d="M9.300 23.500c-1.800-.3-3-1.600-3.300-3.600M22.700 23.500c1.800-.3 3-1.600 3.300-3.600" fill="none" stroke="var(--card)" stroke-width="1.600" stroke-linecap="round"/></symbol>
@@ -1551,6 +1561,7 @@ function showRivalPlay(t, R) {
 function turnBanner() {
   const tb = $('#turnb'); if (!tb) return;
   if (!R || ui.screen !== 'play') { tb.className = 'turnb'; return; }
+  tb.style.top = (12 + board.ch + 16) + 'px';      // sits on the bottom edge of the play zone
   tb.className = 'turnb on ' + (ui.turn === 'rival' ? 'them' : 'you');
   tb.innerHTML = ui.turn === 'rival' ? `${chiefArt('rival', R.g, 'tf')}${esc(R.name)}'s turn` : 'Your turn';
 }
@@ -1919,7 +1930,7 @@ function infoHTML() {
   }
   const w = WANTOK[id];
   const canSell = !ui.busy;
-  return `<div class="wt-info"><span><b>Chief ${esc(w.name)}</b> ${esc(w.text)} <em class="quip">${esc(quipFor(w, genderOf(S, id)))}</em><em class="quip says">\u201c${esc(w.shouts ? w.shouts[(ui.shoutN || 0) % w.shouts.length] : '')}\u201d</em></span>${canSell ? `<button class="sell" data-act="sell" data-id="${id}">Sell for $${sellPrice(id)}</button>` : ''}</div>`;
+  return `<div class="wt-info"><span><b>Chief ${esc(w.name)}</b> ${tuskify(esc(w.text))} <em class="quip">${esc(quipFor(w, genderOf(S, id)))}</em><em class="quip says">\u201c${esc(w.shouts ? w.shouts[(ui.shoutN || 0) % w.shouts.length] : '')}\u201d</em></span>${canSell ? `<button class="sell" data-act="sell" data-id="${id}">Sell for ${TK(sellPrice(id))}</button>` : ''}</div>`;
 }
 
 function bilumHTML() {
@@ -1933,7 +1944,7 @@ function bilumHTML() {
 }
 
 function headerHTML() {
-  const rd = ui.screen === 'title' ? '' : `<span class="chip mk">${MARKETS[Math.min(S.round, MAX_ROUND) - 1].short} <b>${Math.min(S.round, MAX_ROUND)}</b>/${MAX_ROUND} · ${LEVELS[S.stage || 0].name}</span><span class="chip">Kina <b>$${S.kina}</b></span>`;
+  const rd = ui.screen === 'title' ? '' : `<span class="chip mk">${MARKETS[Math.min(S.round, MAX_ROUND) - 1].short} <b>${Math.min(S.round, MAX_ROUND)}</b>/${MAX_ROUND} · ${LEVELS[S.stage || 0].name}</span><span class="chip money" title="Pig tusks: your money">${TK(S.kina)}</span>`;
   const btns = ui.screen === 'title' ? '' : `<button class="ghost${sfx.on ? '' : ' off'}" data-act="sound" aria-pressed="${sfx.on}" title="Sound effects">Sound<span class="lg">${sfx.on ? ' on' : ' off'}</span></button><button class="ghost" data-act="hands">Hands</button><button class="ghost" data-act="restart">New<span class="lg"> game</span></button>`;
   return `<div class="bar"><div class="brand">MAMAI<i></i></div>${rd}${btns}</div>`;
 }
@@ -2001,6 +2012,9 @@ function renderPlay() {
 function bossHTML(b, later) {
   return `<div class="boss${later ? ' later' : ''}"><div class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</div><div>${later ? '<div class="br">Boss later today</div>' : ''}<div class="bn">${esc(b.name)}</div><div class="br">${later ? '' : 'Boss vendor · '}${esc(b.role)}</div>${esc(b.text)}${later ? '' : `<span class="says">\u201c${esc(b.says)}\u201d</span>`}</div></div>`;
 }
+/* money is counted in pig tusks: TK(n) draws the tusk and the number; tuskify turns any "$n" in a text into tusks */
+const TK = (n, cls = '') => `<span class="tk${cls ? ' ' + cls : ''}" aria-label="${n} pig tusk${n === 1 ? '' : 's'}"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tusk"/></svg>${n}</span>`;
+const tuskify = html => String(html).replace(/\$(\d+)/g, (_, n) => TK(+n));
 const curBoss = () => MARKETS[Math.min(S.round, MAX_ROUND) - 1].boss;
 /* the day at one market: Moning, Belo, then the boss */
 function dayHTML(shown) {
@@ -2024,7 +2038,7 @@ function rivalPayoutHTML() {
   const bought = ui.rivalBought.filter(it => it.kind === 'wantok').map(it => 'Chief ' + WANTOK[it.id].name);
   const other = ui.rivalBought.filter(it => it.kind !== 'wantok').length;
   const P = R.g === 'f' ? 'She' : 'He';
-  const what = bought.length ? `${P} went shopping: ${bought.join(', ')}${other ? ' and more' : ''}.` : other ? `${P} bought a hand upgrade.` : `${P} saved the Kina.`;
+  const what = bought.length ? `${P} went shopping: ${bought.join(', ')}${other ? ' and more' : ''}.` : other ? `${P} bought a hand upgrade.` : `${P} saved the tusks.`;
   return `<div class="rivalnote"><span class="rf">${chiefArt('rival', R.g, '')}</span><div>You beat <b>${esc(R.name)}</b> to it. ${P} had ${Math.min(R.score, targetOf(R))} of ${targetOf(R)}. ${esc(what)}</div></div>`;
 }
 /* ---- the Kina Masin: the payout as a slot machine. Each line's reels spin and land in turn, then the WIN. ---- */
@@ -2040,19 +2054,19 @@ function reels(v, width, spinning) {
 }
 function masinHTML(p) {
   const rows = slotRows(p), sl = ui.slot || { n: rows.length + 1, done: true }, done = sl.done;
-  const coins = done && !REDUCED ? `<div class="coins" aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 6.3 + (i % 3) * 3) % 96}%;animation-delay:${(i % 8) * 0.09}s;--sp:${0.9 + (i % 5) * 0.15}s"></i>`).join('')}</div>` : '';
+  const coins = done && !REDUCED ? `<div class="coins" aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 6.3 + (i % 3) * 3) % 96}%;animation-delay:${(i % 8) * 0.09}s;--sp:${0.9 + (i % 5) * 0.15}s"><svg viewBox="0 0 24 24"><use href="#tusk"/></svg></i>`).join('')}</div>` : '';
   return `<div class="masin${done ? ' won' : ''}" data-act="slotskip" role="group" aria-label="Kina Masin: what you earned"${done ? '' : ' title="Tap to stop the reels"'}>
     <div class="bulbs" aria-hidden="true"></div>
     <div class="mhead"><span>Kina Masin</span></div>
     <div class="mrows">${rows.map(([label, v], i) => {
       const landed = i < sl.n;
-      return `<div class="mrow${landed ? ' land' : ''}"><span class="ml">${esc(label)}</span><span class="mv" aria-label="${landed ? '$' + v : 'spinning'}"><b>$</b>${reels(v, 2, !landed)}</span></div>`;
+      return `<div class="mrow${landed ? ' land' : ''}"><span class="ml">${esc(label)}</span><span class="mv" aria-label="${landed ? v + ' pig tusks' : 'spinning'}"><b class="tkb"><svg viewBox="0 0 24 24"><use href="#tusk"/></svg></b>${reels(v, 2, !landed)}</span></div>`;
     }).join('')}</div>
-    <div class="mwin${done ? ' land' : ''}" aria-live="polite"><span class="ml">Win</span><span class="mv" aria-label="${done ? '$' + p.total : 'spinning'}"><b>$</b>${reels(p.total, 3, !done)}</span></div>
+    <div class="mwin${done ? ' land' : ''}" aria-live="polite"><span class="ml">Win</span><span class="mv" aria-label="${done ? p.total + ' pig tusks' : 'spinning'}"><b class="tkb"><svg viewBox="0 0 24 24"><use href="#tusk"/></svg></b>${reels(p.total, 3, !done)}</span></div>
     <div class="lever${sl.n === 0 && !done ? ' pull' : ''}" aria-hidden="true"><i></i></div>
     ${coins}
   </div>
-  <button class="btn go" data-act="market" ${done ? '' : 'disabled'}>${done ? `Collect $${p.total} and go to the Stoa` : 'Spinning...'}</button>`;
+  <button class="btn go" data-act="market" ${done ? '' : 'disabled'}>${done ? `Collect ${TK(p.total)} and go to the Stoa` : 'Spinning...'}</button>`;
 }
 function runSlot() {
   const rows = slotRows(S.payout).length;
@@ -2104,18 +2118,18 @@ function itemHTML(it, i) {
     text = `${h.name} goes from level ${lv} to ${lv + 1}: +${h.lc} Chips, +${h.lm} Mult.`;
   } else { tile = artSvg('bilum', ''); name = 'Wider Circle'; text = `One more seat for a guide (${S.slots} to ${S.slots + 1}).`; tint = '#7a5a12'; }
   const full = it.kind === 'wantok' && S.wantok.length >= S.slots;
-  const label = it.sold ? 'Taken' : full ? 'Guides full' : `Buy $${it.cost}`;
-  return `<div class="item${it.sold ? ' sold' : ''}" style="--tint:${tint}"><div class="tile">${tile}</div><h4>${esc(name)}</h4>${prov ? `<div class="provline">${esc(prov)}</div>` : ''}<p>${esc(text)}${quip ? ` <em class="quip">${esc(quip)}</em>` : ''}</p><button class="buy" data-act="buy" data-i="${i}" ${afford ? '' : 'disabled'}>${label}</button></div>`;
+  const label = it.sold ? 'Taken' : full ? 'Guides full' : `Buy ${TK(it.cost)}`;
+  return `<div class="item${it.sold ? ' sold' : ''}" style="--tint:${tint}"><div class="tile">${tile}</div><h4>${esc(name)}</h4>${prov ? `<div class="provline">${esc(prov)}</div>` : ''}<p>${tuskify(esc(text))}${quip ? ` <em class="quip">${esc(quip)}</em>` : ''}</p><button class="buy" data-act="buy" data-i="${i}" ${afford ? '' : 'disabled'}>${label}</button></div>`;
 }
 
 function shopHTML() {
   const rr = 3 + ui.rerolls;
   return `<div class="center-col" style="max-width:860px"><div class="sheet">
-    <div class="market-head"><div><div class="tag">After ${S.stage === BOSS_STAGE ? MARKETS[S.round - 1].name : LEVELS[S.stage].name + ' at ' + MARKETS[S.round - 1].short}</div><h2>Stoa</h2></div><div class="chip">Kina <b>$${S.kina}</b></div></div>
+    <div class="market-head"><div><div class="tag">After ${S.stage === BOSS_STAGE ? MARKETS[S.round - 1].name : LEVELS[S.stage].name + ' at ' + MARKETS[S.round - 1].short}</div><h2>Stoa</h2></div><div class="chip money" title="Pig tusks: your money">${TK(S.kina)}</div></div>
     ${S.stage === BOSS_STAGE ? routeHTML(S.round + 1) : routeHTML(S.round)}
     <div class="market">${S.shop.map(itemHTML).join('')}</div>
     <div class="actions" style="justify-content:space-between">
-      <button class="btn small disc" data-act="reroll" ${S.kina >= rr ? '' : 'disabled'}>Reroll $${rr}</button>
+      <button class="btn small disc" data-act="reroll" ${S.kina >= rr ? '' : 'disabled'}>Reroll ${TK(rr)}</button>
       <button class="btn go" data-act="next">${S.stage === BOSS_STAGE ? `Catch the PMV to ${MARKETS[S.round].short}` : S.stage + 1 === BOSS_STAGE ? `Face ${esc(curBoss().name)}` : `Back for ${LEVELS[S.stage + 1].name}`}</button>
     </div>
   </div>${bilumHTML()}</div>`;
@@ -2132,7 +2146,7 @@ function titleHTML() {
     <details class="how"${innerWidth > 760 ? ' open' : ''}><summary><h3>How it works</h3></summary><ul>
       <li>Each <b>market</b> is a day of three rounds: <b>Moning</b>, <b>Belo</b> (midday), then the <b>boss vendor</b>. Each round has a sales target, and you get a few <b>hands</b> and <b>discards</b> to reach it.</li>
       <li>Your hand is drawn from the bilum. Pick up to 5 cards and play them as a poker hand. Score is <b>Chips x Mult</b>.</li>
-      <li>After every round, collect <b>Kina</b> and spend it at the <b>Stoa</b> (trade store) on Chiefs to guide you, hand upgrades and a wider circle for more guides.</li>
+      <li>After every round, collect <b>pig tusks</b> (your money) and spend them at the <b>Stoa</b> (trade store) on Chiefs to guide you, hand upgrades and a wider circle for more guides.</li>
       <li>You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.</li>
       <li>Racing the <b>Kazens</b>: your cousin Kazen Kev or Kazen Kat sets up at the same markets. You take turns, one hand each. If your cousin reaches the target first, you lose the round. They get tougher market by market.</li>
       <li>The boss round has a bigger target and the boss's house rule. Beat all ${MAX_ROUND} bosses, ending at Gordons, to win.</li>
@@ -2189,7 +2203,7 @@ function overlayHTML() {
 function render() {
   const scr = ui.screen;
   let body;
-  if (scr === 'play') { renderPlay(); $('#layer').innerHTML = overlayHTML() + (ui.toast ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : ''); return; }
+  if (scr === 'play') { renderPlay(); $('#layer').innerHTML = overlayHTML() + (ui.toast ? `<div class="toast" role="status">${tuskify(esc(ui.toast))}</div>` : ''); return; }
   ui.boardBuilt = false;
   if (scr === 'title') body = titleHTML();
   else if (scr === 'payout') body = payoutHTML();
@@ -2197,7 +2211,7 @@ function render() {
   else if (scr === 'lost') body = endHTML(false);
   else body = endHTML(true);
   $('#app').innerHTML = headerHTML() + body;
-  $('#layer').innerHTML = overlayHTML() + (ui.toast ? `<div class="toast" role="status">${esc(ui.toast)}</div>` : '');
+  $('#layer').innerHTML = overlayHTML() + (ui.toast ? `<div class="toast" role="status">${tuskify(esc(ui.toast))}</div>` : '');
 }
 function say(msg) { ui.toast = msg; render(); clearTimeout(say.t); say.t = setTimeout(() => { ui.toast = ''; render(); }, 1800); }
 
