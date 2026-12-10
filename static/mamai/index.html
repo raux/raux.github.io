@@ -177,6 +177,56 @@ button { font: inherit; color: inherit; cursor: pointer; }
   @keyframes spinreel38 { from { transform: translateY(0); } to { transform: translateY(-380px); } }
   .mwin .ml { font-size: 21px; } .lever { right: 6px; top: 24px; transform: scale(.85); transform-origin: top center; }
 }
+/* kaikai pocket, region badges and Wantok sets */
+.trayrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.trayrow .slots { flex: 1 1 auto; min-width: 0; }
+.pocket { display: flex; gap: 6px; flex: none; padding: 5px; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px dashed rgba(124,196,106,.5); }
+.food { width: 44px; height: 44px; padding: 3px; border-radius: 10px; border: 2px solid #4f8a3f; background: #1f2a17; display: grid; place-items: center; }
+.food .fi { width: 100%; height: 100%; }
+.food:not(:disabled):hover { border-color: #7cc46a; transform: translateY(-2px); }
+.food:disabled { opacity: .55; cursor: default; }
+.food.empty { border-style: dashed; border-color: rgba(124,196,106,.35); background: transparent; }
+.fi.big { width: 70px; height: 70px; }
+.wt .rg { position: absolute; left: 3px; top: 3px; width: 17px; height: 17px; border-radius: 50%; background: rgba(0,0,0,.45); color: rgba(255,255,255,.75); display: grid; place-items: center; }
+.wt .rg .ic { width: 12px; height: 12px; }
+.wt .rg.on { background: var(--gold); color: #2a1f00; box-shadow: 0 0 0 2px rgba(252,209,22,.35); }
+.bilum-label .set { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--gold); color: #2a1f00; font-family: var(--f-big); font-size: 12px; }
+.bilum-label .set .ic { width: 13px; height: 13px; }
+.item h4 .reg { display: inline-flex; align-items: center; gap: 1px; margin-left: 6px; padding: 1px 5px; border-radius: 999px; background: rgba(255,255,255,.12); color: var(--muted); font-family: var(--f-big); font-size: 13px; vertical-align: middle; }
+.item h4 .reg .ic { width: 14px; height: 14px; }
+.item h4 .reg.match { background: var(--gold); color: #2a1f00; }
+.btn.play.feast { box-shadow: 0 4px 0 rgba(0,0,0,.4), 0 0 0 3px #7cc46a, 0 0 18px rgba(124,196,106,.6); display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn.play .fi { width: 24px; height: 24px; }
+.pmv .bus { width: min(300px, 80%); justify-self: center; overflow: visible; }
+.pmv .bounce { animation: busbounce .5s ease-in-out infinite alternate; }
+.pmv .road { animation: road .5s linear infinite; }
+@keyframes busbounce { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
+@keyframes road { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 24; } }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn.choice { display: grid; gap: 2px; justify-items: center; min-width: 0; padding: 12px 10px; }
+.btn.choice small { font-family: var(--f-body); font-weight: 700; font-size: 12px; letter-spacing: 0; opacity: .85; }
+@media (max-width: 760px) { .food { width: 34px; height: 34px; border-radius: 8px; padding: 2px; } .pocket { gap: 4px; padding: 3px; } .trayrow { gap: 6px; } .wt .rg { width: 13px; height: 13px; left: 2px; top: 2px; } .wt .rg .ic { width: 9px; height: 9px; } .choices { grid-template-columns: 1fr; } .pmv .bus { width: min(240px, 70%); } }
+/* a Chief nattering away */
+.talking .art, .rc.talking svg { animation: jabber .16s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes jabber { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .talking .art, .rc.talking svg { animation: none; } }
+/* the boss card is a row of market stalls: empty in Moning and Belo, the boss behind the table in the boss round */
+.boss { position: relative; overflow: hidden; isolation: isolate; }
+.boss::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .3;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 80'%3E%3Cg transform='translate%280 0%29'%3E%3Crect x='9' y='14' width='4' height='62' fill='%237a5233'/%3E%3Crect x='87' y='14' width='4' height='62' fill='%237a5233'/%3E%3Cpath d='M2 12 L50 2 L98 12 Z' fill='%234a3424'/%3E%3Crect x='3' y='11' width='16' height='9' fill='%23c8102e'/%3E%3Ccircle cx='11' cy='20' r='8' fill='%23c8102e'/%3E%3Crect x='19' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='27' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='35' y='11' width='16' height='9' fill='%23c8102e'/%3E%3Ccircle cx='43' cy='20' r='8' fill='%23c8102e'/%3E%3Crect x='51' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='59' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='67' y='11' width='16' height='9' fill='%23c8102e'/%3E%3Ccircle cx='75' cy='20' r='8' fill='%23c8102e'/%3E%3Crect x='83' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='91' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='3' y='11' width='96' height='1.5' fill='%2300000055'/%3E%3Crect x='4' y='54' width='92' height='6' rx='1.5' fill='%23a26b3f'/%3E%3Crect x='7' y='60' width='86' height='18' fill='%233a2a20'/%3E%3Cpath d='M7 60 h86 v4 h-86z' fill='%23c8102e' opacity='.7'/%3E%3C/g%3E%3Cg transform='translate%28100 0%29'%3E%3Crect x='9' y='14' width='4' height='62' fill='%237a5233'/%3E%3Crect x='87' y='14' width='4' height='62' fill='%237a5233'/%3E%3Cpath d='M2 12 L50 2 L98 12 Z' fill='%234a3424'/%3E%3Crect x='3' y='11' width='16' height='9' fill='%23fcd116'/%3E%3Ccircle cx='11' cy='20' r='8' fill='%23fcd116'/%3E%3Crect x='19' y='11' width='16' height='9' fill='%232a2a2a'/%3E%3Ccircle cx='27' cy='20' r='8' fill='%232a2a2a'/%3E%3Crect x='35' y='11' width='16' height='9' fill='%23fcd116'/%3E%3Ccircle cx='43' cy='20' r='8' fill='%23fcd116'/%3E%3Crect x='51' y='11' width='16' height='9' fill='%232a2a2a'/%3E%3Ccircle cx='59' cy='20' r='8' fill='%232a2a2a'/%3E%3Crect x='67' y='11' width='16' height='9' fill='%23fcd116'/%3E%3Ccircle cx='75' cy='20' r='8' fill='%23fcd116'/%3E%3Crect x='83' y='11' width='16' height='9' fill='%232a2a2a'/%3E%3Ccircle cx='91' cy='20' r='8' fill='%232a2a2a'/%3E%3Crect x='3' y='11' width='96' height='1.5' fill='%2300000055'/%3E%3Crect x='4' y='54' width='92' height='6' rx='1.5' fill='%23a26b3f'/%3E%3Crect x='7' y='60' width='86' height='18' fill='%233a2a20'/%3E%3Cpath d='M7 60 h86 v4 h-86z' fill='%23fcd116' opacity='.7'/%3E%3C/g%3E%3Cg transform='translate%28200 0%29'%3E%3Crect x='9' y='14' width='4' height='62' fill='%237a5233'/%3E%3Crect x='87' y='14' width='4' height='62' fill='%237a5233'/%3E%3Cpath d='M2 12 L50 2 L98 12 Z' fill='%234a3424'/%3E%3Crect x='3' y='11' width='16' height='9' fill='%232f8f5b'/%3E%3Ccircle cx='11' cy='20' r='8' fill='%232f8f5b'/%3E%3Crect x='19' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='27' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='35' y='11' width='16' height='9' fill='%232f8f5b'/%3E%3Ccircle cx='43' cy='20' r='8' fill='%232f8f5b'/%3E%3Crect x='51' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='59' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='67' y='11' width='16' height='9' fill='%232f8f5b'/%3E%3Ccircle cx='75' cy='20' r='8' fill='%232f8f5b'/%3E%3Crect x='83' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='91' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='3' y='11' width='96' height='1.5' fill='%2300000055'/%3E%3Crect x='4' y='54' width='92' height='6' rx='1.5' fill='%23a26b3f'/%3E%3Crect x='7' y='60' width='86' height='18' fill='%233a2a20'/%3E%3Cpath d='M7 60 h86 v4 h-86z' fill='%232f8f5b' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom / auto 100%; }
+.boss.empty { background: rgba(255,255,255,.03); border: 1px dashed var(--line); justify-content: flex-start; }
+.boss.empty::before { opacity: .6; }
+.boss.empty::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20,16,14,.85) 0, rgba(20,16,14,.35) 45%, rgba(20,16,14,0)); }
+.boss.empty .bn { flex: none; color: var(--ink); text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+.boss.empty .stg { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(20,16,14,.75); color: var(--gold); }
+.boss.empty .stg .ic { width: 22px; height: 22px; }
+@media (min-width: 761px) { #aside .boss.empty .stg { width: 44px; height: 44px; } #aside .boss.empty .stg .ic { width: 26px; height: 26px; } }
+@media (max-width: 760px) { #aside .boss.empty .stg { width: 32px; height: 32px; } #aside .boss.empty .stg .ic { width: 20px; height: 20px; } }
+.boss:not(.empty) .face { overflow: visible; }
+.boss:not(.empty) .face::before { content: ''; position: absolute; z-index: 2; left: -5px; right: -5px; top: -4px; height: 9px; border-radius: 3px 3px 7px 7px;
+  background: repeating-linear-gradient(90deg, #c8102e 0 7px, #efe2c8 7px 14px); box-shadow: 0 2px 3px rgba(0,0,0,.45); }
+.boss:not(.empty) .face::after { content: ''; position: absolute; z-index: 2; left: -5px; right: -5px; bottom: -3px; height: 8px; border-radius: 2px;
+  background: linear-gradient(#b67a48 0 3px, #5a3d28 3px); box-shadow: 0 -1px 2px rgba(0,0,0,.4); }
 /* pig tusk money */
 .tk { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tk svg { width: 1.15em; height: 1.15em; flex: none; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
@@ -315,7 +365,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sortbtns button.on { color: var(--ink); border-color: var(--muted); }
 
 /* the board: a card table with a deck, a discard pile, a play zone and a fanned hand */
-.felt { position: relative; width: 100%; min-height: 0; overflow: hidden; border-radius: 22px; border: 2px solid var(--line); contain: layout;
+.felt { position: relative; width: 100%; min-height: 0; overflow: hidden; touch-action: none; -webkit-user-select: none; user-select: none; border-radius: 22px; border: 2px solid var(--line); contain: layout;
   background:
     repeating-linear-gradient(60deg, transparent 0 13px, rgba(252,209,22,.045) 13px 14px),
     repeating-linear-gradient(-60deg, transparent 0 13px, rgba(252,209,22,.045) 13px 14px),
@@ -346,6 +396,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bc .fid, .bc .tilt, .bc .card { width: 100%; height: 100%; }
 .bc .tilt { position: relative; transform: translateY(var(--lift, 0)) perspective(520px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .16s ease-out; }
 .bc:hover:not(.in-zone):not(.dragging):not(.exiting) .tilt { --lift: -7px; }
+.bc.peek:not(.in-zone):not(.exiting) .tilt { --lift: -12px; }
+.bc.peek:not(.in-zone) .card { box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 14px 18px -8px rgba(0,0,0,.8); }
 .bc .tilt::after { content: ''; position: absolute; inset: 0; border-radius: 9px; pointer-events: none; opacity: var(--sh, 0); transition: opacity .15s;
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255,255,255,.55), transparent 55%); mix-blend-mode: soft-light; }
 .bc .card { max-width: none; flex: none; transform: none; box-shadow: 0 2px 0 rgba(0,0,0,.35), 0 10px 14px -8px rgba(0,0,0,.75); }
@@ -636,6 +688,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
   <defs>
     <!-- suits, 32 x 32 -->
     <!-- Chief portraits are added by chiefs.js -->
+    <!-- kaikai: food you carry -->
+    <symbol id="k-sago" viewBox="0 0 24 24"><path d="M2.500 15c3-7 16-7 19 0-3 5.500-16 5.500-19 0z" fill="#4f8a3f"/><path d="M2.500 15c3-7 16-7 19 0" fill="none" stroke="#2f5f25" stroke-width="1"/><ellipse cx="12" cy="13.500" rx="6.500" ry="3.800" fill="#f2e9d5" stroke="#bfae8a" stroke-width=".8"/><path d="M8 12.500q4 1.500 8 0" fill="none" stroke="#d8c9a6" stroke-width=".8"/><path d="M12 6.500v-3M10.500 4.500L12 3l1.500 1.500" stroke="#4f8a3f" stroke-width="1.200" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="k-kaukau" viewBox="0 0 24 24"><g transform="rotate(-24 12 12)"><ellipse cx="11.500" cy="12" rx="9" ry="5.600" fill="#8e4a9b" stroke="#5e2d68" stroke-width=".9"/><path d="M6 10.500q2 1 4 0M10 14q2 1 4 0M14.500 10q1.500.8 3 0" fill="none" stroke="#5e2d68" stroke-width=".9" stroke-linecap="round"/><path d="M20.300 12.500l3 1" stroke="#5e2d68" stroke-width="1.200" stroke-linecap="round"/></g></symbol>
+    <symbol id="k-kulau" viewBox="0 0 24 24"><circle cx="11" cy="14" r="8.500" fill="#4e9a3c" stroke="#2f6a25" stroke-width=".9"/><ellipse cx="11" cy="7.800" rx="4.200" ry="1.800" fill="#f2f0d8" stroke="#2f6a25" stroke-width=".7"/><path d="M12 8l8-6.500" stroke="#d3162c" stroke-width="1.600" stroke-linecap="round"/><path d="M5.500 15.500q1.500 3 5 3.500" fill="none" stroke="#7cc46a" stroke-width="1.100" stroke-linecap="round"/></symbol>
+    <symbol id="k-mumu" viewBox="0 0 24 24"><path d="M7 7c0-2 2-2 2-4M12 7c0-2 2-2 2-4M17 7c0-2 2-2 2-4" fill="none" stroke="#cfc6b5" stroke-width="1.200" stroke-linecap="round"/><path d="M3 15c2-6 16-6 18 0z" fill="#3f8a3a" stroke="#2a5f27" stroke-width=".9"/><path d="M6 12.500l12 0M8 10.300l8 0" stroke="#7cc46a" stroke-width=".8"/><g fill="#8a8178" stroke="#5c554e" stroke-width=".6"><circle cx="5" cy="18.500" r="2.600"/><circle cx="10" cy="19.200" r="2.800"/><circle cx="15" cy="19" r="2.700"/><circle cx="19.500" cy="18.400" r="2.400"/></g></symbol>
+    <!-- the four regions of PNG, for the Wantok bonus -->
+    <symbol id="r-hailans" viewBox="0 0 24 24"><path d="M1.500 20L9 6l4 6.500 2.500-3.500L22.500 20z" fill="currentColor"/><path d="M9 6l-2.200 4.100 2.200-1 2.300 1.300z" fill="#fff" opacity=".85"/></symbol>
+    <symbol id="r-momase" viewBox="0 0 24 24"><path d="M2 7.500q2.500-2.500 5 0t5 0 5 0 5 0M2 13q2.500-2.500 5 0t5 0 5 0 5 0M2 18.500q2.500-2.500 5 0t5 0 5 0 5 0" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round"/></symbol>
+    <symbol id="r-saut" viewBox="0 0 24 24"><path d="M12 2.500c-6 4-7 10-5 14h5zM13 4c4.500 3 6 8 5.500 12.500H13z" fill="currentColor"/><path d="M2 18.500h20l-3 3H5z" fill="currentColor"/></symbol>
+    <symbol id="r-ailans" viewBox="0 0 24 24"><path d="M12.500 21c.5-5 0-9-1-12" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path d="M11.500 9C8 4.500 3.500 5 2 8c3.500-1.500 6.500-1 9.500 1zM11.500 9c1.500-5 6-6.500 9-4.500-3.500.2-6.500 1.800-9 4.500zM11.500 9c4-1 8 1 9 4-2.500-2-6-3-9-4zM11.500 9c-3.500 0-6.500 2.500-7 5.500 2-2.500 4.500-4.500 7-5.500z" fill="currentColor"/><path d="M2 21.500q10-3 20 0" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></symbol>
     <!-- small UI icons, 24 x 24, drawn in currentColor -->
     <symbol id="i-hand" viewBox="0 0 24 24"><g fill="currentColor" stroke="#15110f" stroke-width="1.200"><rect x="3" y="6" width="9" height="13" rx="2" transform="rotate(-18 7.500 12.500)"/><rect x="7.500" y="4.500" width="9" height="13" rx="2"/><rect x="12" y="6" width="9" height="13" rx="2" transform="rotate(18 16.500 12.500)"/></g></symbol>
     <symbol id="i-disc" viewBox="0 0 24 24"><rect x="3" y="5" width="10" height="14" rx="2" fill="currentColor"/><path d="M14 9.500h5.500l-2.500-2.500M19.500 9.500l-2.500 2.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.500 14v5.500h5v-5.500" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></symbol>
@@ -738,7 +800,7 @@ function evaluate(cs) {
   return { type: 'high', scoring: [top] };
 }
 
-/* The Chiefs: loud, proud and a little ridiculous (the jokers of this game).
+/* The Bubus (grandparents; Bubu Ama is grandfather, Bubu Ina is grandmother; called Chiefs in older code): loud, proud and a little ridiculous (the jokers of this game).
    Each is a comic take on the "big man", and wears the icon of one province.
    Internally still called WANTOK.  Every Chief has two powers.
    card(c, x)  runs for each scoring card.   hand(x)  runs once per hand.
@@ -904,6 +966,60 @@ WANTOK.lepei = { name: 'Lepei', cost: 0, tint: '#6f6a64', art: 'lepei', prov: 't
 const STARTER = 'lepei';
 const WANTOK_IDS = Object.keys(WANTOK).filter(id => !WANTOK[id].starter);
 
+/* ---- the Wantok bonus: Chiefs from the same region of PNG back each other up ----
+   Two or more Chiefs from one region turn on that region's bonus, and it grows with each extra Chief. */
+const REGIONS = {
+  hailans: { name: 'Hailans', en: 'Highlands', text: '+1 Mult for each Highlands Bubu',
+             ids: ['kumul', 'famili', 'mumu', 'singsing', 'kaukau', 'kopi', 'muruk'] },
+  momase:  { name: 'Momase', en: 'Momase', text: '+10 Chips for each Momase Bubu',
+             ids: ['kundu', 'trikangaru', 'karkar', 'wev'] },
+  saut:    { name: 'Saut', en: 'Southern', text: '+1 tusk after every round for each Southern Bubu',
+             ids: ['saksak', 'tackle', 'lakatoi', 'toksave', 'kanu', 'tapa'] },
+  ailans:  { name: 'Ailans', en: 'Islands', text: 'x1.1 Mult with two Island Bubus, x1.25 with three or more',
+             ids: ['kokonas', 'kina', 'panpaip', 'sakkol', 'riif'] },
+};
+const REGION_OF = {};
+for (const [r, def] of Object.entries(REGIONS)) for (const id of def.ids) { REGION_OF[id] = r; WANTOK[id].region = r; }
+/* which bonuses are on: { region: count } for regions with two or more Chiefs */
+function wantokSets(S) {
+  const n = {};
+  for (const id of S.wantok) { const r = REGION_OF[id]; if (r) n[r] = (n[r] || 0) + 1; }
+  for (const r of Object.keys(n)) if (n[r] < 2) delete n[r];
+  return n;
+}
+function wantokEffect(region, count) {
+  if (region === 'hailans') return { m: count };
+  if (region === 'momase') return { c: 10 * count };
+  if (region === 'ailans') return { x: count >= 3 ? 1.25 : 1.1 };
+  return null;   // Saut pays tusks instead (see roundPayout)
+}
+
+/* ---- kaikai: food you carry (two at most) and eat during a round, one use each ---- */
+const FOOD_SLOTS = 2;
+const KAIKAI = {
+  sago:   { name: 'Sago',   en: 'Sago starch',  cost: 5, text: '+1 hand this round.' },
+  kaukau: { name: 'Kaukau', en: 'Sweet potato', cost: 4, text: '+1 discard this round.' },
+  kulau:  { name: 'Kulau',  en: 'Green coconut', cost: 4, text: 'Swap your whole hand for new cards, free.' },
+  mumu:   { name: 'Mumu',   en: 'Earth-oven feast', cost: 8, text: 'Your next hand scores x2 Mult.' },
+};
+const FOOD_IDS = Object.keys(KAIKAI);
+function canEat(S, i) {
+  const f = S.food && S.food[i]; if (!f) return false;
+  if (f === 'kulau') return S.hand.length > 0 && S.deck.length > 0;
+  if (f === 'mumu') return !S.feast;
+  return true;
+}
+function eatFood(S, i) {
+  if (!canEat(S, i)) return null;
+  const f = S.food[i];
+  S.food.splice(i, 1);
+  if (f === 'sago') S.handsLeft += 1;
+  else if (f === 'kaukau') S.discardsLeft += 1;
+  else if (f === 'kulau') { S.discard.push(...S.hand); S.hand = []; S.sel = new Set(); drawUp(S); }
+  else if (f === 'mumu') S.feast = true;
+  return f;
+}
+
 /* Every Chief can turn up as a man or a meri (woman). It is rolled when the Chief shows up in the market
    and stays with them in your bilum. The powers are the same either way. */
 const PRON = { m: { he: 'he', his: 'his', He: 'He', His: 'His' }, f: { he: 'she', his: 'her', He: 'She', His: 'Her' } };
@@ -925,7 +1041,7 @@ const MARKETS = [
 ];
 /* Each market is a day of three rounds: Moning (morning), Belo (midday), then the Bos, the boss vendor.
    TARGETS is each market's base sales target; the rounds multiply it, like Balatro's small, big and boss blinds. */
-const TARGETS = [300, 550, 1000, 1800, 3100, 5300, 8500, 13000];
+const TARGETS = [300, 550, 1100, 2000, 3800, 7000, 12000, 19500];
 const LEVELS = [
   { id: 'moning', name: 'Moning', en: 'Morning', x: 1,   pay: 3 },
   { id: 'belo',   name: 'Belo',   en: 'Midday',  x: 1.5, pay: 4 },
@@ -1007,6 +1123,9 @@ function computeScore(played, S) {
     const d = WANTOK[w].hand && WANTOK[w].hand({ S, type: ev.type, played, scoring: ev.scoring });
     if (d) apply(d, { k: 'wantok', id: w });
   }
+  const sets = wantokSets(S);
+  for (const r of Object.keys(sets)) { const d = wantokEffect(r, sets[r]); if (d) apply(d, { k: 'region', region: r, count: sets[r] }); }
+  if (S.feast) apply({ x: 2 }, { k: 'food', id: 'mumu' });
   return { type: ev.type, level, scoring: ev.scoring, steps, chips, mult, total: Math.floor(chips * mult) };
 }
 
@@ -1022,7 +1141,7 @@ function previewScore(played, S) {
 /* ---- game flow ---- */
 function newGame() {
   return {
-    phase: 'play', round: 1, stage: 0, kina: 4, wantok: [STARTER], gender: { [STARTER]: rollGender() }, slots: 5, levels: {},
+    phase: 'play', round: 1, stage: 0, kina: 4, food: [], feast: false, road: null, wantok: [STARTER], gender: { [STARTER]: rollGender() }, slots: 5, levels: {},
     deck: [], hand: [], discard: [], sel: new Set(), handsLeft: 0, discardsLeft: 0,
     score: 0, twist: null, shop: null, last: null, sort: 'rank', payout: null, stats: { handsPlayed: 0, bestHand: 0 },
   };
@@ -1041,7 +1160,8 @@ function startRound(S) {
   const d = derived(S);
   S.deck = shuffle(makeDeck());
   S.hand = []; S.discard = []; S.sel = new Set();
-  S.handsLeft = d.hands; S.discardsLeft = d.discards; S.score = 0; S.last = null;
+  S.handsLeft = d.hands; S.discardsLeft = d.discards; S.score = 0; S.last = null; S.feast = false;
+  if (S.road) { S.handsLeft = Math.max(1, S.handsLeft + (S.road.hands || 0)); S.discardsLeft = Math.max(0, S.discardsLeft + (S.road.discards || 0)); S.road = null; }
   S.phase = 'play';
   drawUp(S);
 }
@@ -1057,6 +1177,7 @@ function commitHand(S, played, res) {
   S.sel = new Set();
   S.score += res.total;
   S.handsLeft -= 1;
+  S.feast = false;
   S.stats.handsPlayed += 1;
   S.stats.bestHand = Math.max(S.stats.bestHand, res.total);
   S.last = { type: res.type, total: res.total };
@@ -1087,7 +1208,8 @@ function roundPayout(S) {
   const base = LEVELS[S.stage || 0].pay;
   const spare = S.handsLeft * (1 + sumPassive(S, 'spareBonus'));
   const interest = Math.min(5 + sumPassive(S, 'interestCap'), Math.floor(S.kina / 5));
-  const shell = S.wantok.reduce((n, id) => n + (WANTOK[id].payout || 0), 0);
+  const sets = wantokSets(S);
+  const shell = S.wantok.reduce((n, id) => n + (WANTOK[id].payout || 0), 0) + (sets.saut || 0);
   return { base, spare, interest, shell, total: base + spare + interest + shell };
 }
 
@@ -1099,6 +1221,7 @@ function genShop(S) {
   const items = pool.slice(0, SHOP_WANTOK).map(id => ({ kind: 'wantok', id, cost: WANTOK[id].cost, g: rollGender() }));
   const type = HAND_ORDER[Math.floor(Math.random() * HAND_ORDER.length)];
   items.push({ kind: 'stori', type, cost: 3 });
+  if (Math.random() < 0.5) { const food = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)]; items.push({ kind: 'food', id: food, cost: KAIKAI[food].cost }); }   // kaikai is on sale half the time
   if (S.slots < 7 && Math.random() < 0.4) items.push({ kind: 'bilum', cost: 8 });
   return items;
 }
@@ -1106,6 +1229,7 @@ function sellPrice(id) { return Math.floor(WANTOK[id].cost / 2); }
 function canBuy(S, item) {
   if (item.sold || S.kina < item.cost) return false;
   if (item.kind === 'wantok' && S.wantok.length >= S.slots) return false;
+  if (item.kind === 'food' && (S.food || []).length >= FOOD_SLOTS) return false;
   return true;
 }
 function buy(S, item) {
@@ -1114,8 +1238,57 @@ function buy(S, item) {
   item.sold = true;
   if (item.kind === 'wantok') { S.wantok.push(item.id); S.gender = S.gender || {}; S.gender[item.id] = item.g === 'f' ? 'f' : 'm'; }
   else if (item.kind === 'stori') S.levels[item.type] = (S.levels[item.type] || 1) + 1;
+  else if (item.kind === 'food') { S.food = S.food || []; S.food.push(item.id); }
   else if (item.kind === 'bilum') S.slots += 1;
   return true;
+}
+
+/* ---- the PMV ride: something always happens on the bus between markets ----
+   Each event offers two choices. ok() says whether a choice is possible right now. */
+function giveChief(S) {
+  const free = shuffle(WANTOK_IDS.filter(id => !S.wantok.includes(id)));
+  if (!free.length || S.wantok.length >= S.slots) return null;
+  S.wantok.push(free[0]); S.gender = S.gender || {}; S.gender[free[0]] = rollGender();
+  return free[0];
+}
+const PMV_EVENTS = [
+  { id: 'rodblok', name: 'Rodblok', text: 'Young men have blocked the road and want a "road fee".',
+    choices: [{ label: 'Pay $3', ok: S => S.kina >= 3, run: S => { S.kina -= 3; } },
+              { label: 'Wait it out', note: '-1 hand next round', run: S => { S.road = { hands: -1 }; } }] },
+  { id: 'pinat', name: 'Pikinini selling kaikai', text: 'A kid runs alongside the window with food for sale.',
+    choices: [{ label: 'Buy one for $2', note: 'random kaikai', ok: S => S.kina >= 2 && S.food.length < FOOD_SLOTS, run: S => { S.kina -= 2; S.food.push(FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)]); } },
+              { label: 'No thanks', run: () => {} }] },
+  { id: 'wantok', name: 'A Bubu gets on', text: 'A Bubu from your line squeezes in and offers to guide you. Your cousin is on this bus too.',
+    choices: [{ label: 'Make room', note: 'free Bubu for you, and one for your cousin', ok: S => S.wantok.length < S.slots, run: (S, R) => { giveChief(S); if (R) giveChief(R); } },
+              { label: 'Pretend to sleep', run: () => {} }] },
+  { id: 'bagarap', name: 'PMV bagarap', text: 'The bus breaks down. Everyone gets out to push.',
+    choices: [{ label: 'Push', note: '-1 discard next round, driver pays $2', run: S => { S.road = { discards: -1 }; S.kina += 2; } },
+              { label: 'Take another bus', ok: S => S.kina >= 2, note: 'costs $2', run: S => { S.kina -= 2; } }] },
+  { id: 'singsing', name: 'Singsing on board', text: 'A singsing group fills the bus with drums and song.',
+    choices: [{ label: 'Sing along', note: '+1 hand next round', run: S => { S.road = { hands: 1 }; } },
+              { label: 'Sleep through it', note: '+1 discard next round', run: S => { S.road = { discards: 1 }; } }] },
+  { id: 'tusk', name: 'Something under the seat', text: 'You find a pig tusk rolling around under the seat.',
+    choices: [{ label: 'Keep it', note: '+$2', run: S => { S.kina += 2; } },
+              { label: 'Give it to the driver', note: '+1 hand next round', run: S => { S.road = { hands: 1 }; } }] },
+];
+const pickEvent = () => PMV_EVENTS[Math.floor(Math.random() * PMV_EVENTS.length)];
+function applyChoice(S, R, ev, i) {
+  const c = ev.choices[i]; if (!c || (c.ok && !c.ok(S))) return false;
+  c.run(S, R); return true;
+}
+function botChoose(S, ev) { return ev.choices[0].ok && !ev.choices[0].ok(S) ? 1 : 0; }
+
+/* the bot eats when food would rescue or boost the round */
+function botEat(S, eff = 1) {
+  if (!S.food || !S.food.length) return null;
+  const target = targetOf(S), need = target - S.score;
+  const best = botBest(S), weak = best.res.total * eff < need / Math.max(1, S.handsLeft);
+  const has = f => S.food.indexOf(f);
+  if (has('mumu') >= 0 && !S.feast && (S.handsLeft <= 2 || best.res.total * eff * 2 >= need)) return eatFood(S, has('mumu'));
+  if (has('sago') >= 0 && S.handsLeft === 1 && best.res.total * eff < need) return eatFood(S, has('sago'));
+  if (weak && S.discardsLeft === 0 && has('kaukau') >= 0) return eatFood(S, has('kaukau'));
+  if (weak && S.discardsLeft === 0 && has('kulau') >= 0) return eatFood(S, has('kulau'));
+  return null;
 }
 
 /* ---- the AI vendor ----------------------------------------------------------------
@@ -1137,7 +1310,8 @@ function botBest(S) {
 /* one turn: discard as needed (care = how picky: 0 never discards), then play one hand.
    eff scales the score, which sets how strong a rival is. Returns what happened, for the screen. */
 function botTurn(S, care = 1.15, eff = 1) {
-  const target = targetOf(S), tossed = [];
+  const target = targetOf(S), tossed = [], ate = [];
+  for (let f; (f = botEat(S, eff)); ) ate.push(f);
   for (;;) {
     const best = botBest(S);
     const need = (target - S.score) / Math.max(1, S.handsLeft);
@@ -1150,12 +1324,12 @@ function botTurn(S, care = 1.15, eff = 1) {
     const p = playHand(S);
     if (eff !== 1) p.res = { ...p.res, total: Math.floor(p.res.total * eff) };
     const out = commitHand(S, p.played, p.res);
-    return { tossed, played: p.played, res: p.res, out };
+    return { tossed, ate, played: p.played, res: p.res, out };
   }
 }
 function botShop(S) {
   const shop = genShop(S);
-  const rank = x => x.kind === 'wantok' ? AI_CHIEFS.indexOf(x.id) : x.kind === 'stori' ? 5 + AI_STORI.indexOf(x.type) * 0.1 : 20;
+  const rank = x => x.kind === 'wantok' ? AI_CHIEFS.indexOf(x.id) : x.kind === 'stori' ? 5 + AI_STORI.indexOf(x.type) * 0.1 : x.kind === 'food' ? 15 : 20;
   const order = [...shop].sort((a, b) => rank(a) - rank(b)), bought = [];
   if (S.wantok.includes('lepei') && S.wantok.length >= S.slots && shop.some(x => x.kind === 'wantok' && x.cost <= S.kina)) S.wantok = S.wantok.filter(w => w !== 'lepei');
   for (const it of order) {
@@ -1687,8 +1861,83 @@ function boardIds() {
   const playedIds = ui.anim ? new Set(ui.anim.played.map(c => c.id)) : new Set();
   return S.hand.map(c => c.id).filter(id => !playedIds.has(id));
 }
+/* ---- touch: fingers are big and wobbly, so touch works differently from the mouse ----
+   - every card owns an equal lane across the whole hand area, so a touch picks the nearest card
+   - a tap stays a tap even if the finger wobbles a little
+   - swiping along the hand picks (or un-picks) every card the finger passes, up to five
+   - press and hold a card, then drag, to move it
+   The card under the finger lifts, and Android phones give a tiny buzz on each pick. */
+const buzz = ms => { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} };
+function laneAt(clientX, clientY) {
+  if (!board.felt || ui.busy || !S) return null;
+  const r = board.felt.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
+  const handTop = board.zoneY + board.ch / 2 + 6;
+  if (y < handTop || y > r.height || x < 0 || x > r.width) return null;
+  const ids = boardIds(), slots = handSlots(ids.length);
+  let best = -1, bd = 1e9;
+  slots.forEach((s, i) => { const dx = Math.abs(s.x - x); if (dx < bd) { bd = dx; best = i; } });
+  return best < 0 ? null : ids[best];
+}
+function peek(id) {
+  for (const [k, el] of board.els) el.classList.toggle('peek', k === id);
+}
+function setSel(id, on) {
+  if (on === S.sel.has(id)) return false;
+  if (on && S.sel.size >= 5) { if (!board.touch || !board.touch.warned) { boardNope(id); say('Five cards at most.'); if (board.touch) board.touch.warned = true; } return false; }
+  if (on) S.sel.add(id); else S.sel.delete(id);
+  const el = board.els.get(id);
+  if (el) { el._card.classList.remove('popin'); void el._card.offsetWidth; el._card.classList.add('popin'); }
+  buzz(on ? 8 : 4);
+  return true;
+}
+function onTouchDown(e) {
+  const id = laneAt(e.clientX, e.clientY);
+  if (id == null) return;
+  e.preventDefault();
+  const t = board.touch = { id, sx: e.clientX, sy: e.clientY, mode: null, painted: new Set([id]), add: !S.sel.has(id), pid: e.pointerId };
+  peek(id);
+  t.hold = setTimeout(() => {                         // held still: pick the card up to move it
+    if (board.touch !== t || t.mode) return;
+    const el = board.els.get(id); if (!el) return;
+    t.mode = 'move'; peek(null); buzz(18);
+    const r = board.felt.getBoundingClientRect(), p = el._pos || { x: 0, y: 0 };
+    board.drag = { id, el, sx: t.sx, sy: t.sy, moved: false, gx: t.sx - r.left - p.x, gy: t.sy - r.top - p.y, lx: t.sx, rot: 0 };
+    onBoardMove({ clientX: t.sx + 8, clientY: t.sy });   // lift it straight away
+  }, 360);
+  document.addEventListener('pointermove', onTouchMove, { passive: false });
+  document.addEventListener('pointerup', onTouchUp);
+  document.addEventListener('pointercancel', onTouchUp);
+}
+function onTouchMove(e) {
+  const t = board.touch; if (!t || e.pointerId !== t.pid) return;
+  if (t.mode === 'move') { onBoardMove(e); return; }
+  if (!t.mode) {
+    if (Math.hypot(e.clientX - t.sx, e.clientY - t.sy) < 14) return;   // still a tap
+    clearTimeout(t.hold); t.mode = 'paint';
+    setSel(t.id, t.add);
+  }
+  const id = laneAt(e.clientX, e.clientY);
+  peek(id);
+  if (id != null && !t.painted.has(id)) { t.painted.add(id); if (setSel(id, t.add)) render(); }
+}
+function onTouchUp(e) {
+  const t = board.touch; if (!t || (e && e.pointerId !== t.pid)) return;
+  clearTimeout(t.hold);
+  document.removeEventListener('pointermove', onTouchMove);
+  document.removeEventListener('pointerup', onTouchUp);
+  document.removeEventListener('pointercancel', onTouchUp);
+  peek(null);
+  if (t.mode === 'move') { board.touch = null; onBoardUp(); return; }
+  if (!t.mode && e && e.type === 'pointerup') setSel(t.id, !S.sel.has(t.id));
+  board.touch = null;
+  render();
+  // the first time someone plays by touch, show the two gestures once
+  try { if (!localStorage.getItem('mamai-touchtip')) { localStorage.setItem('mamai-touchtip', '1'); say('Swipe across cards to pick several. Hold a card to move it.'); } } catch (err) {}
+}
+
 function onBoardDown(e) {
   if (e.button > 0) return;
+  if (e.pointerType === 'touch' || e.pointerType === 'pen') return onTouchDown(e);
   const el = e.target.closest('.bc');
   if (!el || ui.busy || el.classList.contains('exiting') || el.classList.contains('rival')) return;
   const id = +el.dataset.id, r = board.felt.getBoundingClientRect();
@@ -1762,6 +2011,7 @@ function onBoardKey(e) {
 }
 
 function toggleSel(id) {
+  if (board.touch) return;
   if (ui.busy || !S) return;
   if (S.sel.has(id)) S.sel.delete(id);
   else if (S.sel.size < 5) S.sel.add(id);
@@ -1832,6 +2082,66 @@ const sfx = (() => {
   // a wooden knock for each card
   const knock = (freq, at = 0, vol = 0.28) => { tone(freq, 0.14, { type: 'triangle', vol, at }); tone(freq * 2.01, 0.06, { type: 'sine', vol: vol * 0.35, at }); noise(0.025, { vol: 0.12, at, freq: 2600, q: 2 }); };
 
+  // ---- voices: Chiefs mutter in a made-up tongue, each with their own pitch ----
+  // a buzzy pitch through two vowel formants, one syllable at a time; a short hiss or tap before some of them
+  const VOWELS = [[730, 1090], [530, 1840], [290, 2250], [570, 840], [320, 900], [650, 1700]];   // a e i o u ae
+  const hashOf = str => { let h = 7; for (const c of String(str)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  let talking = null;                                         // the line being spoken now, so a new click cuts it off
+  function bus(vol) {
+    if (talking) { const old = talking; old.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.03); setTimeout(() => old.disconnect(), 400); }
+    talking = ctx.createGain(); talking.gain.value = vol; talking.connect(master); return talking;
+  }
+  function hiss(out, t, dur, freq, vol) {
+    const n = Math.floor(ctx.sampleRate * dur), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.4;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(out); src.start(t); src.stop(t + dur + 0.02);
+  }
+  function syllable(out, t, f0, len, vowel, bend, form, vol) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f0 * bend, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.018);
+    g.gain.setValueAtTime(vol, t + len * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g);
+    vowel.forEach((fq, k) => { const f = ctx.createBiquadFilter(), a = ctx.createGain(); f.type = 'bandpass'; f.frequency.value = fq * form; f.Q.value = k ? 9 : 6; a.gain.value = k ? 1.6 : 2.4; g.connect(f); f.connect(a); a.connect(out); });
+    o.start(t); o.stop(t + len + 0.02);
+  }
+  // one person talking: `syl` syllables from base pitch f0; ends asking (up), grumbling (down) or with a little laugh
+  function babble(out, at, f0, syl, rnd, { form = 1, vol = 0.5, end = null } = {}) {
+    let t = ctx.currentTime + at;
+    const tail = end || ['ask', 'grumble', 'ha'][Math.floor(rnd() * 3)];
+    for (let i = 0; i < syl; i++) {
+      const last = i === syl - 1, len = last ? 0.2 + rnd() * 0.08 : 0.065 + rnd() * 0.08;
+      if (rnd() < 0.45) { hiss(out, t, 0.03, rnd() < 0.5 ? 4200 : 1700, vol * 0.25); t += 0.025; }
+      const p = f0 * (1 + (rnd() - 0.5) * 0.3) * (1 - i * 0.012);     // pitch drifts down a little over the phrase
+      const bend = last ? (tail === 'ask' ? 1.45 : 0.72) : 0.93 + rnd() * 0.14;
+      syllable(out, t, p, len, VOWELS[Math.floor(rnd() * VOWELS.length)], bend, form, vol);
+      t += len + (rnd() < 0.18 ? 0.09 : 0.012);                          // the odd pause between "words"
+    }
+    if (tail === 'ha') for (let k = 0; k < 3; k++) { hiss(out, t + 0.04 + k * 0.13, 0.04, 1500, vol * 0.3); syllable(out, t + 0.05 + k * 0.13, f0 * 1.3, 0.09, VOWELS[0], 0.85, form, vol * 0.8); }
+    return t - ctx.currentTime;
+  }
+  // a market crowd: a murmuring bed, far-off chatter and one vendor calling out
+  function market(dest, rnd, dur = 2.4) {
+    const out = ctx.createGain(); out.gain.value = 0.55; out.connect(dest);   // sits behind the Chief's voice
+    const t0 = ctx.currentTime, n = Math.floor(ctx.sampleRate * dur), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    let last = 0; for (let i = 0; i < n; i++) { last = last * 0.97 + (Math.random() * 2 - 1) * 0.3; d[i] = last; }   // soft, brown-ish noise
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 520; f.Q.value = 0.7;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.35);
+    for (let k = 1; k < 8; k++) g.gain.linearRampToValueAtTime(0.3 + rnd() * 0.35, t0 + 0.35 + k * 0.22);   // the crowd swells and dips
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(out); src.start(t0); src.stop(t0 + dur + 0.02);
+    const far = ctx.createBiquadFilter(); far.type = 'lowpass'; far.frequency.value = 1400; far.connect(out);
+    for (let k = 0; k < 5; k++) babble(far, 0.1 + rnd() * 1.4, 100 + rnd() * 170, 3 + Math.floor(rnd() * 4), rnd, { form: 0.9 + rnd() * 0.3, vol: 0.13 });
+    // "buai! buai!": a sung two-note call from a vendor across the market
+    const v = 0.9 + rnd() * 0.5;
+    [[0, 1.0, 0.22], [0.3, 0.84, 0.34], [0.8, 1.0, 0.2], [1.06, 0.84, 0.36]].forEach(([at, step, len]) => syllable(out, t0 + 0.45 + at, 230 * v * step, len, at % 0.8 ? VOWELS[1] : VOWELS[4], 0.97, 1.05, 0.2));
+  }
+
   return {
     get on() { return on; },
     unlock: start,
@@ -1844,7 +2154,7 @@ const sfx = (() => {
         if (st.debuffed) { noise(0.22, { vol: 0.3, freq: 420, q: 0.6, type: 'lowpass' }); tone(120, 0.18, { type: 'sine', vol: 0.18, to: 70 }); return; }
         knock(hz(SCALE[Math.min(n, SCALE.length - 1)])); return;
       }
-      if (st.k === 'wantok') {
+      if (st.k === 'wantok' || st.k === 'region' || st.k === 'food') {
         if (st.x) { kundu(120); kundu(120, 0.1); tone(hz(12), 0.35, { type: 'square', vol: 0.09, at: 0.05, to: hz(19) }); return; }
         if (st.m) { kundu(150); tone(hz(14), 0.22, { type: 'sawtooth', vol: 0.07, at: 0.04, to: hz(16) }); return; }
         kundu(190, 0, 0.4); knock(hz(12), 0.06, 0.2);
@@ -1876,6 +2186,21 @@ const sfx = (() => {
       const pings = Math.min(14, 5 + Math.floor(amount / 3));
       for (let i = 0; i < pings; i++) tone(hz(26 + (i % 4) * 3), 0.09, { type: 'triangle', vol: 0.07, at: 0.45 + i * 0.075 });   // coins dropping
     },
+    // eating kaikai: a couple of soft crunches
+    eat() { if (!ready()) return; noise(0.05, { vol: 0.2, freq: 1800, q: 1.2 }); noise(0.05, { vol: 0.18, at: 0.11, freq: 1500, q: 1.2 }); tone(hz(7), 0.18, { type: 'triangle', vol: 0.08, at: 0.2, to: hz(12) }); },
+    // a Chief talks when you tap them. Same Chief, same voice; the words change every time.
+    // words = length of their line (sets how long they go on), crowd = mix in the market around them
+    talk(id, g = 'm', { words = 24, crowd = false, vol = 0.55 } = {}) {
+      if (!ready()) return 0;
+      const vr = seeded(hashOf(id)), rnd = seeded(hashOf(id) ^ (Date.now() & 0xffff));
+      const f0 = g === 'f' ? 185 + vr() * 75 : 92 + vr() * 55, form = (g === 'f' ? 1.14 : 0.96) + vr() * 0.08;
+      const out = bus(vol);
+      if (crowd) market(out, rnd);
+      return babble(out, crowd ? 0.25 : 0, f0, Math.max(4, Math.min(12, Math.round(words / 3.2))), rnd, { form });
+    },
+    // just the market crowd
+    crowd() { if (!ready()) return; market(bus(0.55), seeded(Date.now() & 0xffff)); },
+    hush() { if (talking && ctx) talking.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.03); },
     // a cheeky "ha ha ha" from the vendor
     laugh() {
       if (!ready()) return;
@@ -1894,6 +2219,9 @@ const sfx = (() => {
 /* ------------------------------------------------------------------ UI */
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// the guides are Bubus: Bubu Ama (grandfather) or Bubu Ina (grandmother)
+const bubu = g => (g === 'f' ? 'Bubu Ina' : 'Bubu Ama');
+const bubuName = (who, id) => bubu(genderOf(who, id)) + ' ' + WANTOK[id].name;
 const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -1945,7 +2273,9 @@ function cardHTML(c, o = {}) {
 }
 function wantokHTML(id, o = {}) {
   const w = WANTOK[id];
-  return `<button class="wt${o.on ? ' on' : ''}${o.pop ? ' pop' : ''}" data-act="pickw" data-id="${id}" style="--tint:${w.tint}" aria-label="${esc(w.name)}: ${esc(w.text)}">${chiefArt(w.art, genderOf(S, id), 'art')}<span class="nm">${esc(w.name)}</span></button>`;
+  const r = w.region, on = r && (wantokSets(S)[r] || 0) >= 2;
+  const badge = r ? `<span class="rg${on ? ' on' : ''}" title="${esc(REGIONS[r].name)} (${esc(REGIONS[r].en)})">${REGION_ICON(r)}</span>` : '';
+  return `<button class="wt${o.on ? ' on' : ''}${o.pop ? ' pop' : ''}${ui.talking === id ? ' talking' : ''}" data-act="pickw" data-id="${id}" style="--tint:${w.tint}" aria-label="${esc(w.name)}${r ? ', ' + esc(REGIONS[r].en) : ''}: ${esc(w.text)}">${chiefArt(w.art, genderOf(S, id), 'art')}<span class="nm">${esc(w.name)}</span>${badge}</button>`;
 }
 
 function shoutOf(st, res) {
@@ -1955,6 +2285,8 @@ function shoutOf(st, res) {
 function stepText(st, res, played) {
   if (st.k === 'base') return `${HANDS[res.type].name}, level ${st.level}`;
   if (st.k === 'card') { const c = played && played.find(x => x.id === st.id); const nm = c ? cardName(c) + ': ' : ''; return st.debuffed ? `${nm}${(S.twist && S.twist.why) || 'blocked'}, no score` : `${nm}+${st.c} Chips`; }
+  if (st.k === 'region') { const R0 = REGIONS[st.region]; return `${R0.name} wantoks x${st.count}: ${st.c ? '+' + st.c + ' Chips' : st.m ? '+' + st.m + ' Mult' : 'x' + st.x + ' Mult'}`; }
+  if (st.k === 'food') return 'Mumu feast: x2 Mult';
   const w = WANTOK[st.id];
   const bits = [];
   if (st.c) bits.push(`+${st.c} Chips`);
@@ -1991,7 +2323,7 @@ function infoHTML() {
   }
   const w = WANTOK[id];
   const canSell = !ui.busy;
-  return `<div class="wt-info"><span><b>Chief ${esc(w.name)}</b> ${tuskify(esc(w.text))} <em class="quip">${esc(quipFor(w, genderOf(S, id)))}</em><em class="quip says">\u201c${esc(w.shouts ? w.shouts[(ui.shoutN || 0) % w.shouts.length] : '')}\u201d</em></span>${canSell ? `<button class="sell" data-act="sell" data-id="${id}">Sell for ${TK(sellPrice(id))}</button>` : ''}</div>`;
+  return `<div class="wt-info"><span><b>${esc(bubuName(S, id))}</b> ${tuskify(esc(w.text))} <em class="quip">${esc(quipFor(w, genderOf(S, id)))}</em><em class="quip says">\u201c${esc(w.shouts ? w.shouts[(ui.shoutN || 0) % w.shouts.length] : '')}\u201d</em></span>${canSell ? `<button class="sell" data-act="sell" data-id="${id}">Sell for ${TK(sellPrice(id))}</button>` : ''}</div>`;
 }
 
 function bilumHTML() {
@@ -2001,7 +2333,19 @@ function bilumHTML() {
     const id = S.wantok[i];
     cells.push(id ? wantokHTML(id, { on: ui.picked === id, pop: lit === id }) : '<div class="slot"></div>');
   }
-  return `<div class="bilum"><div class="bilum-label" title="Guides: your Chiefs" aria-label="Guides: ${S.wantok.length} of ${S.slots} seats">${IC('guides')}<span>${S.wantok.length}/${S.slots}</span></div><div class="slots">${cells.join('')}</div>${infoHTML()}</div>`;
+  const sets = wantokSets(S);
+  const setChips = Object.keys(sets).map(r => `<span class="set" title="${esc(REGIONS[r].name)} wantoks: ${esc(REGIONS[r].text)}" aria-label="${esc(REGIONS[r].en)} bonus, ${sets[r]} Bubus">${REGION_ICON(r)}${sets[r]}</span>`).join('');
+  return `<div class="bilum"><div class="bilum-label" title="Guides: your Bubus" aria-label="Guides: ${S.wantok.length} of ${S.slots} seats">${IC('guides')}<span>${S.wantok.length}/${S.slots}</span>${setChips}</div><div class="trayrow"><div class="slots">${cells.join('')}</div>${pocketHTML()}</div>${infoHTML()}</div>`;
+}
+/* the kaikai pocket: two slots; tap food to eat it during a round */
+function pocketHTML() {
+  const food = S.food || [], live = ui.screen === 'play' && !ui.busy;
+  const cells = Array.from({ length: FOOD_SLOTS }, (_, i) => {
+    const f = food[i]; if (!f) return '<span class="food empty" aria-hidden="true"></span>';
+    const k = KAIKAI[f], can = live && canEat(S, i);
+    return `<button class="food" data-act="eat" data-i="${i}" ${can ? '' : 'disabled'} title="${esc(k.name)} (${esc(k.en)}): ${esc(k.text)}" aria-label="Eat ${esc(k.name)}, ${esc(k.en)}: ${esc(k.text)}">${FOOD_ICON(f)}</button>`;
+  }).join('');
+  return `<div class="pocket" aria-label="Kaikai">${cells}</div>`;
 }
 
 function headerHTML() {
@@ -2016,7 +2360,7 @@ function asideHTML() {
   const tw = S.twist, boss = curBoss();
   return `
     <div class="rhead" title="Market ${S.round} of ${MAX_ROUND}: ${esc(MARKETS[S.round - 1].line)}"><div class="round-name">${MARKETS[S.round - 1].name}</div>${dayHTML()}</div>
-    ${tw ? bossHTML(tw) : bossHTML(boss, true)}
+    ${tw ? bossHTML(tw) : stallHTML()}
     <div class="target" title="Sales target"><div class="big"><span>${S.score}</span><span class="of">/</span><span class="goal">${IC('target', 'tg')}${target}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
     <div class="stats">
       <div class="stat hands" title="Hands left" aria-label="${S.handsLeft} hands left">${IC('hand')}<div class="n">${S.handsLeft}</div></div>
@@ -2029,15 +2373,15 @@ function asideHTML() {
 
 function rivalRowHTML() {
   const t = targetOf(R), shown = Math.min(ui.rShown, t), pct = Math.min(100, Math.round(100 * shown / t));
-  const chiefs = R.wantok.map(id => { const w = WANTOK[id]; return `<button class="rc" style="--tint:${w.tint}" data-act="rchief" data-id="${id}" title="Chief ${esc(w.name)}: ${esc(w.text)}" aria-label="${esc(R.name)}'s Chief ${esc(w.name)}">${chiefArt(w.art, genderOf(R, id), '')}</button>`; }).join('');
-  return `<div class="rivalbox">${chiefs ? `<div class="rchiefs" aria-label="${esc(R.name)}'s Chiefs">${chiefs}</div>` : ''}
+  const chiefs = R.wantok.map(id => { const w = WANTOK[id]; return `<button class="rc${ui.talking === id ? ' talking' : ''}" style="--tint:${w.tint}" data-act="rchief" data-id="${id}" title="${esc(bubuName(R, id))}: ${esc(w.text)}" aria-label="${esc(R.name)}'s ${esc(bubuName(R, id))}">${chiefArt(w.art, genderOf(R, id), '')}</button>`; }).join('');
+  return `<div class="rivalbox">${chiefs ? `<div class="rchiefs" aria-label="${esc(R.name)}'s Bubus">${chiefs}</div>` : ''}
     <div class="rivalrow" title="${esc(R.name)} is racing you to the same target" aria-label="${esc(R.name)}: ${shown}"><span class="rf">${chiefArt('rival', R.g, '')}</span><div class="rbar"><i style="width:${pct}%"></i></div><b>${shown}</b></div></div>`;
 }
 function actionsHTML() {
   const n = S.sel.size;
   const canPlay = !ui.busy && n >= 1 && n <= 5 && S.handsLeft > 0;
   const canDisc = !ui.busy && n >= 1 && S.discardsLeft > 0;
-  return `<button class="btn play" data-act="play" ${canPlay ? '' : 'disabled'}>Play</button>
+  return `<button class="btn play${S.feast ? ' feast' : ''}" data-act="play" ${canPlay ? '' : 'disabled'}${S.feast ? ' title="Mumu feast: this hand scores x2 Mult"' : ''}>${S.feast ? FOOD_ICON('mumu') : ''}Play</button>
       <button class="btn disc" data-act="discard" ${canDisc ? '' : 'disabled'} title="Discard" aria-label="Discard, ${S.discardsLeft} left">${IC('disc')}${S.discardsLeft}</button>
       <div class="sortbtns"><button class="${S.sort === 'rank' ? 'on' : ''}" data-act="sort" data-by="rank" title="Sort by rank" aria-label="Sort by rank">${IC('rank')}</button><button class="${S.sort === 'suit' ? 'on' : ''}" data-act="sort" data-by="suit" title="Sort by suit" aria-label="Sort by suit">${SUIT_ICON(0)}${SUIT_ICON(2)}</button></div>`;
 }
@@ -2070,7 +2414,12 @@ function renderPlay() {
   syncBoard();
 }
 
-/* the boss card: live in the boss round, a heads-up "later today" card in Moning and Belo */
+/* Moning and Belo: the stalls are empty and the boss has not turned up yet, you are just earning */
+function stallHTML() {
+  const l = LEVELS[S.stage || 0];
+  return `<button class="boss empty" data-act="stallinfo" title="${esc(l.name)} (${esc(l.en)}): quiet stalls, just earning"><span class="stg">${IC(S.stage ? 'sun' : 'rise')}</span><span class="bn">${esc(l.name)}</span></button>`;
+}
+/* the boss round: the boss stands behind the table at their stall */
 function bossHTML(b, later) {
   return `<button class="boss${later ? ' later' : ''}" data-act="bossinfo" title="${later ? 'Boss later today: ' : 'Boss: '}${esc(b.name)}, ${esc(b.role)}. ${esc(b.text)}"><span class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}${later ? IC('clock', 'later-ic') : ''}</span><span class="bn">${esc(b.name)}</span>${ruleIcon(b)}</button>`;
 }
@@ -2079,6 +2428,8 @@ const TK = (n, cls = '') => `<span class="tk${cls ? ' ' + cls : ''}" aria-label=
 const tuskify = html => String(html).replace(/\$(\d+)/g, (_, n) => TK(+n));
 /* icons: IC('hand') draws one; every icon that stands in for words keeps them as a tooltip and for screen readers */
 const IC = (id, cls = '') => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const FOOD_ICON = (f, cls = '') => `<svg class="fi${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#k-${f}"/></svg>`;
+const REGION_ICON = r => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#r-${r}"/></svg>`;
 const SUIT_ICON = s => `<svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><use href="#suit-${SUITS[s].id}"/></svg>`;
 /* the boss rule as an icon: a struck-out suit, JQK struck out, or a discard / hand-size penalty */
 function ruleIcon(b) {
@@ -2111,7 +2462,7 @@ function routeHTML(cur, stuck, full) {
 }
 
 function rivalPayoutHTML() {
-  const bought = ui.rivalBought.filter(it => it.kind === 'wantok').map(it => 'Chief ' + WANTOK[it.id].name);
+  const bought = ui.rivalBought.filter(it => it.kind === 'wantok').map(it => bubu(it.g) + ' ' + WANTOK[it.id].name);
   const other = ui.rivalBought.filter(it => it.kind !== 'wantok').length;
   const P = R.g === 'f' ? 'She' : 'He';
   const what = bought.length ? `${P} went shopping: ${bought.join(', ')}${other ? ' and more' : ''}.` : other ? `${P} bought a hand upgrade.` : `${P} saved the tusks.`;
@@ -2120,7 +2471,7 @@ function rivalPayoutHTML() {
 /* ---- the Kina Masin: the payout as a slot machine. Each line's reels spin and land in turn, then the WIN. ---- */
 function slotRows(p) {
   return [[IC(S.stage === BOSS_STAGE ? 'target' : S.stage ? 'sun' : 'rise'), p.base, `${LEVELS[S.stage].name} takings`], [IC('hand') + `<small>x${S.handsLeft}</small>`, p.spare, 'Hands left over'], [IC('interest'), p.interest, 'Savings interest']]
-    .concat(p.shell ? [[IC('guides'), p.shell, 'Chief bonuses']] : []);
+    .concat(p.shell ? [[IC('guides'), p.shell, 'Bubu bonuses']] : []);
 }
 function reels(v, width, spinning) {
   const ds = String(v).padStart(width, ' ').split('');
@@ -2168,6 +2519,27 @@ function finishSlot() {
   sfx.jackpot(S.payout.total); render();
 }
 
+/* ---- the PMV ride between markets: one event, two choices ---- */
+const BUS = `<svg class="bus" viewBox="0 0 160 70" aria-hidden="true"><g class="bounce"><rect x="6" y="8" width="146" height="44" rx="10" fill="#fcd116" stroke="#1b1210" stroke-width="2"/><rect x="6" y="36" width="146" height="8" fill="#d3162c"/><rect x="132" y="12" width="18" height="22" rx="4" fill="#8fd3ff" stroke="#1b1210" stroke-width="1.500"/>
+  <g fill="#8fd3ff" stroke="#1b1210" stroke-width="1.500"><rect x="14" y="14" width="22" height="16" rx="3"/><rect x="40" y="14" width="22" height="16" rx="3"/><rect x="66" y="14" width="22" height="16" rx="3"/><rect x="92" y="14" width="22" height="16" rx="3"/></g>
+  <rect x="116" y="12" width="12" height="32" rx="2" fill="#f2c230" stroke="#1b1210" stroke-width="1.500"/><text x="70" y="51" font-family="Lilita One, sans-serif" font-size="9" fill="#1b1210" text-anchor="middle">PMV · ROUT 4</text>
+  <path d="M20 8c4-6 30-6 34 0" fill="none" stroke="#1b1210" stroke-width="1.500"/><rect x="24" y="1" width="26" height="6" rx="2" fill="#8e4a9b" stroke="#1b1210"/></g>
+  <g class="wheels"><circle cx="36" cy="54" r="9" fill="#1b1210"/><circle cx="36" cy="54" r="3.500" fill="#cfc6b5"/><circle cx="124" cy="54" r="9" fill="#1b1210"/><circle cx="124" cy="54" r="3.500" fill="#cfc6b5"/></g>
+  <path d="M0 64h160" stroke="#3a2f28" stroke-width="3" stroke-dasharray="14 10" class="road"/></svg>`;
+function pmvHTML() {
+  const ev = ui.event, next = MARKETS[Math.min(S.round, MAX_ROUND - 1)];
+  return `<div class="center-col"><div class="sheet pmv">
+    <div class="tag">On the PMV to ${esc(next.short)}</div>
+    ${BUS}
+    <h2>${esc(ev.name)}</h2>
+    <p class="round-sub" style="margin:-4px 0 0">${esc(ev.text)}</p>
+    <div class="choices">${ev.choices.map((c, i) => {
+      const ok = !c.ok || c.ok(S);
+      return `<button class="btn ${i ? 'disc' : 'go'} choice" data-act="choose" data-i="${i}" ${ok ? '' : 'disabled'}><span>${tuskify(esc(c.label))}</span>${c.note ? `<small>${tuskify(esc(c.note))}</small>` : ''}</button>`;
+    }).join('')}</div>
+  </div>${routeHTML(S.round + 1)}</div>`;
+}
+
 function payoutHTML() {
   const p = S.payout;
   return `<div class="center-col"><div class="sheet">
@@ -2187,15 +2559,20 @@ function payoutHTML() {
 function itemHTML(it, i) {
   const afford = canBuy(S, it);
   let tile, name, text, quip = '', prov = '', who = '', tint = '#555';
-  if (it.kind === 'wantok') { const w = WANTOK[it.id]; tile = chiefArt(w.art, it.g, ''); name = 'Chief ' + w.name; text = w.text; quip = quipFor(w, it.g); tint = w.tint; }
+  let reg = '';
+  if (it.kind === 'wantok') {
+    const w = WANTOK[it.id]; tile = chiefArt(w.art, it.g, ''); name = bubu(it.g) + ' ' + w.name; text = w.text; quip = quipFor(w, it.g); tint = w.tint;
+    if (w.region) { const have = S.wantok.filter(id => REGION_OF[id] === w.region).length; reg = `<span class="reg${have ? ' match' : ''}" title="${esc(REGIONS[w.region].name)} (${esc(REGIONS[w.region].en)})${have ? ': makes ' + (have + 1) + ' with your guides. ' + esc(REGIONS[w.region].text) : ''}">${REGION_ICON(w.region)}${have ? have + 1 : ''}</span>`; }
+  }
+  else if (it.kind === 'food') { const k = KAIKAI[it.id]; tile = FOOD_ICON(it.id, 'big'); name = `Kaikai: ${k.name}`; text = `${k.en}. ${k.text}`; tint = '#4a5d2a'; }
   else if (it.kind === 'stori') {
     const h = HANDS[it.type], lv = S.levels[it.type] || 1;
     tile = artSvg('stori', ''); name = `Stori: ${h.name}`; tint = '#5b3d73';
     text = `${h.name} goes from level ${lv} to ${lv + 1}: +${h.lc} Chips, +${h.lm} Mult.`;
   } else { tile = artSvg('bilum', ''); name = 'Wider Circle'; text = `One more seat for a guide (${S.slots} to ${S.slots + 1}).`; tint = '#7a5a12'; }
-  const full = it.kind === 'wantok' && S.wantok.length >= S.slots;
-  const label = it.sold ? 'Taken' : full ? 'Guides full' : `Buy ${TK(it.cost)}`;
-  return `<div class="item${it.sold ? ' sold' : ''}" style="--tint:${tint}"><div class="tile">${tile}</div><h4>${esc(name)}</h4>${prov ? `<div class="provline">${esc(prov)}</div>` : ''}<p>${tuskify(esc(text))}${quip ? ` <em class="quip">${esc(quip)}</em>` : ''}</p><button class="buy" data-act="buy" data-i="${i}" ${afford ? '' : 'disabled'}>${label}</button></div>`;
+  const full = it.kind === 'wantok' && S.wantok.length >= S.slots, pocketFull = it.kind === 'food' && (S.food || []).length >= FOOD_SLOTS;
+  const label = it.sold ? 'Taken' : full ? 'Guides full' : pocketFull ? 'Pocket full' : `Buy ${TK(it.cost)}`;
+  return `<div class="item${it.sold ? ' sold' : ''}" style="--tint:${tint}"><div class="tile">${tile}</div><h4>${esc(name)}${reg}</h4>${prov ? `<div class="provline">${esc(prov)}</div>` : ''}<p>${tuskify(esc(text))}${quip ? ` <em class="quip">${esc(quip)}</em>` : ''}</p><button class="buy" data-act="buy" data-i="${i}" ${afford ? '' : 'disabled'}>${label}</button></div>`;
 }
 
 function shopHTML() {
@@ -2214,7 +2591,7 @@ function shopHTML() {
 function titleHTML() {
   return `<div class="hero">
     <h1>MAMAI</h1><i></i>
-    <p class="lead">Eight big markets in Port Moresby, one PMV ride after another. Play poker hands at each market. Your goal is to play cards from your bilum, because they hold the goods you see on the cards: fish, spears, pigs and garden food. Chiefs are your guides, and each one bends the rules of a hand so it counts for more.</p>
+    <p class="lead">Eight big markets in Port Moresby, one PMV ride after another. Play poker hands at each market. Your goal is to play cards from your bilum, because they hold the goods you see on the cards: fish, spears, pigs and garden food. Your grandparents, Bubu Ama and Bubu Ina, guide you. Each one bends the rules of a hand so it counts for more.</p>
     <button class="btn play" data-act="start" style="font-size:24px;padding:14px 38px">Start</button>
     <div class="rivalpick" role="group" aria-label="Race the Kazens"><span class="rf">${chiefArt('rival', 'f', '')}</span><span>Race the Kazens</span>${Object.keys(RIVAL_MODES).map(m => `<button class="${ui.rivalMode === m ? 'on' : ''}" data-act="rival" data-m="${m}" aria-pressed="${ui.rivalMode === m}">${m === 'off' ? 'Off' : RIVAL_MODES[m].label}</button>`).join('')}</div>
     ${ui.best ? `<div class="chip">Furthest: ${MARKETS[Math.min(ui.best, MAX_ROUND) - 1].name}, <b>${ui.best}</b> of ${MAX_ROUND}${ui.best >= MAX_ROUND ? ' (all done)' : ''}</div>` : ''}
@@ -2222,12 +2599,13 @@ function titleHTML() {
     <details class="how"${innerWidth > 760 ? ' open' : ''}><summary><h3>How it works</h3></summary><ul>
       <li>Each <b>market</b> is a day of three rounds: <b>Moning</b>, <b>Belo</b> (midday), then the <b>boss vendor</b>. Each round has a sales target, and you get a few <b>hands</b> and <b>discards</b> to reach it.</li>
       <li>Your hand is drawn from the bilum. Pick up to 5 cards and play them as a poker hand. Score is <b>Chips x Mult</b>.</li>
-      <li>After every round, collect <b>pig tusks</b> (your money) and spend them at the <b>Stoa</b> (trade store) on Chiefs to guide you, hand upgrades and a wider circle for more guides.</li>
+      <li>After every round, collect <b>pig tusks</b> (your money) and spend them at the <b>Stoa</b> (trade store) on Bubus to guide you, hand upgrades and a wider circle for more guides.</li>
       <li>You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.</li>
       <li>Racing the <b>Kazens</b>: your cousin Kazen Kev or Kazen Kat sets up at the same markets. You take turns, one hand each. If your cousin reaches the target first, you lose the round. They get tougher market by market.</li>
+      <li>Buy <b>kaikai</b> (food) at the Stoa and eat it mid-round for an extra hand, an extra discard, a fresh hand, or a mumu feast that doubles your next hand. Pair Bubus from the same <b>region</b> for a Wantok bonus. Between markets, something always happens on the <b>PMV</b>.</li>
       <li>The boss round has a bigger target and the boss's house rule. Beat all ${MAX_ROUND} bosses, ending at Gordons, to win.</li>
     </ul>
-    <p class="note">A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 22 Chiefs, one for every province, each wearing that province's icon and carrying two powers. The Chiefs are comic caricatures of the idea of the "big man", played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.</p></details>
+    <p class="note">A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 22 Bubus, one for every province, each wearing that province's icon and carrying two powers. Any of them can turn up as a Bubu Ama (grandfather) or a Bubu Ina (grandmother). They are comic, loving caricatures of the elders who guide a family, played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.</p></details>
     <div class="suitkey">${SUITS.map((u, i) => `<div class="sk s${i}">${suitSvg(i, '')}<b>${u.name}</b><span>${u.en}</span></div>`).join('')}</div>
   </div>`;
 }
@@ -2284,10 +2662,21 @@ function render() {
   if (scr === 'title') body = titleHTML();
   else if (scr === 'payout') body = payoutHTML();
   else if (scr === 'shop') body = shopHTML();
+  else if (scr === 'pmv') body = pmvHTML();
   else if (scr === 'lost') body = endHTML(false);
   else body = endHTML(true);
   $('#app').innerHTML = headerHTML() + body;
   $('#layer').innerHTML = overlayHTML() + (ui.toast ? `<div class="toast" role="status">${tuskify(esc(ui.toast))}</div>` : '');
+}
+// tap a Chief and they mutter at you; every third time you hear the whole market around them
+function chiefTalks(who, id) {
+  const w = WANTOK[id]; if (!w || !who) return;
+  ui.talkN = (ui.talkN || 0) + 1;
+  const line = w.shouts ? w.shouts[(ui.shoutN || 0) % w.shouts.length] : w.text;
+  const secs = sfx.talk(id, genderOf(who, id), { words: line.length, crowd: ui.talkN % 3 === 0 });
+  if (!secs || REDUCED) return;
+  ui.talking = id; clearTimeout(chiefTalks.t);
+  chiefTalks.t = setTimeout(() => { if (ui.talking === id) { ui.talking = null; render(); } }, secs * 1000 + 150);
 }
 function say(msg) { ui.toast = msg; render(); clearTimeout(say.t); say.t = setTimeout(() => { ui.toast = ''; render(); }, 1800); }
 
@@ -2313,6 +2702,7 @@ async function rivalMove() {
   const before = R.score, t = rivalTurn(R);
   if (!t) return null;                              // out of hands: your cousin just watches
   ui.turn = 'rival'; ui.rShown = before; render();
+  if (t.ate && t.ate.length) { say(`${R.name} eats ${t.ate.map(f => KAIKAI[f].name).join(' and ')}`); await sleep(REDUCED ? 100 : 750); }
   if (t.tossed.length) { say(`${R.name} swaps ${t.tossed.length} card${t.tossed.length > 1 ? 's' : ''}`); await sleep(REDUCED ? 100 : 750); }
   sfx.rival();
   await showRivalPlay(t, R);
@@ -2378,14 +2768,18 @@ document.addEventListener('click', e => {
   if (act === 'sort') { S.sort = el.dataset.by; sortHand(S); return render(); }
   if (act === 'play') return doPlay();
   if (act === 'discard') { if (discardSel(S)) { if (S.lastDiscardPay) say(`+$${S.lastDiscardPay} from the discard`); else render(); } return; }
-  if (act === 'pickw') { ui.picked = ui.picked === el.dataset.id ? null : el.dataset.id; ui.shoutN = (ui.shoutN || 0) + 1; return render(); }
+  if (act === 'pickw') { ui.picked = ui.picked === el.dataset.id ? null : el.dataset.id; ui.shoutN = (ui.shoutN || 0) + 1; if (ui.picked) chiefTalks(S, ui.picked); else { sfx.hush(); ui.talking = null; } return render(); }
   if (act === 'sell') { const id = el.dataset.id; S.kina += sellPrice(id); S.wantok = S.wantok.filter(w => w !== id); delete S.gender[id]; ui.picked = null; say(`${WANTOK[id].name} sold for $${sellPrice(id)}`); return; }
-  if (act === 'rchief') { const w = WANTOK[el.dataset.id]; return say(`${R ? R.name + "'s " : ''}Chief ${w.name}: ${w.text}`); }
+  if (act === 'rchief') { const w = WANTOK[el.dataset.id]; chiefTalks(R, el.dataset.id); return say(`${R ? R.name + "'s " : ''}${bubuName(R, el.dataset.id)}: ${w.text}`); }
+  if (act === 'stallinfo') { const l = LEVELS[S.stage || 0]; return say(`${l.name} (${l.en}): the stalls are quiet. Earn what you can before the boss comes.`); }
   if (act === 'bossinfo') { const b = curBoss(); return say(`${S.twist ? '' : 'Later today: '}${b.name}. ${b.text}`); }
   if (act === 'slotskip') return finishSlot();
   if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
-  if (act === 'buy') { const it = S.shop[+el.dataset.i]; if (buy(S, it)) { say(it.kind === 'wantok' ? `${WANTOK[it.id].name} joins your guides` : it.kind === 'stori' ? `${HANDS[it.type].name} is now level ${S.levels[it.type]}` : 'Your circle of guides has grown'); } return; }
+  if (act === 'buy') { const it = S.shop[+el.dataset.i]; if (buy(S, it)) { say(it.kind === 'wantok' ? `${WANTOK[it.id].name} joins your guides` : it.kind === 'food' ? `${KAIKAI[it.id].name} goes in your pocket` : it.kind === 'stori' ? `${HANDS[it.type].name} is now level ${S.levels[it.type]}` : 'Your circle of guides has grown'); } return; }
   if (act === 'reroll') { const cost = 3 + ui.rerolls; if (S.kina >= cost) { S.kina -= cost; ui.rerolls++; S.shop = genShop(S); render(); } return; }
+  if (act === 'eat') { if (ui.screen !== 'play') return; const f = eatFood(S, +el.dataset.i); if (f) { sfx.eat(); say(`${KAIKAI[f].name}: ${KAIKAI[f].text}`); } return; }
+  if (act === 'choose') { const ev = ui.event; if (!ev || !applyChoice(S, R, ev, +el.dataset.i)) return; ui.event = null; sfx.clunk(2); nextRound(S); rivalSync(); ui.screen = 'play'; ui.picked = null; render(); return announceBoss(); }
+  if (act === 'next' && S.stage === BOSS_STAGE && !isLastRound(S)) { ui.event = pickEvent(); ui.screen = 'pmv'; sfx.lever(); return render(); }
   if (act === 'next') { nextRound(S); rivalSync(); ui.screen = 'play'; ui.picked = null; render(); return announceBoss(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.overlay) { ui.overlay = null; render(); } });
