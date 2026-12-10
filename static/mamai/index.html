@@ -210,6 +210,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .talking .art, .rc.talking svg { animation: jabber .16s ease-in-out infinite alternate; transform-origin: 50% 90%; }
 @keyframes jabber { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) { .talking .art, .rc.talking svg { animation: none; } }
+/* the boss card is a row of market stalls: empty in Moning and Belo, the boss behind the table in the boss round */
+.boss { position: relative; overflow: hidden; isolation: isolate; }
+.boss::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .3;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 80'%3E%3Cg transform='translate%280 0%29'%3E%3Crect x='9' y='14' width='4' height='62' fill='%237a5233'/%3E%3Crect x='87' y='14' width='4' height='62' fill='%237a5233'/%3E%3Cpath d='M2 12 L50 2 L98 12 Z' fill='%234a3424'/%3E%3Crect x='3' y='11' width='16' height='9' fill='%23c8102e'/%3E%3Ccircle cx='11' cy='20' r='8' fill='%23c8102e'/%3E%3Crect x='19' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='27' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='35' y='11' width='16' height='9' fill='%23c8102e'/%3E%3Ccircle cx='43' cy='20' r='8' fill='%23c8102e'/%3E%3Crect x='51' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='59' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='67' y='11' width='16' height='9' fill='%23c8102e'/%3E%3Ccircle cx='75' cy='20' r='8' fill='%23c8102e'/%3E%3Crect x='83' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='91' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='3' y='11' width='96' height='1.5' fill='%2300000055'/%3E%3Crect x='4' y='54' width='92' height='6' rx='1.5' fill='%23a26b3f'/%3E%3Crect x='7' y='60' width='86' height='18' fill='%233a2a20'/%3E%3Cpath d='M7 60 h86 v4 h-86z' fill='%23c8102e' opacity='.7'/%3E%3C/g%3E%3Cg transform='translate%28100 0%29'%3E%3Crect x='9' y='14' width='4' height='62' fill='%237a5233'/%3E%3Crect x='87' y='14' width='4' height='62' fill='%237a5233'/%3E%3Cpath d='M2 12 L50 2 L98 12 Z' fill='%234a3424'/%3E%3Crect x='3' y='11' width='16' height='9' fill='%23fcd116'/%3E%3Ccircle cx='11' cy='20' r='8' fill='%23fcd116'/%3E%3Crect x='19' y='11' width='16' height='9' fill='%232a2a2a'/%3E%3Ccircle cx='27' cy='20' r='8' fill='%232a2a2a'/%3E%3Crect x='35' y='11' width='16' height='9' fill='%23fcd116'/%3E%3Ccircle cx='43' cy='20' r='8' fill='%23fcd116'/%3E%3Crect x='51' y='11' width='16' height='9' fill='%232a2a2a'/%3E%3Ccircle cx='59' cy='20' r='8' fill='%232a2a2a'/%3E%3Crect x='67' y='11' width='16' height='9' fill='%23fcd116'/%3E%3Ccircle cx='75' cy='20' r='8' fill='%23fcd116'/%3E%3Crect x='83' y='11' width='16' height='9' fill='%232a2a2a'/%3E%3Ccircle cx='91' cy='20' r='8' fill='%232a2a2a'/%3E%3Crect x='3' y='11' width='96' height='1.5' fill='%2300000055'/%3E%3Crect x='4' y='54' width='92' height='6' rx='1.5' fill='%23a26b3f'/%3E%3Crect x='7' y='60' width='86' height='18' fill='%233a2a20'/%3E%3Cpath d='M7 60 h86 v4 h-86z' fill='%23fcd116' opacity='.7'/%3E%3C/g%3E%3Cg transform='translate%28200 0%29'%3E%3Crect x='9' y='14' width='4' height='62' fill='%237a5233'/%3E%3Crect x='87' y='14' width='4' height='62' fill='%237a5233'/%3E%3Cpath d='M2 12 L50 2 L98 12 Z' fill='%234a3424'/%3E%3Crect x='3' y='11' width='16' height='9' fill='%232f8f5b'/%3E%3Ccircle cx='11' cy='20' r='8' fill='%232f8f5b'/%3E%3Crect x='19' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='27' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='35' y='11' width='16' height='9' fill='%232f8f5b'/%3E%3Ccircle cx='43' cy='20' r='8' fill='%232f8f5b'/%3E%3Crect x='51' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='59' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='67' y='11' width='16' height='9' fill='%232f8f5b'/%3E%3Ccircle cx='75' cy='20' r='8' fill='%232f8f5b'/%3E%3Crect x='83' y='11' width='16' height='9' fill='%23efe2c8'/%3E%3Ccircle cx='91' cy='20' r='8' fill='%23efe2c8'/%3E%3Crect x='3' y='11' width='96' height='1.5' fill='%2300000055'/%3E%3Crect x='4' y='54' width='92' height='6' rx='1.5' fill='%23a26b3f'/%3E%3Crect x='7' y='60' width='86' height='18' fill='%233a2a20'/%3E%3Cpath d='M7 60 h86 v4 h-86z' fill='%232f8f5b' opacity='.7'/%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom / auto 100%; }
+.boss.empty { background: rgba(255,255,255,.03); border: 1px dashed var(--line); justify-content: flex-start; }
+.boss.empty::before { opacity: .6; }
+.boss.empty::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20,16,14,.85) 0, rgba(20,16,14,.35) 45%, rgba(20,16,14,0)); }
+.boss.empty .bn { flex: none; color: var(--ink); text-shadow: 0 1px 2px rgba(0,0,0,.8); }
+.boss.empty .stg { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(20,16,14,.75); color: var(--gold); }
+.boss.empty .stg .ic { width: 22px; height: 22px; }
+@media (min-width: 761px) { #aside .boss.empty .stg { width: 44px; height: 44px; } #aside .boss.empty .stg .ic { width: 26px; height: 26px; } }
+@media (max-width: 760px) { #aside .boss.empty .stg { width: 32px; height: 32px; } #aside .boss.empty .stg .ic { width: 20px; height: 20px; } }
+.boss:not(.empty) .face { overflow: visible; }
+.boss:not(.empty) .face::before { content: ''; position: absolute; z-index: 2; left: -5px; right: -5px; top: -4px; height: 9px; border-radius: 3px 3px 7px 7px;
+  background: repeating-linear-gradient(90deg, #c8102e 0 7px, #efe2c8 7px 14px); box-shadow: 0 2px 3px rgba(0,0,0,.45); }
+.boss:not(.empty) .face::after { content: ''; position: absolute; z-index: 2; left: -5px; right: -5px; bottom: -3px; height: 8px; border-radius: 2px;
+  background: linear-gradient(#b67a48 0 3px, #5a3d28 3px); box-shadow: 0 -1px 2px rgba(0,0,0,.4); }
 /* pig tusk money */
 .tk { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tk svg { width: 1.15em; height: 1.15em; flex: none; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
@@ -2343,7 +2360,7 @@ function asideHTML() {
   const tw = S.twist, boss = curBoss();
   return `
     <div class="rhead" title="Market ${S.round} of ${MAX_ROUND}: ${esc(MARKETS[S.round - 1].line)}"><div class="round-name">${MARKETS[S.round - 1].name}</div>${dayHTML()}</div>
-    ${tw ? bossHTML(tw) : bossHTML(boss, true)}
+    ${tw ? bossHTML(tw) : stallHTML()}
     <div class="target" title="Sales target"><div class="big"><span>${S.score}</span><span class="of">/</span><span class="goal">${IC('target', 'tg')}${target}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
     <div class="stats">
       <div class="stat hands" title="Hands left" aria-label="${S.handsLeft} hands left">${IC('hand')}<div class="n">${S.handsLeft}</div></div>
@@ -2397,7 +2414,12 @@ function renderPlay() {
   syncBoard();
 }
 
-/* the boss card: live in the boss round, a heads-up "later today" card in Moning and Belo */
+/* Moning and Belo: the stalls are empty and the boss has not turned up yet, you are just earning */
+function stallHTML() {
+  const l = LEVELS[S.stage || 0];
+  return `<button class="boss empty" data-act="stallinfo" title="${esc(l.name)} (${esc(l.en)}): quiet stalls, just earning"><span class="stg">${IC(S.stage ? 'sun' : 'rise')}</span><span class="bn">${esc(l.name)}</span></button>`;
+}
+/* the boss round: the boss stands behind the table at their stall */
 function bossHTML(b, later) {
   return `<button class="boss${later ? ' later' : ''}" data-act="bossinfo" title="${later ? 'Boss later today: ' : 'Boss: '}${esc(b.name)}, ${esc(b.role)}. ${esc(b.text)}"><span class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}${later ? IC('clock', 'later-ic') : ''}</span><span class="bn">${esc(b.name)}</span>${ruleIcon(b)}</button>`;
 }
@@ -2749,6 +2771,7 @@ document.addEventListener('click', e => {
   if (act === 'pickw') { ui.picked = ui.picked === el.dataset.id ? null : el.dataset.id; ui.shoutN = (ui.shoutN || 0) + 1; if (ui.picked) chiefTalks(S, ui.picked); else { sfx.hush(); ui.talking = null; } return render(); }
   if (act === 'sell') { const id = el.dataset.id; S.kina += sellPrice(id); S.wantok = S.wantok.filter(w => w !== id); delete S.gender[id]; ui.picked = null; say(`${WANTOK[id].name} sold for $${sellPrice(id)}`); return; }
   if (act === 'rchief') { const w = WANTOK[el.dataset.id]; chiefTalks(R, el.dataset.id); return say(`${R ? R.name + "'s " : ''}${bubuName(R, el.dataset.id)}: ${w.text}`); }
+  if (act === 'stallinfo') { const l = LEVELS[S.stage || 0]; return say(`${l.name} (${l.en}): the stalls are quiet. Earn what you can before the boss comes.`); }
   if (act === 'bossinfo') { const b = curBoss(); return say(`${S.twist ? '' : 'Later today: '}${b.name}. ${b.text}`); }
   if (act === 'slotskip') return finishSlot();
   if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
