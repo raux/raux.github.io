@@ -783,7 +783,7 @@ function evaluate(cs) {
   return { type: 'high', scoring: [top] };
 }
 
-/* The Chiefs: loud, proud and a little ridiculous (the jokers of this game).
+/* The Bubus (grandparents; Bubu Ama is grandfather, Bubu Ina is grandmother; called Chiefs in older code): loud, proud and a little ridiculous (the jokers of this game).
    Each is a comic take on the "big man", and wears the icon of one province.
    Internally still called WANTOK.  Every Chief has two powers.
    card(c, x)  runs for each scoring card.   hand(x)  runs once per hand.
@@ -952,13 +952,13 @@ const WANTOK_IDS = Object.keys(WANTOK).filter(id => !WANTOK[id].starter);
 /* ---- the Wantok bonus: Chiefs from the same region of PNG back each other up ----
    Two or more Chiefs from one region turn on that region's bonus, and it grows with each extra Chief. */
 const REGIONS = {
-  hailans: { name: 'Hailans', en: 'Highlands', text: '+1 Mult for each Highlands Chief',
+  hailans: { name: 'Hailans', en: 'Highlands', text: '+1 Mult for each Highlands Bubu',
              ids: ['kumul', 'famili', 'mumu', 'singsing', 'kaukau', 'kopi', 'muruk'] },
-  momase:  { name: 'Momase', en: 'Momase', text: '+10 Chips for each Momase Chief',
+  momase:  { name: 'Momase', en: 'Momase', text: '+10 Chips for each Momase Bubu',
              ids: ['kundu', 'trikangaru', 'karkar', 'wev'] },
-  saut:    { name: 'Saut', en: 'Southern', text: '+1 tusk after every round for each Southern Chief',
+  saut:    { name: 'Saut', en: 'Southern', text: '+1 tusk after every round for each Southern Bubu',
              ids: ['saksak', 'tackle', 'lakatoi', 'toksave', 'kanu', 'tapa'] },
-  ailans:  { name: 'Ailans', en: 'Islands', text: 'x1.1 Mult with two Island Chiefs, x1.25 with three or more',
+  ailans:  { name: 'Ailans', en: 'Islands', text: 'x1.1 Mult with two Island Bubus, x1.25 with three or more',
              ids: ['kokonas', 'kina', 'panpaip', 'sakkol', 'riif'] },
 };
 const REGION_OF = {};
@@ -1241,8 +1241,8 @@ const PMV_EVENTS = [
   { id: 'pinat', name: 'Pikinini selling kaikai', text: 'A kid runs alongside the window with food for sale.',
     choices: [{ label: 'Buy one for $2', note: 'random kaikai', ok: S => S.kina >= 2 && S.food.length < FOOD_SLOTS, run: S => { S.kina -= 2; S.food.push(FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)]); } },
               { label: 'No thanks', run: () => {} }] },
-  { id: 'wantok', name: 'A big man gets on', text: 'A Chief from your line squeezes in and offers to guide you. Your cousin is on this bus too.',
-    choices: [{ label: 'Make room', note: 'free Chief for you, and one for your cousin', ok: S => S.wantok.length < S.slots, run: (S, R) => { giveChief(S); if (R) giveChief(R); } },
+  { id: 'wantok', name: 'A Bubu gets on', text: 'A Bubu from your line squeezes in and offers to guide you. Your cousin is on this bus too.',
+    choices: [{ label: 'Make room', note: 'free Bubu for you, and one for your cousin', ok: S => S.wantok.length < S.slots, run: (S, R) => { giveChief(S); if (R) giveChief(R); } },
               { label: 'Pretend to sleep', run: () => {} }] },
   { id: 'bagarap', name: 'PMV bagarap', text: 'The bus breaks down. Everyone gets out to push.',
     choices: [{ label: 'Push', note: '-1 discard next round, driver pays $2', run: S => { S.road = { discards: -1 }; S.kina += 2; } },
@@ -2202,6 +2202,9 @@ const sfx = (() => {
 /* ------------------------------------------------------------------ UI */
 const $ = s => document.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+// the guides are Bubus: Bubu Ama (grandfather) or Bubu Ina (grandmother)
+const bubu = g => (g === 'f' ? 'Bubu Ina' : 'Bubu Ama');
+const bubuName = (who, id) => bubu(genderOf(who, id)) + ' ' + WANTOK[id].name;
 const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -2303,7 +2306,7 @@ function infoHTML() {
   }
   const w = WANTOK[id];
   const canSell = !ui.busy;
-  return `<div class="wt-info"><span><b>Chief ${esc(w.name)}</b> ${tuskify(esc(w.text))} <em class="quip">${esc(quipFor(w, genderOf(S, id)))}</em><em class="quip says">\u201c${esc(w.shouts ? w.shouts[(ui.shoutN || 0) % w.shouts.length] : '')}\u201d</em></span>${canSell ? `<button class="sell" data-act="sell" data-id="${id}">Sell for ${TK(sellPrice(id))}</button>` : ''}</div>`;
+  return `<div class="wt-info"><span><b>${esc(bubuName(S, id))}</b> ${tuskify(esc(w.text))} <em class="quip">${esc(quipFor(w, genderOf(S, id)))}</em><em class="quip says">\u201c${esc(w.shouts ? w.shouts[(ui.shoutN || 0) % w.shouts.length] : '')}\u201d</em></span>${canSell ? `<button class="sell" data-act="sell" data-id="${id}">Sell for ${TK(sellPrice(id))}</button>` : ''}</div>`;
 }
 
 function bilumHTML() {
@@ -2314,8 +2317,8 @@ function bilumHTML() {
     cells.push(id ? wantokHTML(id, { on: ui.picked === id, pop: lit === id }) : '<div class="slot"></div>');
   }
   const sets = wantokSets(S);
-  const setChips = Object.keys(sets).map(r => `<span class="set" title="${esc(REGIONS[r].name)} wantoks: ${esc(REGIONS[r].text)}" aria-label="${esc(REGIONS[r].en)} bonus, ${sets[r]} Chiefs">${REGION_ICON(r)}${sets[r]}</span>`).join('');
-  return `<div class="bilum"><div class="bilum-label" title="Guides: your Chiefs" aria-label="Guides: ${S.wantok.length} of ${S.slots} seats">${IC('guides')}<span>${S.wantok.length}/${S.slots}</span>${setChips}</div><div class="trayrow"><div class="slots">${cells.join('')}</div>${pocketHTML()}</div>${infoHTML()}</div>`;
+  const setChips = Object.keys(sets).map(r => `<span class="set" title="${esc(REGIONS[r].name)} wantoks: ${esc(REGIONS[r].text)}" aria-label="${esc(REGIONS[r].en)} bonus, ${sets[r]} Bubus">${REGION_ICON(r)}${sets[r]}</span>`).join('');
+  return `<div class="bilum"><div class="bilum-label" title="Guides: your Bubus" aria-label="Guides: ${S.wantok.length} of ${S.slots} seats">${IC('guides')}<span>${S.wantok.length}/${S.slots}</span>${setChips}</div><div class="trayrow"><div class="slots">${cells.join('')}</div>${pocketHTML()}</div>${infoHTML()}</div>`;
 }
 /* the kaikai pocket: two slots; tap food to eat it during a round */
 function pocketHTML() {
@@ -2353,8 +2356,8 @@ function asideHTML() {
 
 function rivalRowHTML() {
   const t = targetOf(R), shown = Math.min(ui.rShown, t), pct = Math.min(100, Math.round(100 * shown / t));
-  const chiefs = R.wantok.map(id => { const w = WANTOK[id]; return `<button class="rc${ui.talking === id ? ' talking' : ''}" style="--tint:${w.tint}" data-act="rchief" data-id="${id}" title="Chief ${esc(w.name)}: ${esc(w.text)}" aria-label="${esc(R.name)}'s Chief ${esc(w.name)}">${chiefArt(w.art, genderOf(R, id), '')}</button>`; }).join('');
-  return `<div class="rivalbox">${chiefs ? `<div class="rchiefs" aria-label="${esc(R.name)}'s Chiefs">${chiefs}</div>` : ''}
+  const chiefs = R.wantok.map(id => { const w = WANTOK[id]; return `<button class="rc${ui.talking === id ? ' talking' : ''}" style="--tint:${w.tint}" data-act="rchief" data-id="${id}" title="${esc(bubuName(R, id))}: ${esc(w.text)}" aria-label="${esc(R.name)}'s ${esc(bubuName(R, id))}">${chiefArt(w.art, genderOf(R, id), '')}</button>`; }).join('');
+  return `<div class="rivalbox">${chiefs ? `<div class="rchiefs" aria-label="${esc(R.name)}'s Bubus">${chiefs}</div>` : ''}
     <div class="rivalrow" title="${esc(R.name)} is racing you to the same target" aria-label="${esc(R.name)}: ${shown}"><span class="rf">${chiefArt('rival', R.g, '')}</span><div class="rbar"><i style="width:${pct}%"></i></div><b>${shown}</b></div></div>`;
 }
 function actionsHTML() {
@@ -2437,7 +2440,7 @@ function routeHTML(cur, stuck, full) {
 }
 
 function rivalPayoutHTML() {
-  const bought = ui.rivalBought.filter(it => it.kind === 'wantok').map(it => 'Chief ' + WANTOK[it.id].name);
+  const bought = ui.rivalBought.filter(it => it.kind === 'wantok').map(it => bubu(it.g) + ' ' + WANTOK[it.id].name);
   const other = ui.rivalBought.filter(it => it.kind !== 'wantok').length;
   const P = R.g === 'f' ? 'She' : 'He';
   const what = bought.length ? `${P} went shopping: ${bought.join(', ')}${other ? ' and more' : ''}.` : other ? `${P} bought a hand upgrade.` : `${P} saved the tusks.`;
@@ -2446,7 +2449,7 @@ function rivalPayoutHTML() {
 /* ---- the Kina Masin: the payout as a slot machine. Each line's reels spin and land in turn, then the WIN. ---- */
 function slotRows(p) {
   return [[IC(S.stage === BOSS_STAGE ? 'target' : S.stage ? 'sun' : 'rise'), p.base, `${LEVELS[S.stage].name} takings`], [IC('hand') + `<small>x${S.handsLeft}</small>`, p.spare, 'Hands left over'], [IC('interest'), p.interest, 'Savings interest']]
-    .concat(p.shell ? [[IC('guides'), p.shell, 'Chief bonuses']] : []);
+    .concat(p.shell ? [[IC('guides'), p.shell, 'Bubu bonuses']] : []);
 }
 function reels(v, width, spinning) {
   const ds = String(v).padStart(width, ' ').split('');
@@ -2536,7 +2539,7 @@ function itemHTML(it, i) {
   let tile, name, text, quip = '', prov = '', who = '', tint = '#555';
   let reg = '';
   if (it.kind === 'wantok') {
-    const w = WANTOK[it.id]; tile = chiefArt(w.art, it.g, ''); name = 'Chief ' + w.name; text = w.text; quip = quipFor(w, it.g); tint = w.tint;
+    const w = WANTOK[it.id]; tile = chiefArt(w.art, it.g, ''); name = bubu(it.g) + ' ' + w.name; text = w.text; quip = quipFor(w, it.g); tint = w.tint;
     if (w.region) { const have = S.wantok.filter(id => REGION_OF[id] === w.region).length; reg = `<span class="reg${have ? ' match' : ''}" title="${esc(REGIONS[w.region].name)} (${esc(REGIONS[w.region].en)})${have ? ': makes ' + (have + 1) + ' with your guides. ' + esc(REGIONS[w.region].text) : ''}">${REGION_ICON(w.region)}${have ? have + 1 : ''}</span>`; }
   }
   else if (it.kind === 'food') { const k = KAIKAI[it.id]; tile = FOOD_ICON(it.id, 'big'); name = `Kaikai: ${k.name}`; text = `${k.en}. ${k.text}`; tint = '#4a5d2a'; }
@@ -2566,7 +2569,7 @@ function shopHTML() {
 function titleHTML() {
   return `<div class="hero">
     <h1>MAMAI</h1><i></i>
-    <p class="lead">Eight big markets in Port Moresby, one PMV ride after another. Play poker hands at each market. Your goal is to play cards from your bilum, because they hold the goods you see on the cards: fish, spears, pigs and garden food. Chiefs are your guides, and each one bends the rules of a hand so it counts for more.</p>
+    <p class="lead">Eight big markets in Port Moresby, one PMV ride after another. Play poker hands at each market. Your goal is to play cards from your bilum, because they hold the goods you see on the cards: fish, spears, pigs and garden food. Your grandparents, Bubu Ama and Bubu Ina, guide you. Each one bends the rules of a hand so it counts for more.</p>
     <button class="btn play" data-act="start" style="font-size:24px;padding:14px 38px">Start</button>
     <div class="rivalpick" role="group" aria-label="Race the Kazens"><span class="rf">${chiefArt('rival', 'f', '')}</span><span>Race the Kazens</span>${Object.keys(RIVAL_MODES).map(m => `<button class="${ui.rivalMode === m ? 'on' : ''}" data-act="rival" data-m="${m}" aria-pressed="${ui.rivalMode === m}">${m === 'off' ? 'Off' : RIVAL_MODES[m].label}</button>`).join('')}</div>
     ${ui.best ? `<div class="chip">Furthest: ${MARKETS[Math.min(ui.best, MAX_ROUND) - 1].name}, <b>${ui.best}</b> of ${MAX_ROUND}${ui.best >= MAX_ROUND ? ' (all done)' : ''}</div>` : ''}
@@ -2574,13 +2577,13 @@ function titleHTML() {
     <details class="how"${innerWidth > 760 ? ' open' : ''}><summary><h3>How it works</h3></summary><ul>
       <li>Each <b>market</b> is a day of three rounds: <b>Moning</b>, <b>Belo</b> (midday), then the <b>boss vendor</b>. Each round has a sales target, and you get a few <b>hands</b> and <b>discards</b> to reach it.</li>
       <li>Your hand is drawn from the bilum. Pick up to 5 cards and play them as a poker hand. Score is <b>Chips x Mult</b>.</li>
-      <li>After every round, collect <b>pig tusks</b> (your money) and spend them at the <b>Stoa</b> (trade store) on Chiefs to guide you, hand upgrades and a wider circle for more guides.</li>
+      <li>After every round, collect <b>pig tusks</b> (your money) and spend them at the <b>Stoa</b> (trade store) on Bubus to guide you, hand upgrades and a wider circle for more guides.</li>
       <li>You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.</li>
       <li>Racing the <b>Kazens</b>: your cousin Kazen Kev or Kazen Kat sets up at the same markets. You take turns, one hand each. If your cousin reaches the target first, you lose the round. They get tougher market by market.</li>
-      <li>Buy <b>kaikai</b> (food) at the Stoa and eat it mid-round for an extra hand, an extra discard, a fresh hand, or a mumu feast that doubles your next hand. Pair Chiefs from the same <b>region</b> for a Wantok bonus. Between markets, something always happens on the <b>PMV</b>.</li>
+      <li>Buy <b>kaikai</b> (food) at the Stoa and eat it mid-round for an extra hand, an extra discard, a fresh hand, or a mumu feast that doubles your next hand. Pair Bubus from the same <b>region</b> for a Wantok bonus. Between markets, something always happens on the <b>PMV</b>.</li>
       <li>The boss round has a bigger target and the boss's house rule. Beat all ${MAX_ROUND} bosses, ending at Gordons, to win.</li>
     </ul>
-    <p class="note">A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 22 Chiefs, one for every province, each wearing that province's icon and carrying two powers. The Chiefs are comic caricatures of the idea of the "big man", played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.</p></details>
+    <p class="note">A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 22 Bubus, one for every province, each wearing that province's icon and carrying two powers. Any of them can turn up as a Bubu Ama (grandfather) or a Bubu Ina (grandmother). They are comic, loving caricatures of the elders who guide a family, played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.</p></details>
     <div class="suitkey">${SUITS.map((u, i) => `<div class="sk s${i}">${suitSvg(i, '')}<b>${u.name}</b><span>${u.en}</span></div>`).join('')}</div>
   </div>`;
 }
@@ -2745,7 +2748,7 @@ document.addEventListener('click', e => {
   if (act === 'discard') { if (discardSel(S)) { if (S.lastDiscardPay) say(`+$${S.lastDiscardPay} from the discard`); else render(); } return; }
   if (act === 'pickw') { ui.picked = ui.picked === el.dataset.id ? null : el.dataset.id; ui.shoutN = (ui.shoutN || 0) + 1; if (ui.picked) chiefTalks(S, ui.picked); else { sfx.hush(); ui.talking = null; } return render(); }
   if (act === 'sell') { const id = el.dataset.id; S.kina += sellPrice(id); S.wantok = S.wantok.filter(w => w !== id); delete S.gender[id]; ui.picked = null; say(`${WANTOK[id].name} sold for $${sellPrice(id)}`); return; }
-  if (act === 'rchief') { const w = WANTOK[el.dataset.id]; chiefTalks(R, el.dataset.id); return say(`${R ? R.name + "'s " : ''}Chief ${w.name}: ${w.text}`); }
+  if (act === 'rchief') { const w = WANTOK[el.dataset.id]; chiefTalks(R, el.dataset.id); return say(`${R ? R.name + "'s " : ''}${bubuName(R, el.dataset.id)}: ${w.text}`); }
   if (act === 'bossinfo') { const b = curBoss(); return say(`${S.twist ? '' : 'Later today: '}${b.name}. ${b.text}`); }
   if (act === 'slotskip') return finishSlot();
   if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
