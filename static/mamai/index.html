@@ -206,6 +206,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn.choice { display: grid; gap: 2px; justify-items: center; min-width: 0; padding: 12px 10px; }
 .btn.choice small { font-family: var(--f-body); font-weight: 700; font-size: 12px; letter-spacing: 0; opacity: .85; }
 @media (max-width: 760px) { .food { width: 34px; height: 34px; border-radius: 8px; padding: 2px; } .pocket { gap: 4px; padding: 3px; } .trayrow { gap: 6px; } .wt .rg { width: 13px; height: 13px; left: 2px; top: 2px; } .wt .rg .ic { width: 9px; height: 9px; } .choices { grid-template-columns: 1fr; } .pmv .bus { width: min(240px, 70%); } }
+/* a Chief nattering away */
+.talking .art, .rc.talking svg { animation: jabber .16s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes jabber { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .talking .art, .rc.talking svg { animation: none; } }
 /* pig tusk money */
 .tk { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tk svg { width: 1.15em; height: 1.15em; flex: none; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
@@ -2061,6 +2065,66 @@ const sfx = (() => {
   // a wooden knock for each card
   const knock = (freq, at = 0, vol = 0.28) => { tone(freq, 0.14, { type: 'triangle', vol, at }); tone(freq * 2.01, 0.06, { type: 'sine', vol: vol * 0.35, at }); noise(0.025, { vol: 0.12, at, freq: 2600, q: 2 }); };
 
+  // ---- voices: Chiefs mutter in a made-up tongue, each with their own pitch ----
+  // a buzzy pitch through two vowel formants, one syllable at a time; a short hiss or tap before some of them
+  const VOWELS = [[730, 1090], [530, 1840], [290, 2250], [570, 840], [320, 900], [650, 1700]];   // a e i o u ae
+  const hashOf = str => { let h = 7; for (const c of String(str)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  const seeded = seed => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+  let talking = null;                                         // the line being spoken now, so a new click cuts it off
+  function bus(vol) {
+    if (talking) { const old = talking; old.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.03); setTimeout(() => old.disconnect(), 400); }
+    talking = ctx.createGain(); talking.gain.value = vol; talking.connect(master); return talking;
+  }
+  function hiss(out, t, dur, freq, vol) {
+    const n = Math.floor(ctx.sampleRate * dur), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.4;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(out); src.start(t); src.stop(t + dur + 0.02);
+  }
+  function syllable(out, t, f0, len, vowel, bend, form, vol) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(f0, t); o.frequency.linearRampToValueAtTime(f0 * bend, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.018);
+    g.gain.setValueAtTime(vol, t + len * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g);
+    vowel.forEach((fq, k) => { const f = ctx.createBiquadFilter(), a = ctx.createGain(); f.type = 'bandpass'; f.frequency.value = fq * form; f.Q.value = k ? 9 : 6; a.gain.value = k ? 1.6 : 2.4; g.connect(f); f.connect(a); a.connect(out); });
+    o.start(t); o.stop(t + len + 0.02);
+  }
+  // one person talking: `syl` syllables from base pitch f0; ends asking (up), grumbling (down) or with a little laugh
+  function babble(out, at, f0, syl, rnd, { form = 1, vol = 0.5, end = null } = {}) {
+    let t = ctx.currentTime + at;
+    const tail = end || ['ask', 'grumble', 'ha'][Math.floor(rnd() * 3)];
+    for (let i = 0; i < syl; i++) {
+      const last = i === syl - 1, len = last ? 0.2 + rnd() * 0.08 : 0.065 + rnd() * 0.08;
+      if (rnd() < 0.45) { hiss(out, t, 0.03, rnd() < 0.5 ? 4200 : 1700, vol * 0.25); t += 0.025; }
+      const p = f0 * (1 + (rnd() - 0.5) * 0.3) * (1 - i * 0.012);     // pitch drifts down a little over the phrase
+      const bend = last ? (tail === 'ask' ? 1.45 : 0.72) : 0.93 + rnd() * 0.14;
+      syllable(out, t, p, len, VOWELS[Math.floor(rnd() * VOWELS.length)], bend, form, vol);
+      t += len + (rnd() < 0.18 ? 0.09 : 0.012);                          // the odd pause between "words"
+    }
+    if (tail === 'ha') for (let k = 0; k < 3; k++) { hiss(out, t + 0.04 + k * 0.13, 0.04, 1500, vol * 0.3); syllable(out, t + 0.05 + k * 0.13, f0 * 1.3, 0.09, VOWELS[0], 0.85, form, vol * 0.8); }
+    return t - ctx.currentTime;
+  }
+  // a market crowd: a murmuring bed, far-off chatter and one vendor calling out
+  function market(dest, rnd, dur = 2.4) {
+    const out = ctx.createGain(); out.gain.value = 0.55; out.connect(dest);   // sits behind the Chief's voice
+    const t0 = ctx.currentTime, n = Math.floor(ctx.sampleRate * dur), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    let last = 0; for (let i = 0; i < n; i++) { last = last * 0.97 + (Math.random() * 2 - 1) * 0.3; d[i] = last; }   // soft, brown-ish noise
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = buf; f.type = 'bandpass'; f.frequency.value = 520; f.Q.value = 0.7;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.5, t0 + 0.35);
+    for (let k = 1; k < 8; k++) g.gain.linearRampToValueAtTime(0.3 + rnd() * 0.35, t0 + 0.35 + k * 0.22);   // the crowd swells and dips
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(out); src.start(t0); src.stop(t0 + dur + 0.02);
+    const far = ctx.createBiquadFilter(); far.type = 'lowpass'; far.frequency.value = 1400; far.connect(out);
+    for (let k = 0; k < 5; k++) babble(far, 0.1 + rnd() * 1.4, 100 + rnd() * 170, 3 + Math.floor(rnd() * 4), rnd, { form: 0.9 + rnd() * 0.3, vol: 0.13 });
+    // "buai! buai!": a sung two-note call from a vendor across the market
+    const v = 0.9 + rnd() * 0.5;
+    [[0, 1.0, 0.22], [0.3, 0.84, 0.34], [0.8, 1.0, 0.2], [1.06, 0.84, 0.36]].forEach(([at, step, len]) => syllable(out, t0 + 0.45 + at, 230 * v * step, len, at % 0.8 ? VOWELS[1] : VOWELS[4], 0.97, 1.05, 0.2));
+  }
+
   return {
     get on() { return on; },
     unlock: start,
@@ -2107,6 +2171,19 @@ const sfx = (() => {
     },
     // eating kaikai: a couple of soft crunches
     eat() { if (!ready()) return; noise(0.05, { vol: 0.2, freq: 1800, q: 1.2 }); noise(0.05, { vol: 0.18, at: 0.11, freq: 1500, q: 1.2 }); tone(hz(7), 0.18, { type: 'triangle', vol: 0.08, at: 0.2, to: hz(12) }); },
+    // a Chief talks when you tap them. Same Chief, same voice; the words change every time.
+    // words = length of their line (sets how long they go on), crowd = mix in the market around them
+    talk(id, g = 'm', { words = 24, crowd = false, vol = 0.55 } = {}) {
+      if (!ready()) return 0;
+      const vr = seeded(hashOf(id)), rnd = seeded(hashOf(id) ^ (Date.now() & 0xffff));
+      const f0 = g === 'f' ? 185 + vr() * 75 : 92 + vr() * 55, form = (g === 'f' ? 1.14 : 0.96) + vr() * 0.08;
+      const out = bus(vol);
+      if (crowd) market(out, rnd);
+      return babble(out, crowd ? 0.25 : 0, f0, Math.max(4, Math.min(12, Math.round(words / 3.2))), rnd, { form });
+    },
+    // just the market crowd
+    crowd() { if (!ready()) return; market(bus(0.55), seeded(Date.now() & 0xffff)); },
+    hush() { if (talking && ctx) talking.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.03); },
     // a cheeky "ha ha ha" from the vendor
     laugh() {
       if (!ready()) return;
@@ -2178,7 +2255,7 @@ function wantokHTML(id, o = {}) {
   const w = WANTOK[id];
   const r = w.region, on = r && (wantokSets(S)[r] || 0) >= 2;
   const badge = r ? `<span class="rg${on ? ' on' : ''}" title="${esc(REGIONS[r].name)} (${esc(REGIONS[r].en)})">${REGION_ICON(r)}</span>` : '';
-  return `<button class="wt${o.on ? ' on' : ''}${o.pop ? ' pop' : ''}" data-act="pickw" data-id="${id}" style="--tint:${w.tint}" aria-label="${esc(w.name)}${r ? ', ' + esc(REGIONS[r].en) : ''}: ${esc(w.text)}">${chiefArt(w.art, genderOf(S, id), 'art')}<span class="nm">${esc(w.name)}</span>${badge}</button>`;
+  return `<button class="wt${o.on ? ' on' : ''}${o.pop ? ' pop' : ''}${ui.talking === id ? ' talking' : ''}" data-act="pickw" data-id="${id}" style="--tint:${w.tint}" aria-label="${esc(w.name)}${r ? ', ' + esc(REGIONS[r].en) : ''}: ${esc(w.text)}">${chiefArt(w.art, genderOf(S, id), 'art')}<span class="nm">${esc(w.name)}</span>${badge}</button>`;
 }
 
 function shoutOf(st, res) {
@@ -2276,7 +2353,7 @@ function asideHTML() {
 
 function rivalRowHTML() {
   const t = targetOf(R), shown = Math.min(ui.rShown, t), pct = Math.min(100, Math.round(100 * shown / t));
-  const chiefs = R.wantok.map(id => { const w = WANTOK[id]; return `<button class="rc" style="--tint:${w.tint}" data-act="rchief" data-id="${id}" title="Chief ${esc(w.name)}: ${esc(w.text)}" aria-label="${esc(R.name)}'s Chief ${esc(w.name)}">${chiefArt(w.art, genderOf(R, id), '')}</button>`; }).join('');
+  const chiefs = R.wantok.map(id => { const w = WANTOK[id]; return `<button class="rc${ui.talking === id ? ' talking' : ''}" style="--tint:${w.tint}" data-act="rchief" data-id="${id}" title="Chief ${esc(w.name)}: ${esc(w.text)}" aria-label="${esc(R.name)}'s Chief ${esc(w.name)}">${chiefArt(w.art, genderOf(R, id), '')}</button>`; }).join('');
   return `<div class="rivalbox">${chiefs ? `<div class="rchiefs" aria-label="${esc(R.name)}'s Chiefs">${chiefs}</div>` : ''}
     <div class="rivalrow" title="${esc(R.name)} is racing you to the same target" aria-label="${esc(R.name)}: ${shown}"><span class="rf">${chiefArt('rival', R.g, '')}</span><div class="rbar"><i style="width:${pct}%"></i></div><b>${shown}</b></div></div>`;
 }
@@ -2566,6 +2643,16 @@ function render() {
   $('#app').innerHTML = headerHTML() + body;
   $('#layer').innerHTML = overlayHTML() + (ui.toast ? `<div class="toast" role="status">${tuskify(esc(ui.toast))}</div>` : '');
 }
+// tap a Chief and they mutter at you; every third time you hear the whole market around them
+function chiefTalks(who, id) {
+  const w = WANTOK[id]; if (!w || !who) return;
+  ui.talkN = (ui.talkN || 0) + 1;
+  const line = w.shouts ? w.shouts[(ui.shoutN || 0) % w.shouts.length] : w.text;
+  const secs = sfx.talk(id, genderOf(who, id), { words: line.length, crowd: ui.talkN % 3 === 0 });
+  if (!secs || REDUCED) return;
+  ui.talking = id; clearTimeout(chiefTalks.t);
+  chiefTalks.t = setTimeout(() => { if (ui.talking === id) { ui.talking = null; render(); } }, secs * 1000 + 150);
+}
 function say(msg) { ui.toast = msg; render(); clearTimeout(say.t); say.t = setTimeout(() => { ui.toast = ''; render(); }, 1800); }
 
 /* ---- actions ---- */
@@ -2656,9 +2743,9 @@ document.addEventListener('click', e => {
   if (act === 'sort') { S.sort = el.dataset.by; sortHand(S); return render(); }
   if (act === 'play') return doPlay();
   if (act === 'discard') { if (discardSel(S)) { if (S.lastDiscardPay) say(`+$${S.lastDiscardPay} from the discard`); else render(); } return; }
-  if (act === 'pickw') { ui.picked = ui.picked === el.dataset.id ? null : el.dataset.id; ui.shoutN = (ui.shoutN || 0) + 1; return render(); }
+  if (act === 'pickw') { ui.picked = ui.picked === el.dataset.id ? null : el.dataset.id; ui.shoutN = (ui.shoutN || 0) + 1; if (ui.picked) chiefTalks(S, ui.picked); else { sfx.hush(); ui.talking = null; } return render(); }
   if (act === 'sell') { const id = el.dataset.id; S.kina += sellPrice(id); S.wantok = S.wantok.filter(w => w !== id); delete S.gender[id]; ui.picked = null; say(`${WANTOK[id].name} sold for $${sellPrice(id)}`); return; }
-  if (act === 'rchief') { const w = WANTOK[el.dataset.id]; return say(`${R ? R.name + "'s " : ''}Chief ${w.name}: ${w.text}`); }
+  if (act === 'rchief') { const w = WANTOK[el.dataset.id]; chiefTalks(R, el.dataset.id); return say(`${R ? R.name + "'s " : ''}Chief ${w.name}: ${w.text}`); }
   if (act === 'bossinfo') { const b = curBoss(); return say(`${S.twist ? '' : 'Later today: '}${b.name}. ${b.text}`); }
   if (act === 'slotskip') return finishSlot();
   if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
