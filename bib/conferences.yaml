@@ -135,6 +135,38 @@ hidden:
     - "Workshops & Tutorials (W&T)"
 
 conferences:
+  aiware-2027:
+    source: researchr
+    name: "AIware 2027"
+    url: "https://conf.researchr.org/home/aiware-2027"
+    venue: ""
+    fetched: "2026-12-10"
+    deadlines:
+      - date: "2027-02-26"
+        track: "Main Track"
+        label: "Submission deadline"
+        raw: "Fri 26 Feb 2027"
+        tz: "AoE (UTC-12h)"
+        url: "https://2027.aiwareconf.org/track/aiware-2027-papers"
+      - date: "2027-04-09"
+        track: "Main Track"
+        label: "Author response period"
+        raw: "Fri 2 - Fri 9 Apr 2027"
+        tz: "AoE (UTC-12h)"
+        url: "https://2027.aiwareconf.org/track/aiware-2027-papers"
+      - date: "2027-04-16"
+        track: "Main Track"
+        label: "Author notification"
+        raw: "Fri 16 Apr 2027"
+        tz: "AoE (UTC-12h)"
+        url: "https://2027.aiwareconf.org/track/aiware-2027-papers"
+      - date: "2027-05-14"
+        track: "Main Track"
+        label: "Camera-ready"
+        raw: "Fri 14 May 2027"
+        tz: "AoE (UTC-12h)"
+        url: "https://2027.aiwareconf.org/track/aiware-2027-papers"
+
   apsec-2026:
     source: researchr
     name: "APSEC 2026"
@@ -574,10 +606,10 @@ conferences:
     venue: "Information and Software Technology"
     fetched: ""
     deadlines:
-      - date: "2026-12-13"
+      - date: "2027-01-13"
         track: "Special Issue"
         label: "Manuscript submission"
-        raw: "2026-12-13"
+        raw: "13 January 2027"
         tz: ""
         url: "https://www.sciencedirect.com/special-issue/336952/evaluation-of-qualitative-aspects-of-intelligent-software-assistants"
 

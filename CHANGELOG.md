@@ -15,8 +15,15 @@ input, not to a page.
 
 Branch `feature/papers-2025-2026`. 20 commits.
 
+### Changed
+
+- **Intelligent software assistants special issue.** Update the manuscript submission deadline
+  to 13 January 2027.
+
 ### Added
 
+- **AIware 2027 deadlines.** Track the main-track submission, author response,
+  notification and camera-ready dates on the deadline board, refreshed from researchr.
 - **Rotating post images.** The top banner and the card thumbnails of every post now
   take a different picture each day from the folder `assets/rotate/`, chosen at build time
   (Japan time) with a per-post offset (its rank among the posts), so posts differ from each other but a post's banner and
