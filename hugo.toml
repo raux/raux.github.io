@@ -72,6 +72,11 @@ hasCJKLanguage = true
             weight = 5
             pre = "<i class='fa fa-calendar'></i>"
         [[languages.ja.menus.main]]
+            name = "Reels"
+            url = "/reels/"
+            weight = 5
+            pre = "<i class='fa fa-youtube-play'></i>"
+        [[languages.ja.menus.main]]
             name = "タグ"
             url = "/ja/tags/"
             weight = 5
@@ -226,6 +231,11 @@ hasCJKLanguage = true
         url = "/deadlines/"
         weight = 5
         pre = "<i class='fa fa-calendar'></i>"
+    [[menus.main]]
+        name = "Reels"
+        url = "/reels/"
+        weight = 5
+        pre = "<i class='fa fa-youtube-play'></i>"
     [[menus.main]]
         name = "Tags"
         url = "/tags"

@@ -1,0 +1,61 @@
+{{ define "main" }}
+<main class="reels-page">
+  <header class="reels-header">
+    <p class="reels-eyebrow">WATCH &amp; EXPLORE</p>
+    <h1>Reels</h1>
+    <p>Short videos, ideas, and stories.</p>
+  </header>
+  {{ $reels := slice }}
+  {{ range .Site.Data.reels }}
+    {{ if and .title (findRE `^[A-Za-z0-9_-]{11}$` (printf "%v" .id)) }}
+      {{ $reels = $reels | append . }}
+    {{ end }}
+  {{ end }}
+  {{ if $reels }}
+  <div class="reels-controls" aria-label="Carousel controls">
+    <button type="button" data-reels-scroll="-1" aria-label="Scroll reels left">&#8592;</button>
+    <button type="button" data-reels-scroll="1" aria-label="Scroll reels right">&#8594;</button>
+  </div>
+  <div class="reels-carousel" id="reels-carousel" tabindex="0" aria-label="Reels; scroll horizontally to see more">
+    {{ range $reels }}
+    <article class="reel-card">
+      <div class="reel-player">
+        <button type="button" class="reel-play" data-video-id="{{ .id }}" data-video-title="{{ .title }}" aria-label="Play {{ .title }} on YouTube">
+          <span class="reel-play-icon" aria-hidden="true">&#9654;</span>
+          <span>Play reel</span>
+        </button>
+      </div>
+      <h2>{{ .title }}</h2>
+      {{ with .description }}<p>{{ . }}</p>{{ end }}
+      {{ with .date }}<p class="reel-date">{{ . }}</p>{{ end }}
+      <a href="https://www.youtube.com/watch?v={{ .id }}" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">&#8599;</span></a>
+    </article>
+    {{ end }}
+  </div>
+  <script>
+    (function () {
+      var carousel = document.getElementById('reels-carousel');
+      document.querySelectorAll('[data-reels-scroll]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          carousel.scrollBy({left: Number(button.dataset.reelsScroll) * carousel.clientWidth * 0.8, behavior: reducedMotion ? 'auto' : 'smooth'});
+        });
+      });
+      carousel.addEventListener('click', function (event) {
+        var button = event.target.closest('.reel-play');
+        if (!button) return;
+        var frame = document.createElement('iframe');
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(button.dataset.videoId) + '?autoplay=1';
+        frame.title = button.dataset.videoTitle;
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.allowFullscreen = true;
+        button.replaceWith(frame);
+        frame.focus();
+      });
+    }());
+  </script>
+  {{ else }}
+  <div class="reels-empty"><p>Reels are coming soon. Check back for short videos and updates.</p></div>
+  {{ end }}
+</main>
+{{ end }}
