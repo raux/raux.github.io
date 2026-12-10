@@ -1,13 +1,13 @@
 pinned: true
 spotlight:
-  - "Going Viral: Case Studies on the Impact of Protestware"
-  - "A Longitudinal Analysis of Good First Issue Practices and Newcomer Pull Requests in Popular OSS Projects"
-  - "On Updating Library Dependencies in OSS Projects"
-  - "Contributing Back to the Ecosystem: A User Survey of NPM Developers"
-  - "Maintenance Signals in AI-Assisted GitHub Repositories: Evidence from GenAI Adopters"
-  - "Security by Documentation? Characterizing GitHub SECURITY.md Policy and Their Adoption in Python Libraries"
-  - "How Natural Language Proficiency Shapes GenAI Code for Software Engineering Tasks"
-  - "What About Our Bug? A Study on the Responsiveness of NPM Package Maintainers"
+  - "What Do Practitioners Ask About Code Clone? A Preliminary Investigation of Stack Overflow"
+  - "Interacting with AI Reasoning Models: Harnessing \"Thoughts\" for AI-Driven Software Engineering"
+  - "Search-Based Software Library Recommendation Using Multi-Objective Optimization"
+  - "An Empirical Study of Security-Policy Related Issues in Open Source Projects"
+  - "Code-Based Vulnerability Detection in Node.js Applications: How Far Are We?"
+  - "Modeling Library Dependencies and Updates in Large Software Repository Universes"
+  - "Understanding the Role of Images on Stack Overflow"
+  - "Reusing My Own Code: Preliminary Results for Competitive Coding in Jupyter Notebooks"
 # Human-owned curation for the research deck.  Nothing here is ever overwritten.
 #
 # Facts (title, year, venue, url) come from data/*.bib.

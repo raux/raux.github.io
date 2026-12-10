@@ -1,7 +1,7 @@
 # GENERATED FILE — do not edit by hand.
 # Regenerate with:  python scripts/deadlines.py build
 #
-# Last generated 2026-12-10 · 115 dates across 11 conferences
+# Last generated 2026-12-10 · 155 dates across 11 conferences
 
 conferences:
   aiware-2027:
@@ -271,6 +271,13 @@ dates:
     kind: submission
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/icse-2027/Formalise-2027-artifact-track"
+  - date: "2026-11-12"
+    conf: icse-2027
+    track: "FormaliSE Artifact Track"
+    label: "Artifact Updates (Grace Period)"
+    kind: event
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icse-2027/Formalise-2027-artifact-track"
   - date: "2026-11-13"
     conf: icse-2027
     track: "Q-SE"
@@ -280,11 +287,18 @@ dates:
     url: "https://conf.researchr.org/home/icse-2027/q-se-2027"
   - date: "2026-11-13"
     conf: icse-2027
-    track: "SE4ALL"
-    label: "Paper Submission Deadline"
+    track: "RAISE"
+    label: "Abstract submission"
     kind: submission
     tz: "AoE (UTC-12h)"
-    url: "https://conf.researchr.org/home/icse-2027/se4all-2027"
+    url: "https://conf.researchr.org/home/icse-2027/raise-2027"
+  - date: "2026-11-13"
+    conf: icse-2027
+    track: "WSESE"
+    label: "Submission of papers"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/wsese-2027"
   - date: "2026-11-17"
     conf: icse-2027
     track: "Research Track"
@@ -292,6 +306,13 @@ dates:
     kind: submission
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/icse-2027/icse-2027-research-track"
+  - date: "2026-11-17"
+    conf: icse-2027
+    track: "TrustedSoftwAIr"
+    label: "Extended Paper Submission Deadline"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/trustedsoftwair-2027"
   - date: "2026-11-19"
     conf: icpc-2027
     track: "Early Research Achievements (ERA)"
@@ -299,6 +320,27 @@ dates:
     kind: submission
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/icpc-2027/icpc-2027-early-research-achievements--era-"
+  - date: "2026-11-20"
+    conf: icse-2027
+    track: "EnCyCriS"
+    label: "Paper submission"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/encycris-2027"
+  - date: "2026-11-20"
+    conf: icse-2027
+    track: "RAISE"
+    label: "Paper Submission"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/raise-2027"
+  - date: "2026-11-20"
+    conf: icse-2027
+    track: "SE4ALL"
+    label: "SE4ALL Paper Submission Deadline"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/se4all-2027"
   - date: "2026-11-23"
     conf: icse-2027
     track: "MSR Awards"
@@ -327,13 +369,6 @@ dates:
     kind: submission
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/icpc-2027/icpc-2027-early-research-achievements--era-"
-  - date: "2026-11-27"
-    conf: icse-2027
-    track: "WSESE"
-    label: "Submission of papers"
-    kind: submission
-    tz: "AoE (UTC-12h)"
-    url: "https://conf.researchr.org/home/icse-2027/wsese-2027"
   - date: "2026-12-01"
     conf: icse-2027
     track: "SEAMS Artifact Track"
@@ -355,6 +390,20 @@ dates:
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://2027.msrconf.org/track/msr-2027-technical-papers"
+  - date: "2026-12-04"
+    conf: icse-2027
+    track: "MOBILESoft Research Track"
+    label: "Paper submission deadline (full and short papers)"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icse-2027/mobilesoft-2027-research-track"
+  - date: "2026-12-06"
+    conf: icse-2027
+    track: "EnCyCriS"
+    label: "Paper Acceptance Notification"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/encycris-2027"
   - date: "2026-12-07"
     conf: icse-2027
     track: "SEAMS Artifact Track"
@@ -376,6 +425,13 @@ dates:
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/saner-2027/saner-2027-early-research-achievement-era--track"
+  - date: "2026-12-08"
+    conf: saner-2027
+    track: "Journal First Track"
+    label: "Paper submission deadline"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/saner-2027/saner-2027-journal-first-track"
   - date: "2026-12-11"
     conf: icse-2027
     track: "Q-SE"
@@ -383,6 +439,20 @@ dates:
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/home/icse-2027/q-se-2027"
+  - date: "2026-12-11"
+    conf: icse-2027
+    track: "RAISE"
+    label: "Paper Notification"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/raise-2027"
+  - date: "2026-12-11"
+    conf: icse-2027
+    track: "SE4ALL"
+    label: "Author notification"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/se4all-2027"
   - date: "2026-12-11"
     conf: icse-2027
     track: "WSESE"
@@ -418,6 +488,27 @@ dates:
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/icse-2027/icse-2027-research-track"
+  - date: "2026-12-18"
+    conf: saner-2027
+    track: "Doctoral Symposium Track"
+    label: "Paper submission deadline"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/saner-2027/saner-2027-doctoral-symposium-track"
+  - date: "2026-12-22"
+    conf: saner-2027
+    track: "Journal First Track"
+    label: "Notifications"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/saner-2027/saner-2027-journal-first-track"
+  - date: "2027-01-08"
+    conf: icse-2027
+    track: "MOBILESoft Research Track"
+    label: "Notification of acceptance"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icse-2027/mobilesoft-2027-research-track"
   - date: "2027-01-08"
     conf: msr-2027
     track: "Technical Papers"
@@ -439,6 +530,13 @@ dates:
     kind: camera
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/saner-2027/saner-2027-early-research-achievement-era--track"
+  - date: "2027-01-08"
+    conf: saner-2027
+    track: "Journal First Track"
+    label: "Author registration deadline"
+    kind: other
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/saner-2027/saner-2027-journal-first-track"
   - date: "2027-01-08"
     conf: saner-2027
     track: "Research Track"
@@ -516,6 +614,13 @@ dates:
     kind: submission
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/icse-2027/seams-2027-journal-first-track"
+  - date: "2027-01-18"
+    conf: saner-2027
+    track: "Doctoral Symposium Track"
+    label: "Author notifications"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/saner-2027/saner-2027-doctoral-symposium-track"
   - date: "2027-01-20"
     conf: icse-2027
     track: "New Ideas and Emerging Results (NIER)"
@@ -602,6 +707,13 @@ dates:
     url: "https://conf.researchr.org/track/fse-2027/fse-2027-software-engineering-education"
   - date: "2027-01-29"
     conf: icse-2027
+    track: "EnCyCriS"
+    label: "Camera-ready papers"
+    kind: camera
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/encycris-2027"
+  - date: "2027-01-29"
+    conf: icse-2027
     track: "FormaliSE Artifact Track"
     label: "Camera-ready Submission"
     kind: camera
@@ -609,11 +721,32 @@ dates:
     url: "https://conf.researchr.org/track/icse-2027/Formalise-2027-artifact-track"
   - date: "2027-01-29"
     conf: icse-2027
+    track: "MOBILESoft Research Track"
+    label: "Camera-ready deadline"
+    kind: camera
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icse-2027/mobilesoft-2027-research-track"
+  - date: "2027-01-29"
+    conf: icse-2027
     track: "Q-SE"
     label: "Camera Ready Deadline"
     kind: camera
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/home/icse-2027/q-se-2027"
+  - date: "2027-01-29"
+    conf: icse-2027
+    track: "RAISE"
+    label: "Camera Ready"
+    kind: camera
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/raise-2027"
+  - date: "2027-01-29"
+    conf: icse-2027
+    track: "SE4ALL"
+    label: "Camera ready deadline"
+    kind: camera
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/se4all-2027"
   - date: "2027-01-29"
     conf: icse-2027
     track: "SEAMS Artifact Track"
@@ -635,6 +768,34 @@ dates:
     kind: camera
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/home/icse-2027/wsese-2027"
+  - date: "2027-01-29"
+    conf: saner-2027
+    track: "Doctoral Symposium Track"
+    label: "Camera-ready"
+    kind: camera
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/saner-2027/saner-2027-doctoral-symposium-track"
+  - date: "2027-01-30"
+    conf: icsme-2027
+    track: "Workshop and Panel"
+    label: "Workshop proposal submission"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-workshop-and-panel"
+  - date: "2027-02-12"
+    conf: fse-2027
+    track: "Ideas, Visions and Reflections"
+    label: "Submission deadline"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/fse-2027/fse-2027-ideas-visions-and-reflections"
+  - date: "2027-02-19"
+    conf: icsme-2027
+    track: "Research Papers Track"
+    label: "Abstract Submission"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-papers"
   - date: "2027-02-22"
     conf: ease-2027
     track: "Industry Papers"
@@ -642,6 +803,13 @@ dates:
     kind: submission
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/ease-2027/ease-2027-industry-papers"
+  - date: "2027-02-22"
+    conf: ease-2027
+    track: "Reproducibility and Negative Results"
+    label: "Abstract Submission deadline"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/ease-2027/ease-2027-reproducibility-and-negative-results"
   - date: "2027-02-22"
     conf: ease-2027
     track: "Short Papers and Emerging Results"
@@ -663,6 +831,13 @@ dates:
     kind: submission
     tz: "AoE (UTC-12h)"
     url: "https://2027.aiwareconf.org/track/aiware-2027-papers"
+  - date: "2027-02-26"
+    conf: icsme-2027
+    track: "Research Papers Track"
+    label: "Paper Submission"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-papers"
   - date: "2027-03-01"
     conf: ease-2027
     track: "Industry Papers"
@@ -670,6 +845,13 @@ dates:
     kind: submission
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/ease-2027/ease-2027-industry-papers"
+  - date: "2027-03-01"
+    conf: ease-2027
+    track: "Reproducibility and Negative Results"
+    label: "Full paper Submission Deadline"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/ease-2027/ease-2027-reproducibility-and-negative-results"
   - date: "2027-03-01"
     conf: ease-2027
     track: "Short Papers and Emerging Results"
@@ -698,13 +880,6 @@ dates:
     kind: submission
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/fse-2027/fse-2027-papers"
-  - date: "2027-03-05"
-    conf: icsme-2027
-    track: "Research Papers Track"
-    label: "Paper Submission"
-    kind: submission
-    tz: "AoE (UTC-12h)"
-    url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-papers"
   - date: "2027-03-12"
     conf: ease-2027
     track: "Research Papers"
@@ -712,6 +887,27 @@ dates:
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/ease-2027/ease-2027-papers"
+  - date: "2027-03-12"
+    conf: fse-2027
+    track: "Ideas, Visions and Reflections"
+    label: "Author notification"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/fse-2027/fse-2027-ideas-visions-and-reflections"
+  - date: "2027-03-15"
+    conf: ease-2027
+    track: "AI Models / Data"
+    label: "Submission deadline"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/ease-2027/ease-2027-ai-models---data"
+  - date: "2027-03-15"
+    conf: icsme-2027
+    track: "Workshop and Panel"
+    label: "Notification of results"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-workshop-and-panel"
   - date: "2027-03-16"
     conf: ease-2027
     track: "Posters and Vision"
@@ -757,7 +953,7 @@ dates:
   - date: "2027-04-05"
     conf: ease-2027
     track: "Short Papers and Emerging Results"
-    label: "Submission Notification"
+    label: "Notification"
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/ease-2027/ease-2027-short-papers-and-emerging-results"
@@ -775,6 +971,20 @@ dates:
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/ease-2027/ease-2027-industry-papers"
+  - date: "2027-04-12"
+    conf: ease-2027
+    track: "Reproducibility and Negative Results"
+    label: "Notification"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/ease-2027/ease-2027-reproducibility-and-negative-results"
+  - date: "2027-04-12"
+    conf: fse-2027
+    track: "Ideas, Visions and Reflections"
+    label: "Camera-ready deadline"
+    kind: camera
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/fse-2027/fse-2027-ideas-visions-and-reflections"
   - date: "2027-04-16"
     conf: aiware-2027
     track: "Main Track"
@@ -782,6 +992,13 @@ dates:
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://2027.aiwareconf.org/track/aiware-2027-papers"
+  - date: "2027-04-16"
+    conf: ease-2027
+    track: "AI Models / Data"
+    label: "Notification"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/ease-2027/ease-2027-ai-models---data"
   - date: "2027-04-16"
     conf: fse-2027
     track: "Software Engineering Education"
@@ -792,10 +1009,31 @@ dates:
   - date: "2027-04-19"
     conf: ease-2027
     track: "Short Papers and Emerging Results"
-    label: "Camera Ready Deadline"
+    label: "Camera-ready Deadline"
     kind: camera
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/ease-2027/ease-2027-short-papers-and-emerging-results"
+  - date: "2027-04-25"
+    conf: icse-2027
+    track: "EnCyCriS"
+    label: "Workshop date"
+    kind: other
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/encycris-2027"
+  - date: "2027-04-25"
+    conf: icse-2027
+    track: "Q-SE"
+    label: "Workshop date"
+    kind: other
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/q-se-2027"
+  - date: "2027-04-25"
+    conf: icse-2027
+    track: "RAISE"
+    label: "Tentative Workshop Date"
+    kind: other
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/raise-2027"
   - date: "2027-04-26"
     conf: icse-2027
     track: "WSESE"
@@ -803,34 +1041,48 @@ dates:
     kind: other
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/home/icse-2027/wsese-2027"
-  - date: "2027-04-28"
-    conf: ease-2027
-    track: "Posters and Vision"
-    label: "Notification Deadline"
-    kind: notification
-    tz: "AoE (UTC-12h)"
-    url: "https://conf.researchr.org/track/ease-2027/ease-2027-posters-and-vision"
-  - date: "2027-05-02"
+  - date: "2027-04-26"
     conf: icsme-2027
     track: "Research Papers Track"
     label: "Early Decisions Notification"
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-papers"
-  - date: "2027-05-05"
+  - date: "2027-04-28"
     conf: ease-2027
     track: "Posters and Vision"
-    label: "Camera ready"
-    kind: camera
+    label: "Notification"
+    kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/ease-2027/ease-2027-posters-and-vision"
-  - date: "2027-05-07"
+  - date: "2027-04-30"
+    conf: ease-2027
+    track: "AI Models / Data"
+    label: "Camera-ready"
+    kind: camera
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/ease-2027/ease-2027-ai-models---data"
+  - date: "2027-04-30"
     conf: icsme-2027
     track: "Research Papers Track"
     label: "Author Response Period"
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-papers"
+  - date: "2027-05-01"
+    conf: icse-2027
+    track: "SE4ALL"
+    label: "SE4All 2027 workshop day, Dublin"
+    kind: event
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/se4all-2027"
+  - date: "2027-05-05"
+    conf: ease-2027
+    track: "Posters and Vision"
+    label: "Camera-ready Deadline"
+    kind: camera
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/ease-2027/ease-2027-posters-and-vision"
   - date: "2027-05-14"
     conf: aiware-2027
     track: "Main Track"
@@ -838,13 +1090,34 @@ dates:
     kind: camera
     tz: "AoE (UTC-12h)"
     url: "https://2027.aiwareconf.org/track/aiware-2027-papers"
-  - date: "2027-05-28"
+  - date: "2027-05-25"
     conf: icsme-2027
     track: "Research Papers Track"
     label: "Final Notification"
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-papers"
+  - date: "2027-06-04"
+    conf: icsme-2027
+    track: "Posters"
+    label: "Poster Submission"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-posters"
+  - date: "2027-06-11"
+    conf: icsme-2027
+    track: "Student Volunteer"
+    label: "Application Deadline"
+    kind: other
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-student-volunteer"
+  - date: "2027-06-21"
+    conf: icsme-2027
+    track: "Student Volunteer"
+    label: "Notification"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-student-volunteer"
   - date: "2027-06-25"
     conf: icsme-2027
     track: "Research Papers Track"
@@ -852,6 +1125,13 @@ dates:
     kind: camera
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-papers"
+  - date: "2027-07-02"
+    conf: icsme-2027
+    track: "Posters"
+    label: "Notification"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/icsme-2027/icsme-2027-posters"
   - date: "2027-07-16"
     conf: fse-2027
     track: "Journal-First Paper"
