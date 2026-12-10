@@ -1,9 +1,14 @@
 # GENERATED FILE — do not edit by hand.
 # Regenerate with:  python scripts/deadlines.py build
 #
-# Last generated 2026-11-16 · 151 dates across 10 conferences
+# Last generated 2026-12-10 · 155 dates across 11 conferences
 
 conferences:
+  aiware-2027:
+    source: researchr
+    name: "AIware 2027"
+    url: "https://conf.researchr.org/home/aiware-2027"
+    venue: ""
   apsec-2026:
     source: researchr
     name: "APSEC 2026"
@@ -455,13 +460,6 @@ dates:
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/home/icse-2027/wsese-2027"
-  - date: "2026-12-13"
-    conf: si-intelligent-software-assistants
-    track: "Special Issue"
-    label: "Manuscript submission"
-    kind: submission
-    tz: ""
-    url: "https://www.sciencedirect.com/special-issue/336952/evaluation-of-qualitative-aspects-of-intelligent-software-assistants"
   - date: "2026-12-18"
     conf: chase-2027
     track: "Research Track"
@@ -560,6 +558,13 @@ dates:
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/icse-2027/Formalise-2027-artifact-track"
+  - date: "2027-01-13"
+    conf: si-intelligent-software-assistants
+    track: "Special Issue"
+    label: "Manuscript submission"
+    kind: submission
+    tz: ""
+    url: "https://www.sciencedirect.com/special-issue/336952/evaluation-of-qualitative-aspects-of-intelligent-software-assistants"
   - date: "2027-01-14"
     conf: icpc-2027
     track: "Early Research Achievements (ERA)"
@@ -820,6 +825,13 @@ dates:
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/fse-2027/fse-2027-journal-first"
   - date: "2027-02-26"
+    conf: aiware-2027
+    track: "Main Track"
+    label: "Submission deadline"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://2027.aiwareconf.org/track/aiware-2027-papers"
+  - date: "2027-02-26"
     conf: icsme-2027
     track: "Research Papers Track"
     label: "Paper Submission"
@@ -945,6 +957,13 @@ dates:
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/ease-2027/ease-2027-short-papers-and-emerging-results"
+  - date: "2027-04-09"
+    conf: aiware-2027
+    track: "Main Track"
+    label: "Author response period"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://2027.aiwareconf.org/track/aiware-2027-papers"
   - date: "2027-04-12"
     conf: ease-2027
     track: "Industry Papers"
@@ -966,6 +985,13 @@ dates:
     kind: camera
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/fse-2027/fse-2027-ideas-visions-and-reflections"
+  - date: "2027-04-16"
+    conf: aiware-2027
+    track: "Main Track"
+    label: "Author notification"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://2027.aiwareconf.org/track/aiware-2027-papers"
   - date: "2027-04-16"
     conf: ease-2027
     track: "AI Models / Data"
@@ -1057,6 +1083,13 @@ dates:
     kind: camera
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/ease-2027/ease-2027-posters-and-vision"
+  - date: "2027-05-14"
+    conf: aiware-2027
+    track: "Main Track"
+    label: "Camera-ready"
+    kind: camera
+    tz: "AoE (UTC-12h)"
+    url: "https://2027.aiwareconf.org/track/aiware-2027-papers"
   - date: "2027-05-25"
     conf: icsme-2027
     track: "Research Papers Track"
