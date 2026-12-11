@@ -130,10 +130,12 @@
   --s-hanta: #c4152a;
   --s-pik: #1c1613;
   --s-gaden: #1c1613;
-  --f-display: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', sans-serif;
-  --f-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
-  --f-num: 'DM Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --f-big: 'Lilita One', 'Arial Rounded MT Bold', 'Arial Black', sans-serif;   /* chunky numbers for scores and targets */
+  --cjk: 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'BIZ UDPGothic', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC';
+  --f-display: 'Lilita One', 'Arial Rounded MT Bold', 'Trebuchet MS', var(--cjk), sans-serif;
+  --f-body: 'Nunito', 'Segoe UI', system-ui, var(--cjk), sans-serif;
+  --f-num: 'DM Mono', ui-monospace, 'SF Mono', Menlo, var(--cjk), monospace;
+  --f-big: 'Lilita One', 'Arial Rounded MT Bold', 'Arial Black', var(--cjk), sans-serif;
+  --gold-text: var(--gold); --pink-text: #ff8a97; --teal-text: #8fd8e0;   /* chunky numbers for scores and targets */
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -162,7 +164,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .brand { font-family: var(--f-display); font-size: 28px; letter-spacing: .04em; line-height: 1; margin-right: auto; display: flex; flex-direction: column; gap: 5px; }
 .brand i { display: block; height: 5px; border-radius: 3px; background: linear-gradient(90deg, var(--red) 0 34%, #000 34% 66%, var(--gold) 66%); box-shadow: 0 0 0 1px var(--line); }
 .chip { font-family: var(--f-num); font-size: 13px; padding: 6px 10px; border-radius: 999px; background: var(--ground-2); border: 1px solid var(--line); white-space: nowrap; }
-.chip b { color: var(--gold); font-family: var(--f-big); font-weight: 400; font-size: 15px; }
+.chip b { color: var(--gold-text); font-family: var(--f-big); font-weight: 400; font-size: 15px; }
 .ghost { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .ghost:hover { color: var(--ink); border-color: var(--muted); }
 
@@ -201,7 +203,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rf svg { width: 100%; height: 100%; display: block; }
 .rivalbox { display: grid; gap: 5px; }
 .rchiefs { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-.rchiefs .rl { font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #8fd8e0; opacity: .8; margin-right: 2px; }
+.rchiefs .rl { font-size: 10.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--teal-text); opacity: .8; margin-right: 2px; }
 .rchiefs .rnone { font-size: 11px; color: var(--muted); }
 @media (min-width: 761px) { .rchiefs .rl { flex-basis: 100%; } }
 /* shorter desktop screens: drop the market's one-line description so the side panel fits */
@@ -209,11 +211,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rc { width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 2px solid #1e6b74; background: var(--tint, #555); overflow: hidden; }
 .rc svg { width: 100%; height: 100%; display: block; }
 .rc:hover { border-color: #8fd8e0; }
-.rivalrow { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; color: #8fd8e0; }
+.rivalrow { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; color: var(--teal-text); }
 .rivalrow .rn { white-space: nowrap; }
 .rivalrow .rbar { flex: 1 1 auto; height: 9px; border-radius: 6px; background: var(--ground); border: 1px solid var(--line); overflow: hidden; min-width: 30px; }
 .rivalrow .rbar i { display: block; height: 100%; background: linear-gradient(90deg, #1e6b74, #8fd8e0); transition: width .6s ease; }
-.rivalrow b { font-family: var(--f-big); font-weight: 400; font-size: 15px; color: #8fd8e0; min-width: 34px; text-align: right; }
+.rivalrow b { font-family: var(--f-big); font-weight: 400; font-size: 15px; color: var(--teal-text); min-width: 34px; text-align: right; }
 .turnb { position: absolute; left: 50%; top: 2px; transform: translate(-50%, -50%) translateY(4px); z-index: 260; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
   display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px; font-family: var(--f-display); font-size: 14px; letter-spacing: .03em; white-space: nowrap; }
 .turnb.on { opacity: 1; transform: translate(-50%, -50%); }
@@ -224,13 +226,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 14px; background: rgba(12,30,33,.95); border: 2px solid #1e6b74; color: var(--ink); font-size: 15px; white-space: nowrap; box-shadow: 0 10px 24px -8px rgba(0,0,0,.8); }
 .rtally.on { opacity: 1; transform: translate(-50%, 0); }
 .rtally .rf { width: 34px; height: 34px; }
-.rtally b { color: #8fd8e0; }
-.rtally .rs { font-family: var(--f-big); font-size: 28px; color: #8fd8e0; text-shadow: 0 2px 0 rgba(0,0,0,.5); }
+.rtally b { color: var(--teal-text); }
+.rtally .rs { font-family: var(--f-big); font-size: 28px; color: var(--teal-text); text-shadow: 0 2px 0 rgba(0,0,0,.5); }
 .bc.rival { pointer-events: none; }
 .bc.rival .card { box-shadow: 0 0 0 2px #1e6b74, 0 10px 14px -8px rgba(0,0,0,.75); }
 .rivalnote { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); background: rgba(30,107,116,.15); border: 1px solid rgba(30,107,116,.6); border-radius: 12px; padding: 8px 10px; }
 .rivalnote .rf { width: 34px; height: 34px; }
-.rivalnote b { color: #8fd8e0; }
+.rivalnote b { color: var(--teal-text); }
 .rivalpick { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; font-weight: 800; font-size: 14px; }
 .rivalpick button { background: var(--ground-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-weight: 800; font-size: 13px; color: var(--muted); }
 .rivalpick button.on { background: #1e6b74; border-color: #8fd8e0; color: #fff; }
@@ -325,7 +327,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .boss.empty::before { opacity: .6; }
 .boss.empty::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20,16,14,.85) 0, rgba(20,16,14,.35) 45%, rgba(20,16,14,0)); }
 .boss.empty .bn { flex: none; color: var(--ink); text-shadow: 0 1px 2px rgba(0,0,0,.8); }
-.boss.empty .stg { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(20,16,14,.75); color: var(--gold); }
+.boss.empty .stg { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(20,16,14,.75); color: var(--gold-text); }
 .boss.empty .stg .ic { width: 22px; height: 22px; }
 @media (min-width: 761px) { #aside .boss.empty .stg { width: 44px; height: 44px; } #aside .boss.empty .stg .ic { width: 26px; height: 26px; } }
 @media (max-width: 760px) { #aside .boss.empty .stg { width: 32px; height: 32px; } #aside .boss.empty .stg .ic { width: 20px; height: 20px; } }
@@ -359,7 +361,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .zone { cursor: default; }
 .zone.ready { cursor: pointer; border-color: rgba(252,209,22,.75); background: rgba(252,209,22,.07); }
 #zgo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
-  background: rgba(252,209,22,.14); color: var(--gold); opacity: 0; transition: opacity .2s; pointer-events: none; }
+  background: rgba(252,209,22,.14); color: var(--gold-text); opacity: 0; transition: opacity .2s; pointer-events: none; }
 #zgo .ic { width: 30px; height: 30px; margin-left: 4px; }
 #zgo .fi { width: 34px; height: 34px; }
 .zone.ready #zgo { opacity: 1; animation: zgo 1.6s ease-in-out infinite; }
@@ -370,18 +372,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* the discard pile always looks like a place to drop cards: an outlined spot with the discard icon */
 #discpile.empty { opacity: 1; }
 #discpile.empty i:nth-child(1) { transform: none; filter: none; background: rgba(0,0,0,.22); border: 2px dashed rgba(252,209,22,.45); box-shadow: none; }
-#discpile .dxi { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46%; height: auto; aspect-ratio: 1; color: var(--gold); opacity: .8; z-index: 2;
+#discpile .dxi { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46%; height: auto; aspect-ratio: 1; color: var(--gold-text); opacity: .8; z-index: 2;
   filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); pointer-events: none; }
 #discpile:not(.empty) .dxi { color: #fff; opacity: .9; }
 #discpile.ready i, #discpile.aim i { border-color: var(--gold); }
 #discpile.ready i:last-of-type, #discpile.aim i:last-of-type, #discpile.empty.ready i:nth-child(1), #discpile.empty.aim i:nth-child(1) { box-shadow: 0 0 0 3px var(--gold), 0 0 18px rgba(252,209,22,.6); }
-#discpile.ready .dxi, #discpile.aim .dxi { opacity: 1; color: var(--gold); }
+#discpile.ready .dxi, #discpile.aim .dxi { opacity: 1; color: var(--gold-text); }
 #discpile.ready { animation: pileready 1.6s ease-in-out infinite; }
 #discpile.aim { animation: none; }
 @keyframes pileready { 0%, 100% { filter: none; } 50% { filter: brightness(1.25); } }
 #discpile.none { opacity: .4; }
 .pile b { display: inline-flex; align-items: center; gap: 2px; }
-.pile b .ic { width: 14px; height: 14px; color: var(--gold); }
+.pile b .ic { width: 14px; height: 14px; color: var(--gold-text); }
 .pile .sorti { position: absolute; right: -8px; top: -8px; display: inline-flex; align-items: center; padding: 3px 4px; border-radius: 999px; background: var(--ground-2); border: 1px solid var(--muted); color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.5); }
 .pile .sorti .ic { width: 14px; height: 14px; }
 #discpile:focus-visible i:nth-child(3), #deckpile:focus-visible i:nth-child(3) { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--gold); }
@@ -430,7 +432,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* pig tusk money */
 .tk { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tk svg { width: 1.15em; height: 1.15em; flex: none; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
-.chip.money { display: inline-flex; align-items: center; font-family: var(--f-big); font-size: 16px; color: var(--gold); padding-block: 3px; }
+.chip.money { display: inline-flex; align-items: center; font-family: var(--f-big); font-size: 16px; color: var(--gold-text); padding-block: 3px; }
 .chip.money .tk svg { width: 22px; height: 22px; }
 .tkb { display: inline-flex; margin-right: 3px; }
 .tkb svg { width: 28px; height: 28px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.5)); }
@@ -443,7 +445,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ghost.icon[aria-pressed="false"] { color: var(--muted); }
 .stat { display: grid; justify-items: center; gap: 1px; }
 .stat .ic { width: 20px; height: 20px; opacity: .85; }
-.stat.hands .ic { color: #ff8a97; } .stat.disc .ic { color: var(--gold); } .stat.deck .ic { color: var(--muted); }
+.stat.hands .ic { color: var(--pink-text); } .stat.disc .ic { color: var(--gold-text); } .stat.deck .ic { color: var(--muted); }
 .target .big .goal { display: inline-flex; align-items: center; gap: 4px; }
 .target .big .goal .tg { width: 22px; height: 22px; }
 .readout.quiet { min-height: 0; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 6px 12px; opacity: .8; }
@@ -469,7 +471,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .boss { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border-radius: 12px; padding: 7px 10px; background: rgba(211,22,44,.12); border: 1px solid rgba(211,22,44,.5); font-size: 13px; color: inherit; }
 .boss .bn { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .boss .face { position: relative; flex: none; display: block; }
-.boss .face svg.later-ic { position: absolute; right: -6px; bottom: -6px; width: 20px; height: 20px; color: var(--gold); }
+.boss .face svg.later-ic { position: absolute; right: -6px; bottom: -6px; width: 20px; height: 20px; color: var(--gold-text); }
 @media (min-width: 761px) { #aside .boss .face { width: 44px; height: 44px; border-radius: 10px; } #aside .boss .bn { font-size: 15px; } }
 @media (max-width: 760px) {
   #aside .stat { display: flex; align-items: center; justify-content: center; gap: 3px; padding: 6px 2px; }
@@ -478,25 +480,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .boss .face { width: 58px; height: 58px; border-radius: 12px; background: var(--tint, #555); border: 2px solid rgba(255,255,255,.2); }
 .boss .face svg { width: 100%; height: 100%; display: block; }
-.boss .bn { font-family: var(--f-display); font-size: 16px; line-height: 1.1; color: #ff8a97; }
+.boss .bn { font-family: var(--f-display); font-size: 16px; line-height: 1.1; color: var(--pink-text); }
 .boss .br { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin: 1px 0 4px; }
-.boss .says { display: block; margin-top: 4px; font-style: italic; color: var(--gold); font-size: 12px; }
+.boss .says { display: block; margin-top: 4px; font-style: italic; color: var(--gold-text); font-size: 12px; }
 .twist { border-radius: 10px; padding: 8px 10px; background: rgba(211,22,44,.14); border: 1px solid rgba(211,22,44,.5); font-size: 13px; }
-.twist b { font-family: var(--f-display); font-weight: 400; font-size: 16px; display: block; color: #ff8a97; }
+.twist b { font-family: var(--f-display); font-weight: 400; font-size: 16px; display: block; color: var(--pink-text); }
 .target { display: grid; gap: 6px; }
 .target .lbl { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 .target .big { font-family: var(--f-big); font-size: 38px; line-height: 1; display: flex; align-items: baseline; gap: 8px; letter-spacing: .01em; text-shadow: 0 2px 0 rgba(0,0,0,.55); }
 .target .big .of { color: var(--muted); font-size: 22px; }
-.target .big .goal { color: var(--gold); font-size: 34px; padding: 0 8px; border-radius: 8px; background: rgba(252,209,22,.12); box-shadow: inset 0 0 0 2px rgba(252,209,22,.45); }
-.target .lbl { font-weight: 800; color: var(--gold); }
+.target .big .goal { color: var(--gold-text); font-size: 34px; padding: 0 8px; border-radius: 8px; background: rgba(252,209,22,.12); box-shadow: inset 0 0 0 2px rgba(252,209,22,.45); }
+.target .lbl { font-weight: 800; color: var(--gold-text); }
 .bar-track { height: 16px; border-radius: 8px; background: var(--ground); border: 1px solid var(--line); overflow: hidden; }
 .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--red), var(--gold)); transition: width .45s ease; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .stat { background: var(--ground); border: 1px solid var(--line); border-radius: 10px; padding: 8px 6px; text-align: center; }
 .stat .n { font-family: var(--f-big); font-size: 28px; line-height: 1.05; text-shadow: 0 2px 0 rgba(0,0,0,.5); }
 .stat .t { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.stat.hands .n { color: #ff8a97; }
-.stat.disc .n { color: var(--gold); }
+.stat.hands .n { color: var(--pink-text); }
+.stat.disc .n { color: var(--gold-text); }
 .stat.deck .n { color: var(--muted); }
 
 /* the read-out */
@@ -508,13 +510,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .ro-sum .m { background: var(--red); color: #fff; border-radius: 10px; padding: 5px 12px 3px; min-width: 70px; text-align: center; box-shadow: inset 0 0 0 3px rgba(255,255,255,.3), 0 3px 0 var(--red-deep), 0 0 16px rgba(211,22,44,.45); text-shadow: 0 2px 0 rgba(0,0,0,.35); }
 .ro-sum .x { color: var(--ink); font-size: 26px; }
 .ro-note { font-size: 12px; color: var(--muted); min-height: 17px; }
-.ro-note.live { color: var(--gold); font-weight: 700; }
+.ro-note.live { color: var(--gold-text); font-weight: 700; }
 
 /* the bilum: a bag of Chiefs */
 .bilum { position: relative; border: 2px solid var(--gold-deep); border-radius: 14px 14px 34px 34px; padding: 22px 12px 14px; background:
   repeating-linear-gradient(60deg, transparent 0 11px, rgba(252,209,22,.07) 11px 12px),
   repeating-linear-gradient(-60deg, transparent 0 11px, rgba(252,209,22,.07) 11px 12px), var(--ground-2); }
-.bilum-label { position: absolute; top: -12px; left: 18px; background: var(--ground); border: 1px solid var(--gold-deep); color: var(--gold); border-radius: 999px; font-family: var(--f-display); font-size: 14px; letter-spacing: .05em; padding: 1px 12px; }
+.bilum-label { position: absolute; top: -12px; left: 18px; background: var(--ground); border: 1px solid var(--gold-deep); color: var(--gold-text); border-radius: 999px; font-family: var(--f-display); font-size: 14px; letter-spacing: .05em; padding: 1px 12px; }
 .bilum-label span { font-family: var(--f-num); font-size: 12px; color: var(--muted); margin-left: 6px; }
 .slots { display: flex; gap: 8px; }
 .slot, .wt { flex: 1 1 0; min-width: 0; max-width: 96px; aspect-ratio: 1 / 1.12; border-radius: 12px; }
@@ -526,10 +528,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .wt.on { box-shadow: 0 0 0 3px var(--gold); transform: translateY(-4px); }
 .wt.pop { animation: pop .38s ease; box-shadow: 0 0 0 3px var(--gold), 0 0 22px rgba(252,209,22,.6); }
 .wt-info { margin-top: 8px; min-height: 24px; display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: 14px; }
-.wt-info b { font-family: var(--f-display); font-weight: 400; font-size: 17px; color: var(--gold); }
+.wt-info b { font-family: var(--f-display); font-weight: 400; font-size: 17px; color: var(--gold-text); }
 .wt-info .hint { color: var(--muted); }
 .sell { background: transparent; border: 1px solid var(--muted); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 800; color: var(--ink); }
-.sell:hover { border-color: var(--red); color: #ff8a97; }
+.sell:hover { border-color: var(--red); color: var(--pink-text); }
 
 /* hand and stage */
 .stage { min-height: 0; display: flex; justify-content: center; gap: 6px; padding: 4px 0; }
@@ -578,11 +580,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* swipe-up-to-play: the picked cards rise with the finger and the zone lights up when letting go will play them */
 .felt.pulling .bc.sel:not(.in-zone):not(.exiting) .tilt { --lift: calc(var(--pull, 0px) * -1); transition: none; }
 .zone.aim { border-style: solid; border-color: var(--gold); background: rgba(252,209,22,.16); box-shadow: inset 0 0 26px rgba(252,209,22,.35); }
-.zone.aim #zlabel { color: var(--gold); }
+.zone.aim #zlabel { color: var(--gold-text); }
 #zlabel .zc, #zlabel .zm { font-family: var(--f-big); color: #fff; padding: 1px 7px; border-radius: 7px; margin-left: 6px; font-size: 15px; }
 #zlabel .zc { background: #2d62b0; } #zlabel .zm { background: var(--red); margin-left: 0; } #zlabel .zx { margin: 0 4px; color: var(--ink); }
 #zlabel { position: absolute; left: 12px; top: 5px; font-family: var(--f-display); font-size: 15px; letter-spacing: .04em; color: rgba(244,236,223,.7); white-space: nowrap; }
-.zone.live #zlabel { color: var(--gold); opacity: 0; }   /* the scoreboard names the hand while scoring */
+.zone.live #zlabel { color: var(--gold-text); opacity: 0; }   /* the scoreboard names the hand while scoring */
 .pile { position: absolute; left: 0; top: 0; width: var(--pw, var(--cw)); height: calc(var(--pw, var(--cw)) * 1.4); pointer-events: none; transition: opacity .3s; z-index: 1; }
 .pile.empty { opacity: .45; }
 .pile i { position: absolute; inset: 0; border-radius: 9px; border: 1px solid rgba(0,0,0,.55);
@@ -644,9 +646,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .t-sum .c { background: #2d62b0; box-shadow: inset 0 0 0 3px rgba(255,255,255,.28), 0 3px 0 #173a6e; }
 .t-sum .m { background: var(--red); box-shadow: inset 0 0 0 3px rgba(255,255,255,.3), 0 3px 0 var(--red-deep), 0 0 18px rgba(211,22,44,.55); }
 .t-sum .x, .t-sum .eq { color: var(--ink); font-size: 28px; }
-.t-sum .t { color: var(--gold); min-width: 80px; text-align: left; display: inline-block; text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 14px rgba(252,209,22,.35); }
+.t-sum .t { color: var(--gold-text); min-width: 80px; text-align: left; display: inline-block; text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 14px rgba(252,209,22,.35); }
 .tally.done .t-sum .t { font-size: 44px; }
-.t-step { font-size: 13px; font-weight: 700; color: var(--gold); min-height: 1.3em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.t-step { font-size: 13px; font-weight: 700; color: var(--gold-text); min-height: 1.3em; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bump { animation: bump .32s ease-out; }
 @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
 .tag-pill { position: absolute; left: 50%; top: -13px; transform: translateX(-50%); display: flex; gap: 3px; z-index: 5; opacity: 0; pointer-events: none; white-space: nowrap; }
@@ -657,8 +659,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 520px) { .t-sum { font-size: 26px; gap: 6px; } .t-sum .x, .t-sum .eq { font-size: 20px; } .t-sum .c, .t-sum .m { min-width: 54px; padding: 5px 8px 3px; } .tally.done .t-sum .t { font-size: 32px; } .t-hand { font-size: 16px; } .tag-pill span { font-size: 11px; padding: 2px 4px; } }
 #fx { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
 .float { position: fixed; transform: translate(-50%, 0); font-family: var(--f-num); font-weight: 500; font-size: 20px; white-space: nowrap; opacity: 0; text-shadow: 0 2px 0 rgba(0,0,0,.6), 0 0 10px rgba(0,0,0,.5); animation: floatup 1.1s ease-out forwards; }
-.float.chips { color: #8fb8ff; } .float.mult { color: #ff8a97; } .float.xmult { color: var(--gold); font-size: 24px; } .float.wet { color: #9fb6c4; font-size: 15px; }
-.float.total { color: var(--gold); font-size: 44px; font-family: var(--f-display); animation-duration: 1.4s; }
+.float.chips { color: #8fb8ff; } .float.mult { color: var(--pink-text); } .float.xmult { color: var(--gold-text); font-size: 24px; } .float.wet { color: #9fb6c4; font-size: 15px; }
+.float.total { color: var(--gold-text); font-size: 44px; font-family: var(--f-display); animation-duration: 1.4s; }
 @keyframes floatup { 0% { opacity: 0; margin-top: 8px; } 14% { opacity: 1; } 100% { opacity: 0; margin-top: -46px; } }
 .bubble { position: fixed; transform: translateX(-50%); max-width: 220px; text-align: center; background: var(--ink); color: var(--ground); font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 12px; box-shadow: 0 6px 14px rgba(0,0,0,.5); animation: bubblein 1.5s ease forwards; }
 .bubble::before { content: ''; position: absolute; left: 50%; top: -6px; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: var(--ink); }
@@ -685,12 +687,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero h1 + i { display: block; width: min(420px, 70vw); height: 9px; border-radius: 5px; background: linear-gradient(90deg, var(--red) 0 34%, #000 34% 66%, var(--gold) 66%); box-shadow: 0 0 0 1px var(--line); }
 .hero p.lead { font-size: 18px; max-width: 34em; margin: 0; color: var(--ink); text-wrap: balance; }
 .how { text-align: left; display: grid; gap: 8px; background: var(--ground-2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; width: 100%; font-size: 14px; }
-.how b { color: var(--gold); }
+.how b { color: var(--gold-text); }
 .how h3, .modal h3 { font-family: var(--f-display); font-weight: 400; font-size: 20px; margin: 0; }
 .how ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; }
 .how summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; }
 .how summary::-webkit-details-marker { display: none; }
-.how summary::after { content: '+'; font-family: var(--f-display); font-size: 22px; color: var(--gold); line-height: 1; }
+.how summary::after { content: '+'; font-family: var(--f-display); font-size: 22px; color: var(--gold-text); line-height: 1; }
 .how[open] summary::after { content: '\2212'; }
 .how[open] summary { margin-bottom: 8px; }
 .how .note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
@@ -706,14 +708,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sheet h2 { font-family: var(--f-display); font-weight: 400; font-size: 30px; margin: 0; line-height: 1.05; }
 .lines { display: grid; gap: 6px; font-family: var(--f-num); font-size: 15px; }
 .lines div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 5px; }
-.lines .tot { color: var(--gold); border-bottom: 0; font-family: var(--f-big); font-size: 26px; }
+.lines .tot { color: var(--gold-text); border-bottom: 0; font-family: var(--f-big); font-size: 26px; }
 .market { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 10px; }
 .item { background: var(--ground); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .item .tile { aspect-ratio: 1.3; border-radius: 10px; display: grid; place-items: center; background: var(--tint, #555); color: #f7f0e3; }
 .item .tile svg { width: 84px; height: 84px; }
 .provline { margin-top: -4px; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .prov { font-family: var(--f-num); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 4px; }
-.quip { display: block; color: var(--gold); font-style: italic; font-size: 12px; margin-top: 3px; }
+.quip { display: block; color: var(--gold-text); font-style: italic; font-size: 12px; margin-top: 3px; }
 .wt-info .quip { display: inline; margin-left: 6px; }
 .wt-info .says { display: block; margin: 3px 0 0; color: var(--text); opacity: .85; }
 .item h4 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 18px; line-height: 1.1; }
@@ -886,6 +888,42 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Chinese pages prefer Chinese system fonts for the shared characters */
+:lang(zh) { --cjk: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', 'Hiragino Sans', sans-serif; }
+:lang(ja) .how li, :lang(zh) .how li, :lang(ja) .lead, :lang(zh) .lead { line-break: strict; }
+
+/* light background: warm paper instead of night. The card table, the Kina Masin and the scoreboard stay dark, like a real felt table */
+:root[data-theme="light"] {
+  --ground: #f3eadb; --ground-2: #fffaf1; --ground-3: #e8dcc6; --line: #d9c8ac; --ink: #2b1e15; --muted: #6f5f4d;
+  --gold-text: #8a6100; --pink-text: #b0142c; --teal-text: #136670; color-scheme: light;
+}
+:root[data-theme="light"] body { background-image:
+    radial-gradient(circle at 50% 100%, transparent 7px, rgba(110,70,30,.07) 8px, transparent 9px),
+    radial-gradient(circle at 0% 100%, transparent 7px, rgba(110,70,30,.07) 8px, transparent 9px); }
+[data-theme="light"] :is(.felt, .tally, .rtally, .masin, .boss.empty .stg, .toast, .food, .scard.reroll, .taunt .speech, #fx) { --gold-text: var(--gold); --pink-text: #ff8a97; --teal-text: #8fd8e0; }
+[data-theme="light"] .boss.empty::after { background: linear-gradient(90deg, rgba(255,250,241,.94) 0, rgba(255,250,241,.5) 45%, rgba(255,250,241,0)); }
+[data-theme="light"] .boss.empty .bn { text-shadow: none; }
+[data-theme="light"] .taunt .speech .ghost { color: rgba(255,255,255,.8); border-color: rgba(255,255,255,.35); }
+[data-theme="light"] .panel, [data-theme="light"] .sheet, [data-theme="light"] .modal, [data-theme="light"] .item, [data-theme="light"] .stat, [data-theme="light"] .readout { box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 6px 18px -12px rgba(80,50,20,.35); }
+[data-theme="light"] .ghost { background: var(--ground-2); }
+[data-theme="light"] .taunt .speech .ghost { background: transparent; }
+[data-theme="light"] .veil { background: rgba(60,40,20,.45); }
+[data-theme="light"] .bilum { background:
+  repeating-linear-gradient(60deg, transparent 0 11px, rgba(160,110,0,.09) 11px 12px),
+  repeating-linear-gradient(-60deg, transparent 0 11px, rgba(160,110,0,.09) 11px 12px), var(--ground-2); }
+[data-theme="light"] .slot { border-color: #cdb894; }
+[data-theme="light"] .pocket { background: rgba(80,120,60,.08); }
+[data-theme="light"] .target .big { text-shadow: none; }
+[data-theme="light"] .stat .n { text-shadow: none; }
+[data-theme="light"] .chip { background: var(--ground-2); }
+[data-theme="light"] .card { border-color: rgba(60,40,20,.28); }
+/* the language buttons on the start screen */
+.langpick { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.langpick button { background: var(--ground-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-weight: 800; font-size: 14px; color: var(--muted); }
+.langpick button.on { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+.langbtn { font-weight: 800; font-size: 13px; min-width: 40px; }
+@media (max-width: 760px) { .langpick { display: none; } }   /* phones: the EN / 日 / 中 button in the top bar does the job */
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -920,6 +958,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
     <symbol id="i-bus" viewBox="0 0 24 24"><rect x="2.500" y="6" width="19" height="10.500" rx="2.500" fill="currentColor"/><path d="M5 9h4v3H5zM10.500 9h4v3h-4zM16 9h3v3h-3z" fill="#1d1208" opacity=".55"/><circle cx="7" cy="17" r="2" fill="#1d1208" stroke="currentColor" stroke-width="1.400"/><circle cx="17" cy="17" r="2" fill="#1d1208" stroke="currentColor" stroke-width="1.400"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.500 18.500 12 13 17.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-full" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18 18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" fill="currentColor"/></symbol>
+    <symbol id="i-sunmode" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.500" fill="currentColor"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="4.500" cy="6" r="1.800"/><circle cx="4.500" cy="12" r="1.800"/><circle cx="4.500" cy="18" r="1.800"/><rect x="8.500" y="4.800" width="13" height="2.400" rx="1.200"/><rect x="8.500" y="10.800" width="13" height="2.400" rx="1.200"/><rect x="8.500" y="16.800" width="13" height="2.400" rx="1.200"/></g></symbol>
     <symbol id="i-restart" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><path d="M19.800 3.500v4.800H15" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-rise" viewBox="0 0 24 24"><path d="M5.500 17a6.500 6.500 0 0 1 13 0z" fill="currentColor"/><path d="M2 19.500h20M12 4v3M4.500 8.500l2 2M19.500 8.500l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -1966,15 +2006,15 @@ function layoutBoard() {
   // the piles double as buttons: the red one discards (its number is discards left), the draw pile sorts
   const pile = (id, n, label, extra) => { const p = $(id); if (!p) return; p.classList.toggle('empty', n < 1); p.title = label; p.setAttribute('aria-label', label); p.innerHTML = `<i></i><i></i><i></i>${extra || ''}`; return p; };
   const busy = ui.busy || !!a, nSel = S.sel.size;
-  pile('#deckpile', S.deck.length, `Bilum, ${S.deck.length} cards. Tap to sort by ${S.sort === 'suit' ? 'rank' : 'suit'}`,
+  pile('#deckpile', S.deck.length, t('deckPile', { n: S.deck.length, by: S.sort === 'suit' ? t('byRank') : t('bySuit') }),
     `<b>${S.deck.length}</b><em class="sorti" aria-hidden="true">${S.sort === 'suit' ? SUIT_ICON(0) + SUIT_ICON(2) : IC('rank')}</em>`);
-  const xpile = pile('#discpile', S.discard.length + 1, `Discard the picked cards (${S.discardsLeft} discards left)`, `${IC('disc', 'dxi')}<b>${S.discardsLeft}</b>`);
+  const xpile = pile('#discpile', S.discard.length + 1, t('discPile', { n: S.discardsLeft }), `${IC('disc', 'dxi')}<b>${S.discardsLeft}</b>`);
   if (xpile) { xpile.classList.toggle('ready', !busy && nSel > 0 && S.discardsLeft > 0); xpile.classList.toggle('none', S.discardsLeft < 1); xpile.classList.toggle('empty', S.discard.length < 1); }
   const zg = $('#zgo'); if (zg) zg.innerHTML = S.feast ? FOOD_ICON('mumu') : IC('play');
   if (board.zone) {
     board.zone.classList.toggle('ready', !busy && nSel > 0 && S.handsLeft > 0);
     board.zone.classList.toggle('feast', !!S.feast);
-    board.zone.setAttribute('aria-label', S.feast ? 'Play the picked cards (mumu feast: x2 Mult)' : 'Play the picked cards');
+    board.zone.setAttribute('aria-label', S.feast ? t('playFeast') : t('playPicked'));
   }
   const dp = $('#deckpile'), xp = $('#discpile');
   if (dp) pose(dp, board.deck.x, board.deck.y, 0, 1);
@@ -1982,7 +2022,7 @@ function layoutBoard() {
   const zl = $('#zlabel');
   if (zl) {
     const sel = S.hand.filter(c => S.sel.has(c.id));
-    if (a) zl.textContent = `${HANDS[a.res.type].name} · level ${a.res.level}`;
+    if (a) zl.textContent = t('handLevelDot', { hand: HANDS[a.res.type].name, n: a.res.level });
     else if (sel.length) { const pv = previewScore(sel, S); zl.innerHTML = `${HANDS[pv.type].name} <span class="zc">${pv.chips}</span><span class="zx">x</span><span class="zm">${pv.mult}</span>`; }
     else zl.textContent = '';
     board.zone.classList.toggle('live', !!a);
@@ -2011,7 +2051,7 @@ function showRivalPlay(t, R) {
     });
     const rt = $('#rtally');
     if (rt) {
-      rt.innerHTML = `<span class="rf">${chiefArt('rival', R.g, '')}</span><span><b>${esc(R.name)}</b> played ${HANDS[t.res.type].name}</span><span class="rs">+${t.res.total}</span>`;
+      rt.innerHTML = `<span class="rf">${chiefArt('rival', R.g, '')}</span><span>${tr('rivalPlayed', { name: esc(R.name), hand: HANDS[t.res.type].name })}</span><span class="rs">+${t.res.total}</span>`;
       rt.style.top = (board.zoneY + board.ch / 2 + 22) + 'px';
       setTimeout(() => rt.classList.add('on'), REDUCED ? 0 : 420);
     }
@@ -2027,7 +2067,7 @@ function turnBanner() {
   if (!R || ui.screen !== 'play') { tb.className = 'turnb'; return; }
   tb.style.top = (12 + board.ch + 16) + 'px';      // sits on the bottom edge of the play zone
   tb.className = 'turnb on ' + (ui.turn === 'rival' ? 'them' : 'you');
-  tb.innerHTML = ui.turn === 'rival' ? `${chiefArt('rival', R.g, 'tf')}${esc(R.name)}'s turn` : 'Your turn';
+  tb.innerHTML = ui.turn === 'rival' ? `${chiefArt('rival', R.g, 'tf')}${esc(t('theirTurn', { name: R.name }))}` : t('yourTurn');
 }
 
 /* ---- the scoreboard: hand, Chips x Mult, running total and what just happened ---- */
@@ -2042,7 +2082,7 @@ function layoutTally() {
   const note = a.i < 0 ? 'Counting...' : last ? `Scored ${a.res.total}` : stepText(st, a.res, a.played);
   const set = (sel, v) => { const e = tl.querySelector(sel); if (e && e.textContent !== String(v)) { e.textContent = v; e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); } };
   if (!tl.firstChild) tl.innerHTML = `<div class="t-hand"></div><div class="t-sum"><span class="c"></span><span class="x">x</span><span class="m"></span><span class="eq">=</span><span class="t"></span></div><div class="t-step"></div>`;
-  tl.querySelector('.t-hand').innerHTML = `${HANDS[a.res.type].name} <small>level ${a.res.level}</small>`;
+  tl.querySelector('.t-hand').innerHTML = `${HANDS[a.res.type].name} <small>${t('level', { n: a.res.level })}</small>`;
   set('.t-sum .c', chips); set('.t-sum .m', fm(mult)); set('.t-sum .t', total);
   tl.querySelector('.t-step').textContent = note;
   tl.classList.toggle('done', last);
@@ -2109,7 +2149,7 @@ function peek(id) {
 }
 function setSel(id, on) {
   if (on === S.sel.has(id)) return false;
-  if (on && S.sel.size >= 5) { if (!board.touch || !board.touch.warned) { boardNope(id); say('Five cards at most.'); if (board.touch) board.touch.warned = true; } return false; }
+  if (on && S.sel.size >= 5) { if (!board.touch || !board.touch.warned) { boardNope(id); say(t('fiveMax')); if (board.touch) board.touch.warned = true; } return false; }
   if (on) S.sel.add(id); else S.sel.delete(id);
   const el = board.els.get(id);
   if (el) { el._card.classList.remove('popin'); void el._card.offsetWidth; el._card.classList.add('popin'); }
@@ -2195,7 +2235,7 @@ function onTouchUp(e) {
   if ((t.mode === 'up' || t.mode === 'paint') && t.aim && e && e.type === 'pointerup' && S.sel.size) { if (t.aim === 'discard') doDiscard(); else doPlay(); return; }
   render();
   // the first time someone plays by touch, show the gestures once
-  try { if (!localStorage.getItem('mamai-touchtip2')) { localStorage.setItem('mamai-touchtip2', '1'); say('Flick cards up to pick them. Swipe them into the middle to play, or onto the discard pile to swap them.'); } } catch (err) {}
+  try { if (!localStorage.getItem('mamai-touchtip2')) { localStorage.setItem('mamai-touchtip2', '1'); say(tr('tipTouch')); } } catch (err) {}
 }
 
 function onBoardDown(e) {
@@ -2290,7 +2330,7 @@ function toggleSel(id) {
   if (ui.busy || !S) return;
   if (S.sel.has(id)) S.sel.delete(id);
   else if (S.sel.size < 5) S.sel.add(id);
-  else { boardNope(id); say('Five cards at most.'); return; }
+  else { boardNope(id); say(t('fiveMax')); return; }
   const el = board.els.get(id);
   if (el) { el._card.classList.remove('popin'); void el._card.offsetWidth; el._card.classList.add('popin'); }
   render();
@@ -2490,6 +2530,430 @@ const sfx = (() => {
 })();
 ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => sfx.unlock(), { passive: true }));
 
+/* ------------------------------------------------------------------
+   LANGUAGES: English, 日本語, 简体中文.
+   t(key, vars) looks up a line for the interface. Game content (Bubus, bosses, markets, food,
+   PMV events) is translated in i18n-data.js and swapped into the data tables by applyLang(),
+   so the game logic never sees a different language.
+   Tok Pisin names stay as names (Bubu Ama, Moning, Stoa, kaikai, Kina Masin): the meaning is given beside them.
+------------------------------------------------------------------- */
+const LANGS = { en: 'English', ja: '日本語', zh: '中文' };
+const LANG_TAG = { en: 'en', ja: 'ja', zh: 'zh-Hans' };
+let LANG = (() => {
+  try { const s = localStorage.getItem('mamai-lang'); if (s && LANGS[s]) return s; } catch (e) {}
+  const n = ((typeof navigator !== 'undefined' && navigator.language) || 'en').toLowerCase();
+  return n.startsWith('ja') ? 'ja' : n.startsWith('zh') ? 'zh' : 'en';
+})();
+
+const STR = {};
+STR.en = {
+  // top bar
+  moneyTip: 'Pig tusks: your money', soundOn: 'Sound on', soundOff: 'Sound off', soundFx: 'Sound effects',
+  handsTip: 'Poker hands', newGame: 'New game', toLight: 'Light background', toDark: 'Dark background', language: 'Language',
+  // side panel
+  marketOf: 'Market {n} of {max}: {line}', salesTarget: 'Sales target',
+  handsLeftTip: 'Hands left', handsLeftAria: '{n} hands left', discLeftTip: 'Discards left', discLeftAria: '{n} discards left',
+  deckTip: 'Cards left in your bilum', deckAria: '{n} cards in your bilum',
+  rivalBubus: "{name}'s Bubus", rivalBubu: "{name}'s {bubu}", rivalRacing: '{name} is racing you to the same target',
+  stallTip: '{name} ({en}): quiet stalls, just earning', bossLaterTip: 'Boss later today: {name}, {role}. {text}', bossTip: 'Boss: {name}, {role}. {text}',
+  roundsAria: 'Rounds at this market', marketsAria: 'The eight markets', lastHand: 'Last hand', total: 'Total {n}',
+  // scoring
+  chips: 'Chips', mult: 'Mult', level: 'level {n}', handLevel: '{hand}, level {n}', handLevelDot: '{hand} · level {n}',
+  plusChips: '+{n} Chips', plusMult: '+{n} Mult', timesMult: 'x{n} Mult', blocked: 'blocked', noScore: '{card}{why}, no score',
+  cardChips: '{card}+{n} Chips', cardName: '{rank} of {suit}', regionStep: '{name} wantoks x{n}: {fx}', feastStep: 'Mumu feast: x2 Mult',
+  // bilum and kaikai
+  guidesTitle: 'Guides: your Bubus', guidesAria: 'Guides: {n} of {max} seats', setTitle: '{name} wantoks: {text}', setAria: '{en} bonus, {n} Bubus',
+  regionTip: '{name} ({en})', regionMatch: '{name} ({en}): makes {n} with your guides. {text}', sellFor: 'Sell for {tk}',
+  eatAria: 'Eat {name}, {en}: {text}', pocket: 'Kaikai', wtAria: '{name}, {region}: {text}',
+  // the table
+  table: 'The card table', playPicked: 'Play the picked cards', playFeast: 'Play the picked cards (mumu feast: x2 Mult)',
+  deckPile: 'Bilum, {n} cards. Tap to sort by {by}', byRank: 'rank', bySuit: 'suit', discPile: 'Discard the picked cards ({n} discards left)',
+  yourTurn: 'Your turn', theirTurn: "{name}'s turn", rivalPlayed: '<b>{name}</b> played {hand}',
+  // payout and the Kina Masin
+  takings: '{lvl} takings', handsOver: 'Hands left over', interest: 'Savings interest', bubuBonus: 'Bubu bonuses',
+  masinAria: 'Kina Masin: what you earned', masinTap: 'Tap to stop the reels', tusksN: '{n} pig tusks', spinning: 'spinning', win: 'Win',
+  collect: 'Collect {tk} and go to the Stoa', spinningBtn: 'Spinning...',
+  rivalBeat: 'You beat <b>{name}</b> to it. {they} had {a} of {b}. {what}',
+  rivalShop: v => `${v.they} went shopping: ${v.list}${v.more ? ' and more' : ''}.`, rivalUpgrade: '{they} bought a hand upgrade.', rivalSaved: '{they} saved the tusks.',
+  she: 'She', he: 'He',
+  marketNofM: 'Market {n} of {max} · {lvl}', soldOutAt: 'Sold out at {short}.', youBeat: 'You beat {name}, the {role}.',
+  lvlDoneAt: '{lvl} done at {short}.', nextBoss: 'Next: the boss, {name}.', nextLvl: 'Next: {lvl}, then the boss, {name}.',
+  // PMV
+  onPmv: 'On the PMV to {short}',
+  // Stoa
+  stoa: 'Stoa', afterMarket: 'After {market}', afterLvl: 'After {lvl} at {short}', kaikaiName: 'Kaikai: {name}', kaikaiText: '{en}. {text}',
+  storiName: 'Stori: {hand}', storiText: '{hand} goes from level {a} to {b}: +{c} Chips, +{m} Mult.', circleName: 'Wider Circle', circleText: 'One more seat for a guide ({a} to {b}).',
+  guidesFullTip: 'Guides full: sell one first', pocketFullTip: 'Pocket full: eat one first',
+  itemTaken: '{name}, taken', itemGuidesFull: '{name}, guides full', itemPocketFull: '{name}, pocket full', itemBuy: 'Buy {name} for {n} pig tusks',
+  newStock: 'New stock', newStockFor: 'New stock for {n} pig tusks', catchPmv: 'Catch the PMV to {name}', face: 'Face {name}', backFor: 'Back to the market for {lvl}',
+  // title
+  lead: 'Eight big markets in Port Moresby, one PMV ride after another. Play poker hands at each market. Your goal is to play cards from your bilum, because they hold the goods you see on the cards: fish, spears, pigs and garden food. Your grandparents, Bubu Ama and Bubu Ina, guide you. Each one bends the rules of a hand so it counts for more.',
+  start: 'Start', raceKazens: 'Race the Kazens', off: 'Off', easy: 'Easy', hard: 'Hard',
+  furthest: v => `Furthest: ${v.market}, <b>${v.n}</b> of ${v.max}${v.n >= v.max ? ' (all done)' : ''}`,
+  howItWorks: 'How it works',
+  how: [
+    'Each <b>market</b> is a day of three rounds: <b>Moning</b>, <b>Belo</b> (midday), then the <b>boss vendor</b>. Each round has a sales target, and you get a few <b>hands</b> and <b>discards</b> to reach it.',
+    'Your hand is drawn from the bilum. Pick up to 5 cards and play them as a poker hand. Score is <b>Chips x Mult</b>.',
+    'After every round, collect <b>pig tusks</b> (your money) and spend them at the <b>Stoa</b> (trade store) on Bubus to guide you, hand upgrades and a wider circle for more guides.',
+    'You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.',
+    'Racing the <b>Kazens</b>: your cousin Kazen Kev or Kazen Kat sets up at the same markets. You take turns, one hand each. If your cousin reaches the target first, you lose the round. They get tougher market by market.',
+    'Buy <b>kaikai</b> (food) at the Stoa and eat it mid-round for an extra hand, an extra discard, a fresh hand, or a mumu feast that doubles your next hand. Pair Bubus from the same <b>region</b> for a Wantok bonus. Between markets, something always happens on the <b>PMV</b>.',
+    'The boss round has a bigger target and the boss’s house rule. Beat all {max} bosses, ending at Gordons, to win.',
+  ],
+  note: 'A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 22 Bubus, one for every province, each wearing that province’s icon and carrying two powers. Any of them can turn up as a Bubu Ama (grandfather) or a Bubu Ina (grandmother). They are comic, loving caricatures of the elders who guide a family, played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.',
+  // losing and winning
+  soClose: 'So close! ', anotherOne: 'Another one',
+  earlyTaunts: ['Not even lunchtime and you are done?', 'You did not even make it to my stall.', 'I was still setting up and you already left.'],
+  rivalTaunts: ['Sori kazen! Family discount does not apply.', 'Same grandmother, different luck.', 'I will buy you a scone with my winnings.', 'Tell Aunty I said hello. From the winner.'],
+  allDone: 'All {n} markets done', pomYours: 'Port Moresby is yours.', rivalFirst: '{name} sold out first at {short}.', handsRanOut: 'The hands ran out at {short}.',
+  beatEvery: 'And you beat {name} at every single round.', sales: 'Sales', handsPlayed: 'Hands played', biggestHand: 'Biggest hand', guidesWith: 'Guides with you',
+  playAgain: 'Play again', tryAgain: 'Try again',
+  // the hands list
+  handsTitle: 'Hands', hand: 'Hand', levelCol: 'Level', chipsXMult: 'Chips x Mult', lv: 'Lv {n}', close: 'Close',
+  handsNote: 'Tok Pisin names are flavour and still to be checked. Buy a Stori at the Stoa to raise a hand’s level.',
+  // get the app
+  getApp: 'Get the app', getMamai: 'Get Mamai', ok: 'OK', offline: 'Plays without internet once it is on your device', installed: 'Mamai is installed. It plays without internet too.',
+  appIos1: 'Tap <b>Share</b> at the bottom of Safari (or the top on iPad)', appIos2: 'Choose <b>Add to Home Screen</b>, then <b>Add</b>',
+  appAnd1: 'Open the browser menu', appAnd2: 'Choose <b>Install app</b> or <b>Add to Home screen</b>',
+  appMac1: 'Click <b>Share</b> in the toolbar, or open the <b>File</b> menu', appMac2: 'Choose <b>Add to Dock</b>',
+  appFox1: 'Firefox on a computer cannot install apps', appFox2: 'Open this page in <b>Chrome</b> or <b>Edge</b> and click <b>Get the app</b> there',
+  appDesk1: 'Click the <b>install</b> icon at the right of the address bar', appDesk2: 'Or open the browser menu and choose <b>Install Mamai</b>',
+  // toasts
+  tipTable: 'Pick cards, then tap the middle to play them, or the discard pile on the left to swap them. Tap the bilum to sort.',
+  tipTouch: 'Flick cards up to pick them. Swipe them into the middle to play, or onto the discard pile to swap them.',
+  bossRound: 'Boss round! {name}: “{says}”', bossLater: '{market}. Boss later today: {name}',
+  rivalEats: '{name} eats {foods}', and: ' and ', rivalSwaps: v => `${v.name} swaps ${v.n} card${v.n > 1 ? 's' : ''}`,
+  pickToPlay: 'Pick up to 5 cards, then tap the middle to play them.', noDiscards: 'No discards left this round.', pickToSwap: 'Pick cards, then tap here to swap them for new ones.',
+  discardPay: '+${n} from the discard', soldFor: '{name} sold for ${n}', rchief: '{who}{bubu}: {text}', rivalOwner: "{name}'s ",
+  stallInfo: '{lvl} ({en}): the stalls are quiet. Earn what you can before the boss comes.', laterToday: 'Later today: ', bossInfo: '{later}{name}. {text}',
+  needFull: 'Your guides are full. Tap one in your bilum to sell it first.', needPocket: 'Your pocket is full. Eat a kaikai first.',
+  needTusks: v => `You need ${v.n} more pig tusk${v.n === 1 ? '' : 's'}.`,
+  joins: '{name} joins your guides', inPocket: '{name} goes in your pocket', nowLevel: '{hand} is now level {n}', circleGrown: 'Your circle of guides has grown',
+  stockCosts: 'New stock costs {n} pig tusks.', fiveMax: 'Five cards at most.', foodSays: '{name}: {text}',
+};
+
+STR.ja = {
+  moneyTip: '豚の牙：お金', soundOn: '音：オン', soundOff: '音：オフ', soundFx: '効果音',
+  handsTip: 'ポーカーの役', newGame: '新しいゲーム', toLight: '明るい背景', toDark: '暗い背景', language: '言語',
+  marketOf: '市場 {n}/{max}：{line}', salesTarget: '売上目標',
+  handsLeftTip: '残りハンド', handsLeftAria: '残りハンド {n}', discLeftTip: '残り捨て札', discLeftAria: '残り捨て札 {n}',
+  deckTip: 'ビルムに残ったカード', deckAria: 'ビルムに {n} 枚',
+  rivalBubus: '{name} のBubu', rivalBubu: '{name} の {bubu}', rivalRacing: '{name} が同じ目標を競っている',
+  stallTip: '{name}（{en}）：静かな屋台、まずは稼ぐ時間', bossLaterTip: '今日のボス：{name}（{role}）。{text}', bossTip: 'ボス：{name}（{role}）。{text}',
+  roundsAria: 'この市場のラウンド', marketsAria: '8つの市場', lastHand: '前のハンド', total: '合計 {n}',
+  chips: 'チップ', mult: '倍率', level: 'レベル{n}', handLevel: '{hand}・レベル{n}', handLevelDot: '{hand}・レベル{n}',
+  plusChips: 'チップ+{n}', plusMult: '倍率+{n}', timesMult: '倍率×{n}', blocked: '無効', noScore: '{card}{why}、得点なし',
+  cardChips: '{card}チップ+{n}', cardName: '{suit}の{rank}', regionStep: '{name}のワントク×{n}：{fx}', feastStep: 'ムームーのごちそう：倍率×2',
+  guidesTitle: 'ガイド：あなたのBubu', guidesAria: 'ガイド：{max}席中{n}席', setTitle: '{name}のワントク：{text}', setAria: '{en}ボーナス、Bubu {n}人',
+  regionTip: '{name}（{en}）', regionMatch: '{name}（{en}）：あなたのガイドと合わせて{n}人。{text}', sellFor: '{tk} で売る',
+  eatAria: '{name}（{en}）を食べる：{text}', pocket: 'カイカイ', wtAria: '{name}、{region}：{text}',
+  table: 'カードのテーブル', playPicked: '選んだカードを出す', playFeast: '選んだカードを出す（ムームー：倍率×2）',
+  deckPile: 'ビルム、{n}枚。タップで{by}順に並べる', byRank: '数字', bySuit: 'マーク', discPile: '選んだカードを捨てる（残り捨て札 {n}）',
+  yourTurn: 'あなたの番', theirTurn: '{name} の番', rivalPlayed: '<b>{name}</b> は {hand}',
+  takings: '{lvl}の売上', handsOver: '残ったハンド', interest: '貯金の利息', bubuBonus: 'Bubuのボーナス',
+  masinAria: 'Kina Masin：稼いだ分', masinTap: 'タップでリールを止める', tusksN: '豚の牙 {n}', spinning: '回転中', win: '獲得',
+  collect: '{tk} を受け取って Stoa へ', spinningBtn: '回転中…',
+  rivalBeat: '<b>{name}</b> より先に達成！ 相手は {b} 中 {a}。{what}',
+  rivalShop: v => `相手の買い物：${v.list}${v.more ? 'など' : ''}。`, rivalUpgrade: '相手は役を強化した。', rivalSaved: '相手は牙を貯めた。',
+  she: '彼女', he: '彼',
+  marketNofM: '市場 {n}/{max}・{lvl}', soldOutAt: '{short} で完売！', youBeat: '{role}の {name} に勝った。',
+  lvlDoneAt: '{short} の{lvl}、クリア。', nextBoss: '次はボス：{name}。', nextLvl: '次は{lvl}、そのあとボス：{name}。',
+  onPmv: 'PMV（乗り合いバス）で {short} へ',
+  stoa: 'Stoa', afterMarket: '{market}のあとで', afterLvl: '{short} の{lvl}のあとで', kaikaiName: 'カイカイ：{name}', kaikaiText: '{en}。{text}',
+  storiName: 'Stori：{hand}', storiText: '{hand}がレベル{a}から{b}へ：チップ+{c}、倍率+{m}。', circleName: 'ガイド席を増やす', circleText: 'ガイドの席が1つ増える（{a}→{b}）。',
+  guidesFullTip: 'ガイドが満席：先に1人売る', pocketFullTip: 'ポケットが満杯：先に1つ食べる',
+  itemTaken: '{name}、購入済み', itemGuidesFull: '{name}、ガイドが満席', itemPocketFull: '{name}、ポケットが満杯', itemBuy: '{name} を豚の牙 {n} で買う',
+  newStock: '品物を入れ替え', newStockFor: '豚の牙 {n} で品物を入れ替え', catchPmv: 'PMVで {name} へ', face: '{name} に挑む', backFor: '市場に戻って{lvl}へ',
+  lead: 'PMV（乗り合いバス）でポートモレスビーの8つの市場を回り、ポーカーの役でカードを売りましょう。カードはビルム（編み袋）の中の品物：魚、槍、豚、畑の作物。おじいちゃん（Bubu Ama）とおばあちゃん（Bubu Ina）がガイドになり、役のルールを少し曲げて得点を増やしてくれます。',
+  start: 'スタート', raceKazens: 'いとこと競争', off: 'なし', easy: 'やさしい', hard: 'むずかしい',
+  furthest: v => `最高記録：${v.market}（<b>${v.n}</b>/${v.max}）${v.n >= v.max ? '全クリア' : ''}`,
+  howItWorks: '遊び方',
+  how: [
+    '<b>市場</b>は1日3ラウンド：<b>Moning</b>（朝）、<b>Belo</b>（昼）、そして<b>ボスの売り手</b>。ラウンドごとに売上目標があり、決まった数の<b>ハンド</b>と<b>捨て札</b>で達成します。',
+    '手札はビルムから配られます。最大5枚を選んでポーカーの役として出します。得点は<b>チップ×倍率</b>です。',
+    'ラウンドが終わるたびに<b>豚の牙</b>（お金）がもらえます。<b>Stoa</b>（売店）で、ガイドのBubu、役の強化、ガイド席の追加に使いましょう。',
+    '最初のガイドは<b>Lepei</b>。何もしない、売っても0の眠たいガイドです。席を温めているだけ。',
+    '<b>いとこ（Kazen）</b>と競争：Kazen Kev か Kazen Kat が同じ市場に店を出します。1ハンドずつ交代。いとこが先に目標に届いたら、そのラウンドは負け。市場を進むほど強くなります。',
+    'Stoaで<b>カイカイ</b>（食べ物）を買い、ラウンド中に食べると、ハンド+1、捨て札+1、手札の総入れ替え、次のハンドの倍率×2（ムームーのごちそう）が使えます。同じ<b>地方</b>のBubuを集めるとワントク（同郷）ボーナス。市場の間には、<b>PMV</b>で必ず何かが起こります。',
+    'ボスのラウンドは目標が大きく、ボス独自のルールがあります。Gordons まで {max} 人のボスを全員倒せば勝ちです。',
+  ],
+  note: '試作版です。4つのマークは Pis（漁師）、Hanta（狩人）、Pik（豚飼い）、Gaden（農家）。Bubuは州ごとに22人いて、その州のシンボルを身につけ、2つの能力を持っています。誰でも Bubu Ama（おじいちゃん）か Bubu Ina（おばあちゃん）として現れます。家族を導く長老たちを、愛情とユーモアをこめて描いた戯画です。トク・ピシンの名前や雰囲気、文化的な表現は、今後パプアニューギニアの方々に確認していただく予定です。',
+  soClose: 'あと少し！ ', anotherOne: 'もう一言',
+  earlyTaunts: ['お昼前にもう終わり？', 'わたしの屋台まで来られなかったね。', 'まだ準備中なのに、もう帰るの？'],
+  rivalTaunts: ['ごめんね、いとこ！ 親戚割引はないよ。', '同じおばあちゃん、違う運。', '勝ったお金でスコーンをおごってあげる。', 'おばさんによろしく。勝者より。'],
+  allDone: '{n}つの市場をすべて制覇', pomYours: 'ポートモレスビーはあなたのもの。', rivalFirst: '{short} で {name} が先に完売。', handsRanOut: '{short} でハンドが尽きた。',
+  beatEvery: 'しかも全ラウンドで {name} に勝った。', sales: '売上', handsPlayed: '出したハンド', biggestHand: '最高得点', guidesWith: '一緒のガイド',
+  playAgain: 'もう一度遊ぶ', tryAgain: 'もう一度挑戦',
+  handsTitle: '役', hand: '役', levelCol: 'レベル', chipsXMult: 'チップ×倍率', lv: 'Lv {n}', close: '閉じる',
+  handsNote: 'トク・ピシンの役名は雰囲気づけで、確認中です。StoaでStoriを買うと役のレベルが上がります。',
+  getApp: 'アプリにする', getMamai: 'Mamai をアプリに', ok: 'OK', offline: 'インストールすればネットなしで遊べます', installed: 'Mamai をインストールしました。ネットなしでも遊べます。',
+  appIos1: 'Safari の下（iPad は上）の<b>共有</b>をタップ', appIos2: '<b>ホーム画面に追加</b>を選び、<b>追加</b>',
+  appAnd1: 'ブラウザのメニューを開く', appAnd2: '<b>アプリをインストール</b>か<b>ホーム画面に追加</b>を選ぶ',
+  appMac1: 'ツールバーの<b>共有</b>か、<b>ファイル</b>メニューを開く', appMac2: '<b>Dockに追加</b>を選ぶ',
+  appFox1: 'パソコンの Firefox はアプリをインストールできません', appFox2: '<b>Chrome</b> か <b>Edge</b> でこのページを開き、<b>アプリにする</b>をクリック',
+  appDesk1: 'アドレスバー右の<b>インストール</b>アイコンをクリック', appDesk2: 'またはブラウザのメニューから<b>Mamai をインストール</b>',
+  tipTable: 'カードを選んで、真ん中をタップすると出せます。左の捨て札置き場をタップすると入れ替え。ビルムをタップで並べ替え。',
+  tipTouch: 'カードを上にはじいて選択。真ん中へスワイプで出す、捨て札置き場へスワイプで入れ替え。',
+  bossRound: 'ボスのラウンド！ {name}：「{says}」', bossLater: '{market}。今日のボス：{name}',
+  rivalEats: '{name} が {foods} を食べた', and: 'と', rivalSwaps: v => `${v.name} がカードを ${v.n} 枚入れ替えた`,
+  pickToPlay: '最大5枚を選んで、真ん中をタップして出しましょう。', noDiscards: 'このラウンドの捨て札はもうありません。', pickToSwap: '入れ替えたいカードを選んで、ここをタップ。',
+  discardPay: '捨て札で +${n}', soldFor: '{name} を ${n} で売った', rchief: '{who}{bubu}：{text}', rivalOwner: '{name} の ',
+  stallInfo: '{lvl}（{en}）：屋台はまだ静か。ボスが来る前に稼ごう。', laterToday: '今日のボス：', bossInfo: '{later}{name}。{text}',
+  needFull: 'ガイドが満席です。ビルムのガイドをタップして、先に1人売りましょう。', needPocket: 'ポケットが満杯です。先にカイカイを食べましょう。',
+  needTusks: v => `豚の牙があと ${v.n} 本必要です。`,
+  joins: '{name} がガイドに加わった', inPocket: '{name} をポケットに入れた', nowLevel: '{hand}がレベル{n}になった', circleGrown: 'ガイドの席が増えた',
+  stockCosts: '品物の入れ替えには豚の牙 {n} 本。', fiveMax: '最大5枚までです。', foodSays: '{name}：{text}',
+};
+
+STR.zh = {
+  moneyTip: '猪牙：你的钱', soundOn: '声音：开', soundOff: '声音：关', soundFx: '音效',
+  handsTip: '扑克牌型', newGame: '新游戏', toLight: '浅色背景', toDark: '深色背景', language: '语言',
+  marketOf: '第 {n}/{max} 个市场：{line}', salesTarget: '销售目标',
+  handsLeftTip: '剩余出牌', handsLeftAria: '剩余出牌 {n} 次', discLeftTip: '剩余弃牌', discLeftAria: '剩余弃牌 {n} 次',
+  deckTip: '布袋里剩下的牌', deckAria: '布袋里还有 {n} 张',
+  rivalBubus: '{name} 的 Bubu', rivalBubu: '{name} 的 {bubu}', rivalRacing: '{name} 正在和你抢同一个目标',
+  stallTip: '{name}（{en}）：摊位还很安静，先赚钱', bossLaterTip: '今天的老板：{name}，{role}。{text}', bossTip: '老板：{name}，{role}。{text}',
+  roundsAria: '这个市场的回合', marketsAria: '八个市场', lastHand: '上一手', total: '总计 {n}',
+  chips: '筹码', mult: '倍率', level: '{n} 级', handLevel: '{hand}，{n} 级', handLevelDot: '{hand} · {n} 级',
+  plusChips: '筹码 +{n}', plusMult: '倍率 +{n}', timesMult: '倍率 ×{n}', blocked: '无效', noScore: '{card}{why}，不计分',
+  cardChips: '{card}筹码 +{n}', cardName: '{suit} {rank}', regionStep: '{name} 老乡 ×{n}：{fx}', feastStep: 'Mumu 大餐：倍率 ×2',
+  guidesTitle: '向导：你的 Bubu', guidesAria: '向导：{max} 个座位已坐 {n} 个', setTitle: '{name} 老乡：{text}', setAria: '{en}加成，{n} 位 Bubu',
+  regionTip: '{name}（{en}）', regionMatch: '{name}（{en}）：加上你的向导共 {n} 位。{text}', sellFor: '卖出得 {tk}',
+  eatAria: '吃掉 {name}（{en}）：{text}', pocket: 'Kaikai 食物', wtAria: '{name}，{region}：{text}',
+  table: '牌桌', playPicked: '打出选中的牌', playFeast: '打出选中的牌（Mumu 大餐：倍率 ×2）',
+  deckPile: '布袋，{n} 张。点一下按{by}排序', byRank: '点数', bySuit: '花色', discPile: '弃掉选中的牌（剩余弃牌 {n} 次）',
+  yourTurn: '轮到你', theirTurn: '轮到 {name}', rivalPlayed: '<b>{name}</b> 打出了 {hand}',
+  takings: '{lvl}的收入', handsOver: '剩下的出牌', interest: '存款利息', bubuBonus: 'Bubu 奖励',
+  masinAria: 'Kina Masin：你赚到的', masinTap: '点一下停住转轮', tusksN: '{n} 根猪牙', spinning: '转动中', win: '赢得',
+  collect: '领取 {tk}，去 Stoa', spinningBtn: '转动中…',
+  rivalBeat: '你抢在 <b>{name}</b> 前面完成了！对方只有 {a}/{b}。{what}',
+  rivalShop: v => `对方买了：${v.list}${v.more ? '等' : ''}。`, rivalUpgrade: '对方升级了牌型。', rivalSaved: '对方把猪牙存起来了。',
+  she: '她', he: '他',
+  marketNofM: '第 {n}/{max} 个市场 · {lvl}', soldOutAt: '在 {short} 卖光了！', youBeat: '你打败了{role} {name}。',
+  lvlDoneAt: '{short} 的{lvl}完成了。', nextBoss: '下一个：老板 {name}。', nextLvl: '下一个：{lvl}，然后是老板 {name}。',
+  onPmv: '坐 PMV（小巴）去 {short}',
+  stoa: 'Stoa', afterMarket: '{market}之后', afterLvl: '{short} 的{lvl}之后', kaikaiName: 'Kaikai：{name}', kaikaiText: '{en}。{text}',
+  storiName: 'Stori：{hand}', storiText: '{hand}从 {a} 级升到 {b} 级：筹码 +{c}，倍率 +{m}。', circleName: '更多座位', circleText: '向导座位多一个（{a} → {b}）。',
+  guidesFullTip: '向导已满：先卖掉一位', pocketFullTip: '口袋满了：先吃掉一个',
+  itemTaken: '{name}，已买', itemGuidesFull: '{name}，向导已满', itemPocketFull: '{name}，口袋满了', itemBuy: '用 {n} 根猪牙买 {name}',
+  newStock: '换一批货', newStockFor: '用 {n} 根猪牙换一批货', catchPmv: '坐 PMV 去 {name}', face: '挑战 {name}', backFor: '回到市场：{lvl}',
+  lead: '坐着 PMV（小巴），一站一站地逛遍莫尔斯比港的八个大市场。在每个市场打出扑克牌型。你的目标是把布袋（bilum）里的牌卖出去，牌上画的就是货物：鱼、长矛、猪和菜园里的作物。爷爷（Bubu Ama）和奶奶（Bubu Ina）是你的向导，每一位都会把牌型的规则改一改，让你得更多分。',
+  start: '开始', raceKazens: '和表亲比赛', off: '不比', easy: '简单', hard: '困难',
+  furthest: v => `最远纪录：${v.market}（<b>${v.n}</b>/${v.max}）${v.n >= v.max ? '全部完成' : ''}`,
+  howItWorks: '玩法',
+  how: [
+    '每个<b>市场</b>是一天，分三个回合：<b>Moning</b>（早上）、<b>Belo</b>（中午），最后是<b>摊主老板</b>。每回合都有销售目标，你有几次<b>出牌</b>和<b>弃牌</b>机会来达成。',
+    '手牌从布袋里抽。最多选 5 张，按扑克牌型打出。得分 = <b>筹码 × 倍率</b>。',
+    '每回合结束后，你会得到<b>猪牙</b>（你的钱），可以在 <b>Stoa</b>（小卖店）买 Bubu 向导、升级牌型，或者买更多向导座位。',
+    '一开始你只有 <b>Lepei</b>，一个爱睡觉的向导，什么都不做，卖也卖不出钱，只是占个座位。',
+    '和<b>表亲（Kazen）</b>比赛：表亲 Kazen Kev 或 Kazen Kat 会在同一个市场摆摊。你们轮流出牌，一人一次。如果表亲先达到目标，这回合你就输了。市场越往后，表亲越厉害。',
+    '在 Stoa 买 <b>kaikai</b>（食物），回合中吃掉可以多一次出牌、多一次弃牌、整手换牌，或者来一顿 mumu 大餐让下一手倍率翻倍。凑齐同一<b>地区</b>的 Bubu 有老乡（Wantok）加成。市场之间，坐 <b>PMV</b> 时总会发生点什么。',
+    '老板回合目标更高，还有老板自己的规矩。一路打到 Gordons，打败全部 {max} 位老板就赢了。',
+  ],
+  note: '这是初版。四种花色是 Pis（渔民）、Hanta（猎人）、Pik（养猪人）和 Gaden（农夫）。一共有 22 位 Bubu，每个省一位，戴着该省的标志，各有两种能力。每一位都可能是 Bubu Ama（爷爷）或 Bubu Ina（奶奶）。他们是引导家族的长辈，以幽默和爱意画成的漫画形象。托克皮辛语的名字、语气和所有文化细节，之后都会请巴布亚新几内亚的朋友确认。',
+  soClose: '就差一点！', anotherOne: '再来一句',
+  earlyTaunts: ['还没到中午你就收摊了？', '你连我的摊位都没走到。', '我还在摆货，你已经走了。'],
+  rivalTaunts: ['对不起啦表亲！亲戚也不打折。', '同一个奶奶，不同的运气。', '我用赢的钱请你吃司康饼。', '替我问候阿姨。来自赢家。'],
+  allDone: '{n} 个市场全部完成', pomYours: '莫尔斯比港是你的了。', rivalFirst: '{name} 在 {short} 先卖光了。', handsRanOut: '在 {short} 出牌次数用完了。',
+  beatEvery: '而且你每一回合都赢了 {name}。', sales: '销售额', handsPlayed: '出牌次数', biggestHand: '最高一手', guidesWith: '同行的向导',
+  playAgain: '再玩一次', tryAgain: '再试一次',
+  handsTitle: '牌型', hand: '牌型', levelCol: '等级', chipsXMult: '筹码 × 倍率', lv: '{n} 级', close: '关闭',
+  handsNote: '托克皮辛语的牌型名只是点缀，还在确认中。在 Stoa 买 Stori 可以提升牌型等级。',
+  getApp: '安装应用', getMamai: '安装 Mamai', ok: '好', offline: '装到设备上后，没网也能玩', installed: 'Mamai 已安装，没网也能玩。',
+  appIos1: '点 Safari 底部（iPad 在顶部）的<b>分享</b>', appIos2: '选择<b>添加到主屏幕</b>，再点<b>添加</b>',
+  appAnd1: '打开浏览器菜单', appAnd2: '选择<b>安装应用</b>或<b>添加到主屏幕</b>',
+  appMac1: '点工具栏里的<b>分享</b>，或打开<b>文件</b>菜单', appMac2: '选择<b>添加到程序坞</b>',
+  appFox1: '电脑上的 Firefox 不能安装应用', appFox2: '用 <b>Chrome</b> 或 <b>Edge</b> 打开这个页面，再点<b>安装应用</b>',
+  appDesk1: '点地址栏右边的<b>安装</b>图标', appDesk2: '或打开浏览器菜单，选择<b>安装 Mamai</b>',
+  tipTable: '选好牌后点中间就能打出，点左边的弃牌堆可以换牌。点布袋可以排序。',
+  tipTouch: '把牌往上一弹就选中。滑到中间打出，滑到弃牌堆换牌。',
+  bossRound: '老板回合！{name}：“{says}”', bossLater: '{market}。今天的老板：{name}',
+  rivalEats: '{name} 吃了 {foods}', and: '和', rivalSwaps: v => `${v.name} 换了 ${v.n} 张牌`,
+  pickToPlay: '最多选 5 张牌，然后点中间打出。', noDiscards: '这回合没有弃牌机会了。', pickToSwap: '选好要换的牌，再点这里。',
+  discardPay: '弃牌得到 +${n}', soldFor: '{name} 卖了 ${n}', rchief: '{who}{bubu}：{text}', rivalOwner: '{name} 的 ',
+  stallInfo: '{lvl}（{en}）：摊位还很安静。老板来之前，能赚多少赚多少。', laterToday: '今天的老板：', bossInfo: '{later}{name}。{text}',
+  needFull: '向导已经满了。先在布袋里点一位向导把他卖掉。', needPocket: '口袋满了。先吃掉一个 kaikai。',
+  needTusks: v => `还差 ${v.n} 根猪牙。`,
+  joins: '{name} 成为你的向导', inPocket: '{name} 放进口袋了', nowLevel: '{hand}升到 {n} 级了', circleGrown: '向导座位变多了',
+  stockCosts: '换一批货要 {n} 根猪牙。', fiveMax: '最多 5 张牌。', foodSays: '{name}：{text}',
+};
+
+// tr() is the same lookup, for the few places where a local variable is called t
+const tr = (k, v) => t(k, v);
+function t(k, v = {}) {
+  let d = STR[LANG] && STR[LANG][k];
+  if (d == null) d = STR.en[k];
+  if (d == null) return k;
+  if (typeof d === 'function') return d(v);
+  if (Array.isArray(d)) return d.map(s => s.replace(/\{(\w+)\}/g, (_, x) => (v[x] != null ? v[x] : '')));
+  return d.replace(/\{(\w+)\}/g, (_, x) => (v[x] != null ? v[x] : ''));
+}
+
+/* ------------------------------------------------------------------
+   Game content in Japanese and Simplified Chinese. English lives in logic.js itself.
+   applyLang() copies the right language into WANTOK, BOSSES, MARKETS, KAIKAI, PMV_EVENTS, REGIONS,
+   LEVELS, HANDS and SUITS, keeping an English snapshot so you can always switch back.
+   Money in texts is written $n and drawn as pig tusks.
+------------------------------------------------------------------- */
+const DT = { ja: {}, zh: {} };
+
+DT.ja.wantok = {
+  kundu: { text: '倍率+4。カードを1枚だけ出すとチップ+30。', quip: 'クンドゥ太鼓より声が大きい。', shouts: ['太鼓がわたしに嫉妬してる！', 'これでも小声だよ。', 'ワニだって止まって聞くんだ。'] },
+  kumul: { text: '得点したAごとに倍率+6。得点したJ・Q・Kごとにチップ+10。', quip: '羽根飾りにも専用の席が要る。', shouts: ['羽根に気をつけて！', 'うしろに立たないで。幅が広いの。', 'これは小さいほうの頭飾りだよ。'] },
+  kokonas: { text: '得点したGadenごとに倍率+3。毎ラウンド後に$1。', quip: '木陰に座って手柄を取る。', shouts: ['あれはわたしが植えた。頭の中で。', '木陰もリーダーシップのうち。', '畑は勝手に育つ。わたしは監督係。'] },
+  famili: { text: '同じ数字のペア以上を含むと倍率+8。ほかのガイド1人につきチップ+8。', quip: 'いとこを14人全員連れてきた。', shouts: ['いとこたち、並んで！', 'それならいとこがいるよ。', 'ここにいる人はみんな親戚。'] },
+  mumu: { text: 'フラッシュとフルハウスは倍率×2。ストレートはチップ+30。', quip: '石を守る。何も分けない。', shouts: ['石にさわらないで！', 'まだできてない。いつもまだ。', 'わたしが言うまでムームーは開けないよ。'] },
+  singsing: { text: '5枚出すとチップ+60。捨て札するたびに$1。', quip: '3日間練習した。あと3日は踊る。', shouts: ['最初からもう一回！', '羽根がウォーミングアップ中。', '待って、2番があるんだ。'] },
+  kaukau: { text: '山札の残り1枚につきチップ+1。得点した2・3・4・5ごとに倍率+2。', quip: 'さつまいもについて熱く語る。', shouts: ['カウカウは付け合わせじゃない！', 'じいさんもカウカウを食べてた。敬意を。', 'この匂い？ これがリーダーシップ。'] },
+  saksak: { text: '残り捨て札1回につきチップ+20。使わなかったハンドはラウンド後に1つにつき$1。', quip: '貝殻を数える守銭奴のように捨て札を数える。', shouts: ['捨て札はとっておく。全部とっておく。', 'すねる理由になるカードは捨てるな。', 'ごちそうのために取っておく。次のごちそう。'] },
+  tackle: { text: 'ラウンド最後のハンドは倍率×2。ハイカード1枚だけならチップ+25。', quip: '最後の1分だけ目を覚ます。', shouts: ['ここからがわたしの1分！', 'いままでストレッチしてただけ。', '審判、ひとこといいかな。'] },
+  lakatoi: { text: '手札上限+1。毎ラウンド後に$1。', quip: 'その船には、いつもカード1枚分の空きがある。', shouts: ['もう1枚乗れるよ！', '海は道。わたしはゆっくり運転する。', '積み荷は無事。積み荷はいつも無事。'] },
+  kopi: { text: '毎ラウンド ハンド+1。残りハンドが3以上ならチップ+20。', quip: 'コーヒー9杯目。手が震えてる、いい意味で。', shouts: ['あと1杯で全部説明できる。', '震えてるのは世界のほう。', '10杯目。最高の気分。'] },
+  toksave: { text: '毎ラウンド 捨て札+1。利息の上限が$5から$8に上がる。', quip: '何でも知っている。2回言う。', shouts: ['それならもう知ってた。', 'さっきも言ったし、その前も言った。', 'ゆっくり3回説明するね。'] },
+  kina: { text: '毎ラウンド後に$3。得点したPikごとにチップ+15。', quip: 'ちょっとした手数料をとる。いつもちょっと。', shouts: ['ちょっとした手数料。ほんのちょっと。', '貝殻は積もるものさ。', 'キナも貝殻も敬意も受け付けます。'] },
+  panpaip: { text: 'ストレートは倍率+8。得点したカードごとに倍率+1。', quip: '1日じゅう、同じ曲を音階で吹く。', shouts: ['聞いて：笛が順番に並んでる。', '小さい笛、大きい笛、大きな気持ち。', '曲はひとつ。ひとつで十分。'] },
+  sakkol: { text: '得点したPisごとにチップ+15。3枚以下で出すと倍率+5。', quip: '魚に口笛を吹く。魚は困っている。', shouts: ['おいで、魚、おいで！', '一度サメを呼んだら、謝られた。', '魚はわたしの声を知ってる。無視するけど。'] },
+  riif: { text: '捨て札置き場のカード1枚につきチップ+2。フラッシュはチップ+25。', quip: 'ゆっくり、カラフル、魚にとても過保護。', shouts: ['何でもゆっくり育つ。わたしは遅くない。', '魚にも権利がある。', '色は生き方。'] },
+  kanu: { text: 'たどり着いた市場1つにつき倍率+1。4枚以上出すとチップ+20。', quip: '川は長い。話も長い。', shouts: ['川がわたしに話をしてくれた。', 'もうすぐ着く。いや、まだ着かない。', '漕げ、漕げ、カードはやってくる。'] },
+  tapa: { text: 'ワンペアとツーペアはチップ+20。得点した7ごとに倍率+7。', quip: '身につけるものは全部おそろい。全部。', shouts: ['帽子とベルトがおそろいなの、見て。', '柄は個性。', '持ち物にはみんな双子がいる。'] },
+  muruk: { text: '得点したHantaごとに倍率+4。スリーカードは倍率+8。', quip: '先に蹴る。質問はあと。鳥である。', shouts: ['走ってない、素早く移動してるだけ。', 'いまのは警告の蹴り。', 'わたしは鳥で、怒っている。'] },
+  trikangaru: { text: '手札に残ったカード1枚につき倍率+1。手札上限+1。', quip: 'ぶらさがっているだけで報酬をもらう。', shouts: ['ぶらさがるのも技術。', '落ちたんじゃない。降りたの。', 'ここなら誰にも見えない。'] },
+  karkar: { text: '毎ラウンド最初のハンドはチップ+40。ツーペアは倍率+6。', quip: '朝からゴロゴロ。ここぞで噴火。', shouts: ['煙は気にしないで。', 'いまはゴロゴロしてるだけ。いまはね。', '大丈夫、制御できてる。だいたい。'] },
+  wev: { text: 'このラウンドで出したハンド1つにつき倍率+2。毎ラウンド 捨て札+1。', quip: 'テーブルで波乗り。頼まれてもいないのに。', shouts: ['波に乗れ！', '大きいのが来る。大きい、大きいのが。', '波が来た。テーブルは水じゃないけど。'] },
+  lepei: { text: '何もしない。売っても0。席をふさいでいるだけ。', quip: '市場に来て、座った。', shouts: ['ぐう。わたしの番？', '席を支えてるの。', '誰にも頼まれてない。それが好き。'] },
+};
+DT.zh.wantok = {
+  kundu: { text: '倍率 +4。只打出一张牌时筹码 +30。', quip: '说话比昆杜鼓还响。', shouts: ['鼓都嫉妒我！', '这已经是我小声说话了。', '连鳄鱼都停下来听。'] },
+  kumul: { text: '每张计分的 A 倍率 +6。每张计分的 J、Q、K 筹码 +10。', quip: '羽毛头饰要单独占一个座位。', shouts: ['小心羽毛！', '别站我后面，我很宽。', '这是我的小头饰。'] },
+  kokonas: { text: '每张计分的 Gaden 倍率 +3。每回合结束得 $1。', quip: '坐在树荫下，功劳都算自己的。', shouts: ['那是我种的。在脑子里种的。', '乘凉也是一种领导力。', '菜园自己会长，我负责监督。'] },
+  famili: { text: '牌里有对子或更好的同点数牌型时倍率 +8。你每多一位向导筹码 +8。', quip: '把十四个表亲全带来了。', shouts: ['表亲们，排好队！', '这事我有个表亲能办。', '这里每个人都是我亲戚。'] },
+  mumu: { text: '同花和葫芦倍率 ×2。顺子筹码 +30。', quip: '守着烤石，什么都不分。', shouts: ['别碰石头！', '还没好。永远都还没好。', '我不说开，谁也不许打开 mumu。'] },
+  singsing: { text: '打出 5 张牌时筹码 +60。每次弃牌得 $1。', quip: '排练了三天，还要再表演三天。', shouts: ['从头再来一遍！', '羽毛在热身。', '等等，还有第二段。'] },
+  kaukau: { text: '抽牌堆每剩一张筹码 +1。每张计分的 2、3、4、5 倍率 +2。', quip: '对红薯有很多大声的意见。', shouts: ['红薯可不是配菜！', '我爷爷也吃红薯。尊重一点。', '闻到了吗？这就是领导力。'] },
+  saksak: { text: '每剩一次弃牌筹码 +20。回合结束时每剩一次出牌多得 $1。', quip: '数弃牌就像守财奴数贝壳。', shouts: ['弃牌留着，什么都留着。', '能让你生闷气的牌，千万别扔。', '留着办宴席。下一次宴席。'] },
+  tackle: { text: '每回合最后一手倍率 ×2。只有一张高牌时筹码 +25。', quip: '最后一分钟才醒过来。', shouts: ['现在是我的一分钟！', '我刚才只是在热身。', '裁判，我想说两句。'] },
+  lakatoi: { text: '手牌上限 +1。每回合结束得 $1。', quip: '船上总能再多装一张牌。', shouts: ['还能再上一张！', '海就是路，我开得很慢。', '货物没事。货物永远没事。'] },
+  kopi: { text: '每回合出牌 +1。剩余出牌 3 次以上时筹码 +20。', quip: '第九杯咖啡。手在抖，是好的那种抖。', shouts: ['再来一杯，我就能解释一切。', '我没抖，是世界在抖。', '第十杯。感觉棒极了。'] },
+  toksave: { text: '每回合弃牌 +1。利息上限从 $5 提高到 $8。', quip: '什么都知道，还要说两遍。', shouts: ['这我早就知道了。', '我刚才说过了，之前也说过。', '我慢慢说，说三遍。'] },
+  kina: { text: '每回合结束得 $3。每张计分的 Pik 筹码 +15。', quip: '收一点点手续费。永远是一点点。', shouts: ['一点点手续费，非常少。', '贝壳会越攒越多的，朋友。', '收基那，收贝壳，也收尊重。'] },
+  panpaip: { text: '顺子倍率 +8。每张计分的牌倍率 +1。', quip: '一整天只吹一首曲子，一级一级往上吹。', shouts: ['听：笛子是按顺序排的。', '小笛子，大笛子，大感情。', '一首曲子就够了。'] },
+  sakkol: { text: '每张计分的 Pis 筹码 +15。打出 3 张或更少时倍率 +5。', quip: '对着鱼吹口哨，鱼不知道该怎么办。', shouts: ['来呀，鱼，来呀！', '我叫过一次鲨鱼，它还道了歉。', '鱼认得我的声音，只是不理我。'] },
+  riif: { text: '弃牌堆每有一张牌筹码 +2。同花筹码 +25。', quip: '慢吞吞，五颜六色，特别护着鱼。', shouts: ['万物都慢慢长，我可不慢。', '鱼也有权利。', '颜色是一种生活方式。'] },
+  kanu: { text: '每到过一个市场倍率 +1。打出 4 张或更多时筹码 +20。', quip: '河很长，故事也很长。', shouts: ['河给我讲了个故事。', '快到了。不，还没快到。', '划呀划，牌会来的。'] },
+  tapa: { text: '一对和两对筹码 +20。每张计分的 7 倍率 +7。', quip: '身上穿戴的全都配套。全部。', shouts: ['看，我的帽子和腰带是一套的。', '花纹就是个性。', '我的东西都有双胞胎。'] },
+  muruk: { text: '每张计分的 Hanta 倍率 +4。三条倍率 +8。', quip: '先踢再问。是一只鸟。', shouts: ['我不是跑，我是快速移动。', '刚才那是警告的一脚。', '我是一只鸟，而且我很生气。'] },
+  trikangaru: { text: '手里每剩一张牌倍率 +1。手牌上限 +1。', quip: '挂在那儿就有工钱拿。', shouts: ['挂着也是一种本事。', '我不是掉下来，是降落。', '在这上面谁也看不见我。'] },
+  karkar: { text: '每回合第一手筹码 +40。两对倍率 +6。', quip: '一早上都在轰隆隆，关键时刻才喷发。', shouts: ['别在意那些烟。', '我现在只是轰隆隆而已。', '一切尽在掌握。大概吧。'] },
+  wev: { text: '本回合每已出一手倍率 +2。每回合弃牌 +1。', quip: '在牌桌上冲浪。没人叫他这么做。', shouts: ['赶上这个浪！', '大浪要来了，好大的浪。', '浪来了。可牌桌不是水啊。'] },
+  lepei: { text: '什么都不做，卖了也不值钱，只是占个座位。', quip: '来到市场，坐下了。', shouts: ['呼噜。轮到我了吗？', '我在给座位撑腰。', '没人叫我，我就喜欢这样。'] },
+};
+
+DT.ja.regions = { hailans: { en: '高地', text: 'ハイランドのBubu 1人につき倍率+1' }, momase: { en: 'モマセ', text: 'モマセのBubu 1人につきチップ+10' }, saut: { en: '南部', text: '南部のBubu 1人につき毎ラウンド後に豚の牙+1' }, ailans: { en: '島しょ', text: '島のBubu 2人で倍率×1.1、3人以上で×1.25' } };
+DT.zh.regions = { hailans: { en: '高地', text: '每位高地 Bubu 倍率 +1' }, momase: { en: '莫马塞', text: '每位莫马塞 Bubu 筹码 +10' }, saut: { en: '南部', text: '每位南部 Bubu 每回合结束多得 1 根猪牙' }, ailans: { en: '岛屿', text: '两位岛屿 Bubu 倍率 ×1.1，三位以上 ×1.25' } };
+
+DT.ja.kaikai = { sago: { en: 'サゴヤシのでんぷん', text: 'このラウンド ハンド+1。' }, kaukau: { en: 'さつまいも', text: 'このラウンド 捨て札+1。' }, kulau: { en: '青いココナッツ', text: '手札をまるごと無料で入れ替える。' }, mumu: { en: '石蒸し焼きのごちそう', text: '次のハンドは倍率×2。' } };
+DT.zh.kaikai = { sago: { en: '西米淀粉', text: '本回合出牌 +1。' }, kaukau: { en: '红薯', text: '本回合弃牌 +1。' }, kulau: { en: '青椰子', text: '免费把整手牌换成新牌。' }, mumu: { en: '地炉烤石大餐', text: '下一手倍率 ×2。' } };
+
+DT.ja.markets = [
+  'ご近所の市場。値段はやさしく、人は少なめ。', '北のほう。みんな顔見知り。', '官庁街のそば。昼休みの公務員でにぎわう。', 'ホホラのはずれ。新しい小屋を、売り手たちは満杯にしたい。',
+  '町のまんなか。朝早くから大にぎわい。', '海沿い。魚が上がる場所。', 'ハイウェイ沿い。町へ向かうPMVがここで止まる。', '一番大きな市場。モレスビーじゅうの人がここにいる。',
+];
+DT.zh.markets = [
+  '社区小市场。价格亲民，人不多。', '北边。人人都互相认识。', '靠近政府机关。午休的公务员都来这里。', '在霍霍拉那边。新搭的棚子，摊主们都想把它摆满。',
+  '在市中心。一大早就很热闹。', '在海边，鱼就是在这里上岸的。', '在公路边。进城的 PMV 都在这里停。', '最大的一个。莫尔斯比所有人都在这里。',
+];
+DT.ja.marketWord = '{short} 市場'; DT.zh.marketWord = '{short} 市场';
+
+DT.ja.levels = ['朝', '昼', 'ボス']; DT.zh.levels = ['早上', '中午', '老板'];
+
+DT.ja.bosses = {
+  bkaukau: { role: 'さつまいも売り', text: '1トエアまで値切る。捨て札が1回少ない。', says: 'これが最安値。そして最高値でもある。', taunts: ['目標は300キナなのに、小銭しか持ってこなかったの？', '家に帰ってカウカウを食べて、明日また来な。', 'うちの孫のほうが上手。しかも4歳。'] },
+  bpikjoe: { role: '豚売り', why: '脱走中', text: '豚が逃げ出した。Pikは得点しない。', says: '豚を見なかった？ でかいやつ。ジョーって呼ぶと来る。', taunts: ['自分の豚も見つけられない男に負けたね。', 'うちの豚のほうがまだ活躍した。逃げたけど。', '何か捕まえられるようになったら、また来な。'] },
+  bambrela: { role: '傘売り', why: 'ずぶ濡れ', text: '雨の中、笑っているのは彼だけ。Hantaは濡れて得点しない。', says: '雨はわたしの親友。', taunts: ['傘を買うべきだったね。いいカードも。', '傘は10キナ。その下で泣けばいい。', '雨はやんだ。でも運は始まらなかった。'] },
+  baibika: { role: '青菜売り', why: 'しおれた', text: '買う価値がある青菜はうちだけ、と言う。Gadenは得点しない。', says: 'あんたの青菜はくたびれてる。うちのは新鮮。', taunts: ['あんたの手札、うちの青菜より早くしおれた。', '新鮮な青菜、くたびれた客。', '何か植えてきな。そっちのほうが育つかも。'] },
+  bolgeta: { role: '何でも屋', text: '彼女の屋台があなたの屋台まではみ出してくる。手札が1枚少ない。', says: 'ちょっとどいて。石けんを置く場所がいるの。', taunts: ['何でも売ってるけど、勝てる手札だけは売ってない。必要だったのにね。', 'どいて。次のお客さんのほうが上手。', '返品なし、交換なし、やり直しなし。…まあ、1回だけね。'] },
+  bkapten: { role: '魚の親分', why: '売れない', text: 'コキで魚を売っていいのは彼だけ。Pisは得点しない。', says: 'わたしの魚。わたしの波止場。わたしのルール。', taunts: ['はるばるコキまで来て、魚に負けたね。', 'これはリリースだ。小さすぎる。', 'わたしの波止場、わたしのルール、あんたの負け。'] },
+  bsikon: { role: 'スコーン売り', why: 'おつりなし', text: '小銭しか受け取らない。J・Q・Kは得点しない。', says: 'お札はだめ。小銭だけ。', taunts: ['小銭、小さな手札、小さな得点。', 'はい、スコーン。必要そうな顔してるよ。', 'いまの勝負、生焼けだったね。'] },
+  bkwin: { role: '市場の女王', text: 'Gordonsは満員で、仕切っているのは彼女。捨て札なし。', says: 'ここのものは全部わたしを通る。', taunts: ['王冠まであと少し。でも「少し」は王冠じゃない。', 'Gordonsはあんたには大きすぎるよ、おちびさん。', 'モレスビーじゅうが見てた。全員ね。'] },
+};
+DT.zh.bosses = {
+  bkaukau: { role: '卖红薯的', text: '每一分钱都要讨价还价。弃牌少一次。', says: '这是我的最低价，也是我的最高价。', taunts: ['目标三百基那，你就带了这点零钱？', '回家吃点红薯，明天再来。', '我孙子都比你打得好，他才四岁。'] },
+  bpikjoe: { role: '卖猪的', why: '跑了', text: '他的猪跑了。Pik 不计分。', says: '有人看见一头猪吗？很大一头，叫它乔会答应。', taunts: ['你输给了一个连自己的猪都找不到的人。', '连我的猪都比你强，虽然它跑了。', '等你能抓住点什么再来吧。'] },
+  bambrela: { role: '卖伞的', why: '淋湿了', text: '下雨了，只有他一个人在笑。Hanta 被淋湿，不计分。', says: '雨是我最好的朋友。', taunts: ['你该买把伞的，再买几张好牌。', '一把伞十基那，你可以躲在下面哭。', '雨停了，你的运气却没来。'] },
+  baibika: { role: '卖青菜的', why: '蔫了', text: '说只有她的青菜才值得买。Gaden 不计分。', says: '你的菜蔫了，我的新鲜。', taunts: ['你的牌蔫得比我的菜还快。', '新鲜的青菜，蔫掉的玩家。', '去种点东西吧，说不定长得更好。'] },
+  bolgeta: { role: '什么都卖', text: '她的摊子摆到你的摊子上来了。手牌少一张。', says: '让一让，我要地方放肥皂。', taunts: ['我什么都卖，就是不卖能赢的牌。你偏偏需要。', '让一让，下一位客人比你强。', '不退款，不退货，没有第二次机会。好吧，一次。'] },
+  bkapten: { role: '鱼老大', why: '卖不掉', text: '在 Koki 只有他能卖鱼。Pis 不计分。', says: '我的鱼，我的码头，我的规矩。', taunts: ['大老远来到 Koki，结果输给了鱼。', '这条放回去，太小了。', '我的码头，我的规矩，你的失败。'] },
+  bsikon: { role: '卖司康饼的', why: '找不开', text: '只收零钱。J、Q、K 不计分。', says: '不收大钞，只要零钱。', taunts: ['零钱，小牌，小分数。', '来，吃个司康饼。你看起来很需要。', '这一局，半生不熟。'] },
+  bkwin: { role: '市场女王', text: 'Gordons 人山人海，由她说了算。不能弃牌。', says: '这里所有东西都要经过我。', taunts: ['离王冠就差一点。可差一点不是王冠。', 'Gordons 对你来说太大了，小家伙。', '整个莫尔斯比都看见了。所有人。'] },
+};
+
+DT.ja.pmv = {
+  rodblok: { name: 'Rodblok（検問）', text: '若者たちが道をふさいで「通行料」を求めている。', choices: [{ label: '$3 払う' }, { label: '待つ', note: '次のラウンド ハンド-1' }] },
+  pinat: { name: 'カイカイ売りの子ども', text: '子どもが窓の横を走りながら食べ物を売っている。', choices: [{ label: '$2 で1つ買う', note: 'カイカイをランダムに1つ' }, { label: 'いらない' }] },
+  wantok: { name: 'Bubuが乗ってきた', text: '一族のBubuが乗りこんできて、案内してくれると言う。いとこも同じバスに乗っている。', choices: [{ label: '席を詰める', note: 'あなたといとこに、Bubuが1人ずつ無料' }, { label: '寝たふりをする' }] },
+  bagarap: { name: 'PMVが故障', text: 'バスが壊れた。みんな降りて押す。', choices: [{ label: '押す', note: '次のラウンド 捨て札-1、運転手から$2' }, { label: '別のバスに乗る', note: '$2 かかる' }] },
+  singsing: { name: '車内でシンシン', text: 'シンシン（歌と踊り）の一団が、太鼓と歌でバスをいっぱいにする。', choices: [{ label: '一緒に歌う', note: '次のラウンド ハンド+1' }, { label: '寝て過ごす', note: '次のラウンド 捨て札+1' }] },
+  tusk: { name: '座席の下に何か', text: '座席の下を豚の牙が転がっている。', choices: [{ label: 'もらっておく', note: '+$2' }, { label: '運転手に渡す', note: '次のラウンド ハンド+1' }] },
+};
+DT.zh.pmv = {
+  rodblok: { name: 'Rodblok（路障）', text: '几个年轻人把路堵住了，要收“过路费”。', choices: [{ label: '付 $3' }, { label: '等着', note: '下回合出牌 -1' }] },
+  pinat: { name: '卖 kaikai 的小孩', text: '一个小孩跟着车窗跑，在卖吃的。', choices: [{ label: '$2 买一个', note: '随机一个 kaikai' }, { label: '不用了' }] },
+  wantok: { name: '一位 Bubu 上车了', text: '家族里的一位 Bubu 挤上车，说要给你当向导。你的表亲也在这辆车上。', choices: [{ label: '挪个位置', note: '你和表亲各得一位免费 Bubu' }, { label: '假装睡觉' }] },
+  bagarap: { name: 'PMV 坏了', text: '车坏了，大家都下去推车。', choices: [{ label: '推车', note: '下回合弃牌 -1，司机给你 $2' }, { label: '换一辆车', note: '花 $2' }] },
+  singsing: { name: '车上的 Singsing', text: '一群 singsing（歌舞）表演者用鼓声和歌声把车塞满了。', choices: [{ label: '一起唱', note: '下回合出牌 +1' }, { label: '睡过去', note: '下回合弃牌 +1' }] },
+  tusk: { name: '座位底下有东西', text: '你发现一根猪牙在座位底下滚来滚去。', choices: [{ label: '留着', note: '+$2' }, { label: '交给司机', note: '下回合出牌 +1' }] },
+};
+
+DT.ja.hands = { sf: 'ストレートフラッシュ', four: 'フォーカード', fh: 'フルハウス', flush: 'フラッシュ', straight: 'ストレート', three: 'スリーカード', twopair: 'ツーペア', pair: 'ワンペア', high: 'ハイカード' };
+DT.zh.hands = { sf: '同花顺', four: '四条', fh: '葫芦', flush: '同花', straight: '顺子', three: '三条', twopair: '两对', pair: '一对', high: '高牌' };
+DT.ja.suits = ['漁師', '狩人', '豚飼い', '農家']; DT.zh.suits = ['渔民', '猎人', '养猪人', '农夫'];
+DT.ja.modes = { easy: 'やさしい', hard: 'むずかしい' }; DT.zh.modes = { easy: '简单', hard: '困难' };
+
+/* English snapshot, taken once, so switching back restores the originals */
+let EN_SNAP = null;
+function snapEN() {
+  if (EN_SNAP) return;
+  const pick = (o, ks) => Object.fromEntries(ks.filter(k => o[k] != null).map(k => [k, Array.isArray(o[k]) ? o[k].slice() : o[k]]));
+  EN_SNAP = {
+    wantok: Object.fromEntries(Object.entries(WANTOK).map(([k, w]) => [k, pick(w, ['text', 'quip', 'shouts'])])),
+    regions: Object.fromEntries(Object.entries(REGIONS).map(([k, r]) => [k, pick(r, ['en', 'text'])])),
+    kaikai: Object.fromEntries(Object.entries(KAIKAI).map(([k, f]) => [k, pick(f, ['en', 'text'])])),
+    markets: MARKETS.map(m => pick(m, ['name', 'line'])),
+    levels: LEVELS.map(l => l.en),
+    bosses: Object.fromEntries(MARKETS.map(m => [m.boss.id, pick(m.boss, ['role', 'text', 'says', 'taunts', 'why'])])),
+    pmv: Object.fromEntries(PMV_EVENTS.map(e => [e.id, { name: e.name, text: e.text, choices: e.choices.map(c => pick(c, ['label', 'note'])) }])),
+    hands: Object.fromEntries(Object.entries(HANDS).map(([k, h]) => [k, h.name])),
+    suits: SUITS.map(s => s.en),
+    modes: Object.fromEntries(Object.entries(RIVAL_MODES).filter(([, m]) => m).map(([k, m]) => [k, m.label])),
+  };
+}
+function applyLang(lang) {
+  snapEN();
+  const D = lang === 'en' ? null : DT[lang], E = EN_SNAP;
+  for (const k of Object.keys(WANTOK)) Object.assign(WANTOK[k], E.wantok[k], D && D.wantok[k]);
+  for (const k of Object.keys(REGIONS)) Object.assign(REGIONS[k], E.regions[k], D && D.regions[k]);
+  for (const k of Object.keys(KAIKAI)) Object.assign(KAIKAI[k], E.kaikai[k], D && D.kaikai[k]);
+  MARKETS.forEach((m, i) => { m.name = D ? D.marketWord.replace('{short}', m.short) : E.markets[i].name; m.line = D ? D.markets[i] : E.markets[i].line; });
+  LEVELS.forEach((l, i) => { l.en = D ? D.levels[i] : E.levels[i]; });
+  MARKETS.forEach(m => { const b = m.boss; Object.assign(b, E.bosses[b.id], D && D.bosses[b.id]); });
+  for (const ev of PMV_EVENTS) { const src = (D && D.pmv[ev.id]) || E.pmv[ev.id]; ev.name = src.name; ev.text = src.text; ev.choices.forEach((c, i) => { const s = src.choices[i] || {}; c.label = s.label; if (s.note != null || c.note != null) c.note = s.note; }); }
+  for (const k of Object.keys(HANDS)) HANDS[k].name = D ? D.hands[k] : E.hands[k];
+  SUITS.forEach((s, i) => { s.en = D ? D.suits[i] : E.suits[i]; });
+  for (const [k, m] of Object.entries(RIVAL_MODES)) if (m) m.label = D ? D.modes[k] : E.modes[k];
+  LANG = lang;
+  if (typeof document !== 'undefined') document.documentElement.lang = LANG_TAG[lang];
+}
+
+applyLang(LANG);
+const LANG_SHORT = { en: 'EN', ja: '日', zh: '中' };
+/* light or dark: follows the device until you pick one with the sun/moon button */
+const THEME = () => { try { const s = localStorage.getItem('mamai-theme'); if (s === 'light' || s === 'dark') return s; } catch (e) {} return window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; };
+function applyTheme() {
+  const th = THEME(); document.documentElement.dataset.theme = th;
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = th === 'light' ? '#f3eadb' : '#15110f';
+}
+applyTheme();
+function setLang(l) { if (!LANGS[l]) return; applyLang(l); try { localStorage.setItem('mamai-lang', l); } catch (e) {} ui.boardBuilt = false; render(); }
 
 /* ------------------------------------------------------------------ UI */
 const $ = s => document.querySelector(s);
@@ -2532,7 +2996,7 @@ const cardFace = c => `<span class="cr">${rankLabel(c.rank)}</span>${suitSvg(c.s
 function suitSvg(s, cls) { return `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true"><use href="#suit-${SUITS[s].id}"/></svg>`; }
 function chiefArt(id, g, cls) { return artSvg(g === 'f' ? id + '-f' : id, cls); }
 function artSvg(id, cls) { return `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><use href="#w-${id}"/></svg>`; }
-const cardName = c => `${rankLabel(c.rank)} of ${SUITS[c.suit].name}`;
+const cardName = c => t('cardName', { rank: rankLabel(c.rank), suit: SUITS[c.suit].name });
 
 function cardHTML(c, o = {}) {
   const cls = ['card', 's' + c.suit];
@@ -2549,8 +3013,8 @@ function cardHTML(c, o = {}) {
 function wantokHTML(id, o = {}) {
   const w = WANTOK[id];
   const r = w.region, on = r && (wantokSets(S)[r] || 0) >= 2;
-  const badge = r ? `<span class="rg${on ? ' on' : ''}" title="${esc(REGIONS[r].name)} (${esc(REGIONS[r].en)})">${REGION_ICON(r)}</span>` : '';
-  return `<button class="wt${o.on ? ' on' : ''}${o.pop ? ' pop' : ''}${ui.talking === id ? ' talking' : ''}" data-act="pickw" data-id="${id}" style="--tint:${w.tint}" aria-label="${esc(w.name)}${r ? ', ' + esc(REGIONS[r].en) : ''}: ${esc(w.text)}">${chiefArt(w.art, genderOf(S, id), 'art')}<span class="nm">${esc(w.name)}</span>${badge}</button>`;
+  const badge = r ? `<span class="rg${on ? ' on' : ''}" title="${esc(t('regionTip', { name: REGIONS[r].name, en: REGIONS[r].en }))}">${REGION_ICON(r)}</span>` : '';
+  return `<button class="wt${o.on ? ' on' : ''}${o.pop ? ' pop' : ''}${ui.talking === id ? ' talking' : ''}" data-act="pickw" data-id="${id}" style="--tint:${w.tint}" aria-label="${esc(r ? t('wtAria', { name: w.name, region: REGIONS[r].en, text: w.text }) : w.name + ': ' + w.text)}">${chiefArt(w.art, genderOf(S, id), 'art')}<span class="nm">${esc(w.name)}</span>${badge}</button>`;
 }
 
 function shoutOf(st, res) {
@@ -2558,15 +3022,15 @@ function shoutOf(st, res) {
   return w && w.shouts && w.shouts.length ? w.shouts[(res.total + (st.chips || 0)) % w.shouts.length] : '';
 }
 function stepText(st, res, played) {
-  if (st.k === 'base') return `${HANDS[res.type].name}, level ${st.level}`;
-  if (st.k === 'card') { const c = played && played.find(x => x.id === st.id); const nm = c ? cardName(c) + ': ' : ''; return st.debuffed ? `${nm}${(S.twist && S.twist.why) || 'blocked'}, no score` : `${nm}+${st.c} Chips`; }
-  if (st.k === 'region') { const R0 = REGIONS[st.region]; return `${R0.name} wantoks x${st.count}: ${st.c ? '+' + st.c + ' Chips' : st.m ? '+' + st.m + ' Mult' : 'x' + st.x + ' Mult'}`; }
-  if (st.k === 'food') return 'Mumu feast: x2 Mult';
+  if (st.k === 'base') return t('handLevel', { hand: HANDS[res.type].name, n: st.level });
+  if (st.k === 'card') { const c = played && played.find(x => x.id === st.id); const nm = c ? cardName(c) + ': ' : ''; return st.debuffed ? t('noScore', { card: nm, why: (S.twist && S.twist.why) || t('blocked') }) : t('cardChips', { card: nm, n: st.c }); }
+  if (st.k === 'region') { const R0 = REGIONS[st.region]; return t('regionStep', { name: R0.name, n: st.count, fx: st.c ? t('plusChips', { n: st.c }) : st.m ? t('plusMult', { n: st.m }) : t('timesMult', { n: st.x }) }); }
+  if (st.k === 'food') return t('feastStep');
   const w = WANTOK[st.id];
   const bits = [];
-  if (st.c) bits.push(`+${st.c} Chips`);
-  if (st.m) bits.push(`+${st.m} Mult`);
-  if (st.x) bits.push(`x${st.x} Mult`);
+  if (st.c) bits.push(t('plusChips', { n: st.c }));
+  if (st.m) bits.push(t('plusMult', { n: st.m }));
+  if (st.x) bits.push(t('timesMult', { n: st.x }));
   const sh = shoutOf(st, res);
   return `${w.name}: ${bits.join(' ')}${sh ? ' \u201c' + sh + '\u201d' : ''}`;
 }
@@ -2579,7 +3043,7 @@ function readoutHTML() {
     const chips = last ? a.res.chips : st.chips, mult = last ? a.res.mult : st.mult;
     return `<div class="readout"><div class="ro-name">${HANDS[a.res.type].name}<small>${HANDS[a.res.type].tp}</small></div>
       <div class="ro-sum"><span class="c">${chips}</span><span class="x">x</span><span class="m">${Number.isInteger(mult) ? mult : mult.toFixed(1)}</span></div>
-      <div class="ro-note live">${last ? 'Total ' + a.res.total : esc(stepText(st, a.res, a.played))}</div></div>`;
+      <div class="ro-note live">${last ? t('total', { n: a.res.total }) : esc(stepText(st, a.res, a.played))}</div></div>`;
   }
   const sel = S.hand.filter(c => S.sel.has(c.id));
   if (sel.length) {
@@ -2588,7 +3052,7 @@ function readoutHTML() {
       <div class="ro-sum"><span class="c">${pv.chips}</span><span class="x">x</span><span class="m">${pv.mult}</span></div></div>`;
   }
   const l = S.last;
-  return l ? `<div class="readout quiet" title="Last hand"><div class="ro-name">${HANDS[l.type].name}</div><div class="ro-sum">+${l.total}</div></div>` : '';
+  return l ? `<div class="readout quiet" title="${t('lastHand')}"><div class="ro-name">${HANDS[l.type].name}</div><div class="ro-sum">+${l.total}</div></div>` : '';
 }
 
 function infoHTML() {
@@ -2598,7 +3062,7 @@ function infoHTML() {
   }
   const w = WANTOK[id];
   const canSell = !ui.busy;
-  return `<div class="wt-info"><span><b>${esc(bubuName(S, id))}</b> ${tuskify(esc(w.text))} <em class="quip">${esc(quipFor(w, genderOf(S, id)))}</em><em class="quip says">\u201c${esc(w.shouts ? w.shouts[(ui.shoutN || 0) % w.shouts.length] : '')}\u201d</em></span>${canSell ? `<button class="sell" data-act="sell" data-id="${id}">Sell for ${TK(sellPrice(id))}</button>` : ''}</div>`;
+  return `<div class="wt-info"><span><b>${esc(bubuName(S, id))}</b> ${tuskify(esc(w.text))} <em class="quip">${esc(quipFor(w, genderOf(S, id)))}</em><em class="quip says">\u201c${esc(w.shouts ? w.shouts[(ui.shoutN || 0) % w.shouts.length] : '')}\u201d</em></span>${canSell ? `<button class="sell" data-act="sell" data-id="${id}">${t('sellFor', { tk: TK(sellPrice(id)) })}</button>` : ''}</div>`;
 }
 
 function bilumHTML() {
@@ -2609,8 +3073,8 @@ function bilumHTML() {
     cells.push(id ? wantokHTML(id, { on: ui.picked === id, pop: lit === id }) : '<div class="slot"></div>');
   }
   const sets = wantokSets(S);
-  const setChips = Object.keys(sets).map(r => `<span class="set" title="${esc(REGIONS[r].name)} wantoks: ${esc(REGIONS[r].text)}" aria-label="${esc(REGIONS[r].en)} bonus, ${sets[r]} Bubus">${REGION_ICON(r)}${sets[r]}</span>`).join('');
-  return `<div class="bilum"><div class="bilum-label" title="Guides: your Bubus" aria-label="Guides: ${S.wantok.length} of ${S.slots} seats">${IC('guides')}<span>${S.wantok.length}/${S.slots}</span>${setChips}</div><div class="trayrow"><div class="slots">${cells.join('')}</div>${pocketHTML()}</div>${infoHTML()}</div>`;
+  const setChips = Object.keys(sets).map(r => `<span class="set" title="${esc(t('setTitle', { name: REGIONS[r].name, text: REGIONS[r].text }))}" aria-label="${esc(t('setAria', { en: REGIONS[r].en, n: sets[r] }))}">${REGION_ICON(r)}${sets[r]}</span>`).join('');
+  return `<div class="bilum"><div class="bilum-label" title="${t('guidesTitle')}" aria-label="${esc(t('guidesAria', { n: S.wantok.length, max: S.slots }))}">${IC('guides')}<span>${S.wantok.length}/${S.slots}</span>${setChips}</div><div class="trayrow"><div class="slots">${cells.join('')}</div>${pocketHTML()}</div>${infoHTML()}</div>`;
 }
 /* the kaikai pocket: two slots; tap food to eat it during a round */
 function pocketHTML() {
@@ -2618,14 +3082,16 @@ function pocketHTML() {
   const cells = Array.from({ length: FOOD_SLOTS }, (_, i) => {
     const f = food[i]; if (!f) return '<span class="food empty" aria-hidden="true"></span>';
     const k = KAIKAI[f], can = live && canEat(S, i);
-    return `<button class="food" data-act="eat" data-i="${i}" ${can ? '' : 'disabled'} title="${esc(k.name)} (${esc(k.en)}): ${esc(k.text)}" aria-label="Eat ${esc(k.name)}, ${esc(k.en)}: ${esc(k.text)}">${FOOD_ICON(f)}</button>`;
+    return `<button class="food" data-act="eat" data-i="${i}" ${can ? '' : 'disabled'} title="${esc(k.name)} (${esc(k.en)}): ${esc(k.text)}" aria-label="${esc(t('eatAria', { name: k.name, en: k.en, text: k.text }))}">${FOOD_ICON(f)}</button>`;
   }).join('');
-  return `<div class="pocket" aria-label="Kaikai">${cells}</div>`;
+  return `<div class="pocket" aria-label="${t('pocket')}">${cells}</div>`;
 }
 
 function headerHTML() {
-  const rd = ui.screen === 'title' ? '' : `<span class="chip money" title="Pig tusks: your money">${TK(S.kina)}</span>`;
-  const btns = ui.screen === 'title' ? '' : `<button class="ghost icon" data-act="sound" aria-pressed="${sfx.on}" title="Sound ${sfx.on ? 'on' : 'off'}" aria-label="Sound effects">${IC(sfx.on ? 'sound' : 'mute')}</button><button class="ghost icon" data-act="hands" title="Poker hands" aria-label="Poker hands">${IC('list')}</button><button class="ghost icon" data-act="restart" title="New game" aria-label="New game">${IC('restart')}</button>`;
+  const rd = ui.screen === 'title' ? '' : `<span class="chip money" title="${t('moneyTip')}">${TK(S.kina)}</span>`;
+  const light = THEME() === 'light';
+  const always = `<button class="ghost icon" data-act="theme" title="${light ? t('toDark') : t('toLight')}" aria-label="${light ? t('toDark') : t('toLight')}">${IC(light ? 'moon' : 'sunmode')}</button><button class="ghost icon langbtn" data-act="lang" title="${t('language')}: ${LANGS[LANG]}" aria-label="${t('language')}: ${LANGS[LANG]}">${LANG_SHORT[LANG]}</button>`;
+  const btns = always + (ui.screen === 'title' ? '' : `<button class="ghost icon" data-act="sound" aria-pressed="${sfx.on}" title="${sfx.on ? t('soundOn') : t('soundOff')}" aria-label="${t('soundFx')}">${IC(sfx.on ? 'sound' : 'mute')}</button><button class="ghost icon" data-act="hands" title="${t('handsTip')}" aria-label="${t('handsTip')}">${IC('list')}</button><button class="ghost icon" data-act="restart" title="${t('newGame')}" aria-label="${t('newGame')}">${IC('restart')}</button>`);
   return `<div class="bar"><div class="brand">MAMAI<i></i></div>${rd}${btns}</div>`;
 }
 
@@ -2634,23 +3100,23 @@ function asideHTML() {
   const pct = Math.min(100, Math.round(100 * S.score / target));
   const tw = S.twist, boss = curBoss();
   return `
-    <div class="rhead" title="Market ${S.round} of ${MAX_ROUND}: ${esc(MARKETS[S.round - 1].line)}"><div class="round-name">${MARKETS[S.round - 1].name}</div>${dayHTML()}</div>
+    <div class="rhead" title="${esc(t('marketOf', { n: S.round, max: MAX_ROUND, line: MARKETS[S.round - 1].line }))}"><div class="round-name">${MARKETS[S.round - 1].name}</div>${dayHTML()}</div>
     ${tw ? bossHTML(tw) : stallHTML()}
-    <div class="target" title="Sales target"><div class="big"><span>${S.score}</span><span class="of">/</span><span class="goal">${IC('target', 'tg')}${target}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
+    <div class="target" title="${t('salesTarget')}"><div class="big"><span>${S.score}</span><span class="of">/</span><span class="goal">${IC('target', 'tg')}${target}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>
     <div class="stats">
-      <div class="stat hands" title="Hands left" aria-label="${S.handsLeft} hands left">${IC('hand')}<div class="n">${S.handsLeft}</div></div>
-      <div class="stat disc" title="Discards left" aria-label="${S.discardsLeft} discards left">${IC('disc')}<div class="n">${S.discardsLeft}</div></div>
-      <div class="stat deck" title="Cards left in your bilum" aria-label="${S.deck.length} cards in your bilum">${IC('bag')}<div class="n">${S.deck.length}</div></div>
+      <div class="stat hands" title="${t('handsLeftTip')}" aria-label="${t('handsLeftAria', { n: S.handsLeft })}">${IC('hand')}<div class="n">${S.handsLeft}</div></div>
+      <div class="stat disc" title="${t('discLeftTip')}" aria-label="${t('discLeftAria', { n: S.discardsLeft })}">${IC('disc')}<div class="n">${S.discardsLeft}</div></div>
+      <div class="stat deck" title="${t('deckTip')}" aria-label="${t('deckAria', { n: S.deck.length })}">${IC('bag')}<div class="n">${S.deck.length}</div></div>
     </div>
     ${R ? rivalRowHTML() : ''}
     ${readoutHTML()}`;
 }
 
 function rivalRowHTML() {
-  const t = targetOf(R), shown = Math.min(ui.rShown, t), pct = Math.min(100, Math.round(100 * shown / t));
-  const chiefs = R.wantok.map(id => { const w = WANTOK[id]; return `<button class="rc${ui.talking === id ? ' talking' : ''}" style="--tint:${w.tint}" data-act="rchief" data-id="${id}" title="${esc(bubuName(R, id))}: ${esc(w.text)}" aria-label="${esc(R.name)}'s ${esc(bubuName(R, id))}">${chiefArt(w.art, genderOf(R, id), '')}</button>`; }).join('');
-  return `<div class="rivalbox">${chiefs ? `<div class="rchiefs" aria-label="${esc(R.name)}'s Bubus">${chiefs}</div>` : ''}
-    <div class="rivalrow" title="${esc(R.name)} is racing you to the same target" aria-label="${esc(R.name)}: ${shown}"><span class="rf">${chiefArt('rival', R.g, '')}</span><div class="rbar"><i style="width:${pct}%"></i></div><b>${shown}</b></div></div>`;
+  const tg = targetOf(R), shown = Math.min(ui.rShown, tg), pct = Math.min(100, Math.round(100 * shown / tg));
+  const chiefs = R.wantok.map(id => { const w = WANTOK[id]; return `<button class="rc${ui.talking === id ? ' talking' : ''}" style="--tint:${w.tint}" data-act="rchief" data-id="${id}" title="${esc(bubuName(R, id))}: ${esc(w.text)}" aria-label="${esc(t('rivalBubu', { name: R.name, bubu: bubuName(R, id) }))}">${chiefArt(w.art, genderOf(R, id), '')}</button>`; }).join('');
+  return `<div class="rivalbox">${chiefs ? `<div class="rchiefs" aria-label="${esc(t('rivalBubus', { name: R.name }))}">${chiefs}</div>` : ''}
+    <div class="rivalrow" title="${esc(t('rivalRacing', { name: R.name }))}" aria-label="${esc(R.name)}: ${shown}"><span class="rf">${chiefArt('rival', R.g, '')}</span><div class="rbar"><i style="width:${pct}%"></i></div><b>${shown}</b></div></div>`;
 }
 // The button row is gone: the table is the controls (tap the middle to play, the red pile to discard,
 // the draw pile to sort). Kept as a function so the layout code still has an #actions box to measure.
@@ -2666,8 +3132,8 @@ function actionsHTML() {
 function playSkeleton() {
   return `<div class="table"><aside class="panel" id="aside"></aside><section class="board">
     <div id="bilumwrap"></div>
-    <div class="felt" id="felt" role="group" aria-label="The card table">
-      <div class="zone" id="zone" data-act="play" role="button" tabindex="0" aria-label="Play the picked cards"><span id="zlabel"></span><span id="zgo" aria-hidden="true"></span></div>
+    <div class="felt" id="felt" role="group" aria-label="${t('table')}">
+      <div class="zone" id="zone" data-act="play" role="button" tabindex="0" aria-label="${t('playPicked')}"><span id="zlabel"></span><span id="zgo" aria-hidden="true"></span></div>
       <div class="pile" id="discpile" data-act="discard" role="button" tabindex="0"></div><div class="pile" id="deckpile" data-act="sortnext" role="button" tabindex="0"></div>
       <div class="cards" id="cards"></div>
       <div class="tally" id="tally" aria-live="polite"></div>
@@ -2695,14 +3161,14 @@ function renderPlay() {
 /* Moning and Belo: the stalls are empty and the boss has not turned up yet, you are just earning */
 function stallHTML() {
   const l = LEVELS[S.stage || 0];
-  return `<button class="boss empty" data-act="stallinfo" title="${esc(l.name)} (${esc(l.en)}): quiet stalls, just earning"><span class="stg">${IC(S.stage ? 'sun' : 'rise')}</span><span class="bn">${esc(l.name)}</span></button>`;
+  return `<button class="boss empty" data-act="stallinfo" title="${esc(t('stallTip', { name: l.name, en: l.en }))}"><span class="stg">${IC(S.stage ? 'sun' : 'rise')}</span><span class="bn">${esc(l.name)}</span></button>`;
 }
 /* the boss round: the boss stands behind the table at their stall */
 function bossHTML(b, later) {
-  return `<button class="boss${later ? ' later' : ''}" data-act="bossinfo" title="${later ? 'Boss later today: ' : 'Boss: '}${esc(b.name)}, ${esc(b.role)}. ${esc(b.text)}"><span class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}${later ? IC('clock', 'later-ic') : ''}</span><span class="bn">${esc(b.name)}</span>${ruleIcon(b)}</button>`;
+  return `<button class="boss${later ? ' later' : ''}" data-act="bossinfo" title="${esc(t(later ? 'bossLaterTip' : 'bossTip', { name: b.name, role: b.role, text: b.text }))}"><span class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}${later ? IC('clock', 'later-ic') : ''}</span><span class="bn">${esc(b.name)}</span>${ruleIcon(b)}</button>`;
 }
 /* money is counted in pig tusks: TK(n) draws the tusk and the number; tuskify turns any "$n" in a text into tusks */
-const TK = (n, cls = '') => `<span class="tk${cls ? ' ' + cls : ''}" aria-label="${n} pig tusk${n === 1 ? '' : 's'}"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tusk"/></svg>${n}</span>`;
+const TK = (n, cls = '') => `<span class="tk${cls ? ' ' + cls : ''}" aria-label="${t('tusksN', { n })}"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#tusk"/></svg>${n}</span>`;
 const tuskify = html => String(html).replace(/\$(\d+)/g, (_, n) => TK(+n));
 /* icons: IC('hand') draws one; every icon that stands in for words keeps them as a tooltip and for screen readers */
 const IC = (id, cls = '') => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${id}"/></svg>`;
@@ -2724,7 +3190,7 @@ const curBoss = () => MARKETS[Math.min(S.round, MAX_ROUND) - 1].boss;
 /* the day at one market: Moning, Belo, then the boss */
 function dayHTML(shown) {
   const st = shown == null ? (S.stage || 0) : shown, b = curBoss();
-  return `<ol class="day" aria-label="Rounds at this market">${LEVELS.map((l, i) => {
+  return `<ol class="day" aria-label="${t('roundsAria')}">${LEVELS.map((l, i) => {
     const cls = i < st ? 'done' : i === st ? 'here' : '';
     const label = i === BOSS_STAGE ? chiefArt(b.id, b.g, 'bf') : IC(i === 0 ? 'rise' : 'sun');
     return `<li class="${cls}${i === BOSS_STAGE ? ' bosslvl' : ''}"${i === st ? ' aria-current="step"' : ''} title="${esc(l.name)} (${esc(l.en)})" aria-label="${esc(l.name)}">${label}</li>`;
@@ -2732,7 +3198,7 @@ function dayHTML(shown) {
 }
 /* The PMV route: eight stops. cur = the market you are at (0 = not started, 9 = all done). */
 function routeHTML(cur, stuck, full) {
-  return `<ol class="route${full ? ' full' : ''}" aria-label="The eight markets">${MARKETS.map((m, i) => {
+  return `<ol class="route${full ? ' full' : ''}" aria-label="${t('marketsAria')}">${MARKETS.map((m, i) => {
     const n = i + 1, st = n < cur ? 'done' : n === cur ? (stuck ? 'stuck' : 'here') : '';
     const b = m.boss;
     return `<li class="${st}"${n === cur ? ' aria-current="step"' : ''} title="${esc(m.name)}: ${esc(b.name)}"><i style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}${n < cur ? '<b>\u2713</b>' : ''}</i><span>${m.short}</span></li>`;
@@ -2742,14 +3208,14 @@ function routeHTML(cur, stuck, full) {
 function rivalPayoutHTML() {
   const bought = ui.rivalBought.filter(it => it.kind === 'wantok').map(it => bubu(it.g) + ' ' + WANTOK[it.id].name);
   const other = ui.rivalBought.filter(it => it.kind !== 'wantok').length;
-  const P = R.g === 'f' ? 'She' : 'He';
-  const what = bought.length ? `${P} went shopping: ${bought.join(', ')}${other ? ' and more' : ''}.` : other ? `${P} bought a hand upgrade.` : `${P} saved the tusks.`;
-  return `<div class="rivalnote"><span class="rf">${chiefArt('rival', R.g, '')}</span><div>You beat <b>${esc(R.name)}</b> to it. ${P} had ${Math.min(R.score, targetOf(R))} of ${targetOf(R)}. ${esc(what)}</div></div>`;
+  const P = R.g === 'f' ? t('she') : t('he');
+  const what = bought.length ? t('rivalShop', { they: P, list: bought.join(', '), more: other }) : other ? t('rivalUpgrade', { they: P }) : t('rivalSaved', { they: P });
+  return `<div class="rivalnote"><span class="rf">${chiefArt('rival', R.g, '')}</span><div>${t('rivalBeat', { name: esc(R.name), they: P, a: Math.min(R.score, targetOf(R)), b: targetOf(R), what: esc(what) })}</div></div>`;
 }
 /* ---- the Kina Masin: the payout as a slot machine. Each line's reels spin and land in turn, then the WIN. ---- */
 function slotRows(p) {
-  return [[IC(S.stage === BOSS_STAGE ? 'target' : S.stage ? 'sun' : 'rise'), p.base, `${LEVELS[S.stage].name} takings`], [IC('hand') + `<small>x${S.handsLeft}</small>`, p.spare, 'Hands left over'], [IC('interest'), p.interest, 'Savings interest']]
-    .concat(p.shell ? [[IC('guides'), p.shell, 'Bubu bonuses']] : []);
+  return [[IC(S.stage === BOSS_STAGE ? 'target' : S.stage ? 'sun' : 'rise'), p.base, t('takings', { lvl: LEVELS[S.stage].name })], [IC('hand') + `<small>x${S.handsLeft}</small>`, p.spare, t('handsOver')], [IC('interest'), p.interest, t('interest')]]
+    .concat(p.shell ? [[IC('guides'), p.shell, t('bubuBonus')]] : []);
 }
 function reels(v, width, spinning) {
   const ds = String(v).padStart(width, ' ').split('');
@@ -2760,18 +3226,18 @@ function reels(v, width, spinning) {
 function masinHTML(p) {
   const rows = slotRows(p), sl = ui.slot || { n: rows.length + 1, done: true }, done = sl.done;
   const coins = done && !REDUCED ? `<div class="coins" aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<i style="left:${(i * 6.3 + (i % 3) * 3) % 96}%;animation-delay:${(i % 8) * 0.09}s;--sp:${0.9 + (i % 5) * 0.15}s"><svg viewBox="0 0 24 24"><use href="#tusk"/></svg></i>`).join('')}</div>` : '';
-  return `<div class="masin${done ? ' won' : ''}" data-act="slotskip" role="group" aria-label="Kina Masin: what you earned"${done ? '' : ' title="Tap to stop the reels"'}>
+  return `<div class="masin${done ? ' won' : ''}" data-act="slotskip" role="group" aria-label="${t('masinAria')}"${done ? '' : ` title="${t('masinTap')}"`}>
     <div class="bulbs" aria-hidden="true"></div>
     <div class="mhead"><span>Kina Masin</span></div>
     <div class="mrows">${rows.map(([label, v, words], i) => {
       const landed = i < sl.n;
-      return `<div class="mrow${landed ? ' land' : ''}" title="${esc(words)}"><span class="ml" aria-label="${esc(words)}">${label}</span><span class="mv" aria-label="${landed ? v + ' pig tusks' : 'spinning'}"><b class="tkb"><svg viewBox="0 0 24 24"><use href="#tusk"/></svg></b>${reels(v, 2, !landed)}</span></div>`;
+      return `<div class="mrow${landed ? ' land' : ''}" title="${esc(words)}"><span class="ml" aria-label="${esc(words)}">${label}</span><span class="mv" aria-label="${landed ? t('tusksN', { n: v }) : t('spinning')}"><b class="tkb"><svg viewBox="0 0 24 24"><use href="#tusk"/></svg></b>${reels(v, 2, !landed)}</span></div>`;
     }).join('')}</div>
-    <div class="mwin${done ? ' land' : ''}" aria-live="polite"><span class="ml">Win</span><span class="mv" aria-label="${done ? p.total + ' pig tusks' : 'spinning'}"><b class="tkb"><svg viewBox="0 0 24 24"><use href="#tusk"/></svg></b>${reels(p.total, 3, !done)}</span></div>
+    <div class="mwin${done ? ' land' : ''}" aria-live="polite"><span class="ml">${t('win')}</span><span class="mv" aria-label="${done ? t('tusksN', { n: p.total }) : t('spinning')}"><b class="tkb"><svg viewBox="0 0 24 24"><use href="#tusk"/></svg></b>${reels(p.total, 3, !done)}</span></div>
     <div class="lever${sl.n === 0 && !done ? ' pull' : ''}" aria-hidden="true"><i></i></div>
     ${coins}
   </div>
-  <button class="btn go" data-act="market" ${done ? '' : 'disabled'}>${done ? `Collect ${TK(p.total)} and go to the Stoa` : 'Spinning...'}</button>`;
+  <button class="btn go" data-act="market" ${done ? '' : 'disabled'}>${done ? t('collect', { tk: TK(p.total) }) : t('spinningBtn')}</button>`;
 }
 function runSlot() {
   const rows = slotRows(S.payout).length;
@@ -2807,7 +3273,7 @@ const BUS = `<svg class="bus" viewBox="0 0 160 70" aria-hidden="true"><g class="
 function pmvHTML() {
   const ev = ui.event, next = MARKETS[Math.min(S.round, MAX_ROUND - 1)];
   return `<div class="center-col"><div class="sheet pmv">
-    <div class="tag">On the PMV to ${esc(next.short)}</div>
+    <div class="tag">${esc(t('onPmv', { short: next.short }))}</div>
     ${BUS}
     <h2>${esc(ev.name)}</h2>
     <p class="round-sub" style="margin:-4px 0 0">${esc(ev.text)}</p>
@@ -2821,13 +3287,13 @@ function pmvHTML() {
 function payoutHTML() {
   const p = S.payout;
   return `<div class="center-col"><div class="sheet">
-    <div class="tag">Market ${S.round} of ${MAX_ROUND} · ${LEVELS[S.stage].name}</div>
+    <div class="tag">${t('marketNofM', { n: S.round, max: MAX_ROUND, lvl: LEVELS[S.stage].name })}</div>
     ${S.stage === BOSS_STAGE
-      ? `<h2>Sold out at ${MARKETS[S.round - 1].short}.</h2>
-    <p class="round-sub" style="margin:-6px 0 0">You beat ${esc(curBoss().name)}, the ${esc(curBoss().role.toLowerCase())}.</p>
+      ? `<h2>${t('soldOutAt', { short: MARKETS[S.round - 1].short })}</h2>
+    <p class="round-sub" style="margin:-6px 0 0">${esc(t('youBeat', { name: curBoss().name, role: LANG === 'en' ? curBoss().role.toLowerCase() : curBoss().role }))}</p>
     ${routeHTML(S.round + 1)}`
-      : `<h2>${LEVELS[S.stage].name} done at ${MARKETS[S.round - 1].short}.</h2>
-    <p class="round-sub" style="margin:-6px 0 0">Next: ${S.stage + 1 === BOSS_STAGE ? `the boss, ${esc(curBoss().name)}` : `${LEVELS[S.stage + 1].name}, then the boss, ${esc(curBoss().name)}`}.</p>
+      : `<h2>${t('lvlDoneAt', { lvl: LEVELS[S.stage].name, short: MARKETS[S.round - 1].short })}</h2>
+    <p class="round-sub" style="margin:-6px 0 0">${esc(S.stage + 1 === BOSS_STAGE ? t('nextBoss', { name: curBoss().name }) : t('nextLvl', { lvl: LEVELS[S.stage + 1].name, name: curBoss().name }))}</p>
     ${dayHTML(S.stage + 1)}`}
     ${R ? rivalPayoutHTML() : ''}
     ${masinHTML(p)}
@@ -2840,40 +3306,40 @@ function itemHTML(it, i) {
   let reg = '';
   if (it.kind === 'wantok') {
     const w = WANTOK[it.id]; tile = chiefArt(w.art, it.g, ''); name = bubu(it.g) + ' ' + w.name; text = w.text; quip = quipFor(w, it.g); tint = w.tint;
-    if (w.region) { const have = S.wantok.filter(id => REGION_OF[id] === w.region).length; reg = `<span class="reg${have ? ' match' : ''}" title="${esc(REGIONS[w.region].name)} (${esc(REGIONS[w.region].en)})${have ? ': makes ' + (have + 1) + ' with your guides. ' + esc(REGIONS[w.region].text) : ''}">${REGION_ICON(w.region)}${have ? have + 1 : ''}</span>`; }
+    if (w.region) { const have = S.wantok.filter(id => REGION_OF[id] === w.region).length; reg = `<span class="reg${have ? ' match' : ''}" title="${esc(have ? t('regionMatch', { name: REGIONS[w.region].name, en: REGIONS[w.region].en, n: have + 1, text: REGIONS[w.region].text }) : t('regionTip', { name: REGIONS[w.region].name, en: REGIONS[w.region].en }))}">${REGION_ICON(w.region)}${have ? have + 1 : ''}</span>`; }
   }
-  else if (it.kind === 'food') { const k = KAIKAI[it.id]; tile = FOOD_ICON(it.id, 'big'); name = `Kaikai: ${k.name}`; text = `${k.en}. ${k.text}`; tint = '#4a5d2a'; }
+  else if (it.kind === 'food') { const k = KAIKAI[it.id]; tile = FOOD_ICON(it.id, 'big'); name = t('kaikaiName', { name: k.name }); text = t('kaikaiText', { en: k.en, text: k.text }); tint = '#4a5d2a'; }
   else if (it.kind === 'stori') {
     const h = HANDS[it.type], lv = S.levels[it.type] || 1;
-    tile = artSvg('stori', ''); name = `Stori: ${h.name}`; tint = '#5b3d73';
-    text = `${h.name} goes from level ${lv} to ${lv + 1}: +${h.lc} Chips, +${h.lm} Mult.`;
-  } else { tile = artSvg('bilum', ''); name = 'Wider Circle'; text = `One more seat for a guide (${S.slots} to ${S.slots + 1}).`; tint = '#7a5a12'; }
+    tile = artSvg('stori', ''); name = t('storiName', { hand: h.name }); tint = '#5b3d73';
+    text = t('storiText', { hand: h.name, a: lv, b: lv + 1, c: h.lc, m: h.lm });
+  } else { tile = artSvg('bilum', ''); name = t('circleName'); text = t('circleText', { a: S.slots, b: S.slots + 1 }); tint = '#7a5a12'; }
   const full = it.kind === 'wantok' && S.wantok.length >= S.slots, pocketFull = it.kind === 'food' && (S.food || []).length >= FOOD_SLOTS;
   // the card itself is the Buy button; the price hangs on a tag in the corner
   const state = it.sold ? 'sold' : full || pocketFull ? 'full' : afford ? 'can' : 'cant';
-  const tagHTML = it.sold ? `<span class="pricetag sold">${IC('tick')}</span>` : (full || pocketFull) ? `<span class="pricetag full" title="${full ? 'Guides full: sell one first' : 'Pocket full: eat one first'}">${IC('full')}${full ? IC('guides') : FOOD_ICON('sago')}</span>` : `<span class="pricetag">${TK(it.cost)}</span>`;
-  const aria = it.sold ? `${name}, taken` : full ? `${name}, guides full` : pocketFull ? `${name}, pocket full` : `Buy ${name} for ${it.cost} pig tusks`;
+  const tagHTML = it.sold ? `<span class="pricetag sold">${IC('tick')}</span>` : (full || pocketFull) ? `<span class="pricetag full" title="${full ? t('guidesFullTip') : t('pocketFullTip')}">${IC('full')}${full ? IC('guides') : FOOD_ICON('sago')}</span>` : `<span class="pricetag">${TK(it.cost)}</span>`;
+  const aria = t(it.sold ? 'itemTaken' : full ? 'itemGuidesFull' : pocketFull ? 'itemPocketFull' : 'itemBuy', { name, n: it.cost });
   return `<div class="item ${state}" style="--tint:${tint}" data-act="buy" data-i="${i}" role="button" tabindex="${it.sold ? -1 : 0}" aria-label="${esc(aria)}"${it.sold ? ' aria-disabled="true"' : ''}><div class="tile">${tile}${tagHTML}</div><h4>${esc(name)}${reg}</h4>${prov ? `<div class="provline">${esc(prov)}</div>` : ''}<p>${tuskify(esc(text))}${quip ? ` <em class="quip">${esc(quip)}</em>` : ''}</p></div>`;
 }
 
 /* the Stoa's last two cards: a face-down one to restock the shelves, and one for where you go next */
 function rerollCardHTML(rr) {
   const can = S.kina >= rr;
-  return `<div class="scard reroll${can ? '' : ' cant'}" data-act="reroll" role="button" tabindex="0" aria-label="New stock for ${rr} pig tusks" title="New stock">
+  return `<div class="scard reroll${can ? '' : ' cant'}" data-act="reroll" role="button" tabindex="0" aria-label="${t('newStockFor', { n: rr })}" title="${t('newStock')}">
     <span class="back"></span><span class="sic">${IC('shuffle')}</span><span class="pricetag">${TK(rr)}</span></div>`;
 }
 function nextCardHTML() {
   let icon, label, aria;
-  if (S.stage === BOSS_STAGE) { icon = IC('bus'); label = MARKETS[S.round].short; aria = `Catch the PMV to ${MARKETS[S.round].name}`; }
-  else if (S.stage + 1 === BOSS_STAGE) { const b = curBoss(); icon = `<span class="nface" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</span>`; label = b.name; aria = `Face ${b.name}`; }
-  else { const l = LEVELS[S.stage + 1]; icon = IC(S.stage + 1 === 1 ? 'sun' : 'rise'); label = l.name; aria = `Back to the market for ${l.name}`; }
+  if (S.stage === BOSS_STAGE) { icon = IC('bus'); label = MARKETS[S.round].short; aria = t('catchPmv', { name: MARKETS[S.round].name }); }
+  else if (S.stage + 1 === BOSS_STAGE) { const b = curBoss(); icon = `<span class="nface" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</span>`; label = b.name; aria = t('face', { name: b.name }); }
+  else { const l = LEVELS[S.stage + 1]; icon = IC(S.stage + 1 === 1 ? 'sun' : 'rise'); label = l.name; aria = t('backFor', { lvl: l.name }); }
   return `<div class="scard go${S.stage + 1 === BOSS_STAGE ? ' boss' : ''}" data-act="next" role="button" tabindex="0" aria-label="${esc(aria)}">
     <span class="nic">${icon}</span><span class="nl">${esc(label)}</span><span class="arr">${IC('arrow')}</span></div>`;
 }
 function shopHTML() {
   const rr = 3 + ui.rerolls;
   return `<div class="center-col" style="max-width:860px"><div class="sheet">
-    <div class="market-head"><div><div class="tag">After ${S.stage === BOSS_STAGE ? MARKETS[S.round - 1].name : LEVELS[S.stage].name + ' at ' + MARKETS[S.round - 1].short}</div><h2>Stoa</h2></div></div>
+    <div class="market-head"><div><div class="tag">${S.stage === BOSS_STAGE ? t('afterMarket', { market: MARKETS[S.round - 1].name }) : t('afterLvl', { lvl: LEVELS[S.stage].name, short: MARKETS[S.round - 1].short })}</div><h2>${t('stoa')}</h2></div></div>
     ${S.stage === BOSS_STAGE ? routeHTML(S.round + 1) : routeHTML(S.round)}
     <div class="market">${S.shop.map(itemHTML).join('')}</div>
     <div class="stoa-cards">${rerollCardHTML(rr)}${nextCardHTML()}</div>
@@ -2887,8 +3353,8 @@ const APP = { prompt: null, done: false };
 const asApp = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const canGetApp = () => !APP.done && !asApp() && !!document.querySelector('link[rel="manifest"]');
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); APP.prompt = e; });
-addEventListener('appinstalled', () => { APP.prompt = null; APP.done = true; ui.overlay = null; say('Mamai is installed. It plays without internet too.'); });
-const getAppBtn = (cls = '') => canGetApp() ? `<button class="ghost getapp${cls ? ' ' + cls : ''}" data-act="getapp">${IC('getapp')}Get the app</button>` : '';
+addEventListener('appinstalled', () => { APP.prompt = null; APP.done = true; ui.overlay = null; say(t('installed')); });
+const getAppBtn = (cls = '') => canGetApp() ? `<button class="ghost getapp${cls ? ' ' + cls : ''}" data-act="getapp">${IC('getapp')}${t('getApp')}</button>` : '';
 function deviceKind() {
   const ua = navigator.userAgent || '';
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -2901,47 +3367,40 @@ function deviceKind() {
 function appSheetHTML() {
   const k = deviceKind();
   const steps = {
-    ios: [[IC('share'), 'Tap <b>Share</b> at the bottom of Safari (or the top on iPad)'], [IC('addhome'), 'Choose <b>Add to Home Screen</b>, then <b>Add</b>']],
-    android: [[IC('dots'), 'Open the browser menu'], [IC('addhome'), 'Choose <b>Install app</b> or <b>Add to Home screen</b>']],
-    'mac-safari': [[IC('share'), 'Click <b>Share</b> in the toolbar, or open the <b>File</b> menu'], [IC('addhome'), 'Choose <b>Add to Dock</b>']],
-    firefox: [[IC('dots'), 'Firefox on a computer cannot install apps'], [IC('getapp'), 'Open this page in <b>Chrome</b> or <b>Edge</b> and click <b>Get the app</b> there']],
-    desktop: [[IC('getapp'), 'Click the <b>install</b> icon at the right of the address bar'], [IC('dots'), 'Or open the browser menu and choose <b>Install Mamai</b>']],
+    ios: [[IC('share'), t('appIos1')], [IC('addhome'), t('appIos2')]],
+    android: [[IC('dots'), t('appAnd1')], [IC('addhome'), t('appAnd2')]],
+    'mac-safari': [[IC('share'), t('appMac1')], [IC('addhome'), t('appMac2')]],
+    firefox: [[IC('dots'), t('appFox1')], [IC('getapp'), t('appFox2')]],
+    desktop: [[IC('getapp'), t('appDesk1')], [IC('dots'), t('appDesk2')]],
   }[k];
-  return `<div class="veil" data-act="closeov"><div class="modal appsheet" role="dialog" aria-label="Get the app" data-keep>
+  return `<div class="veil" data-act="closeov"><div class="modal appsheet" role="dialog" aria-label="${t('getApp')}" data-keep>
     <img class="appicon" src="icon-192.png" alt="">
-    <h3>Get Mamai</h3>
+    <h3>${t('getMamai')}</h3>
     <ol>${steps.map(([ic, t]) => `<li>${ic}<span>${t}</span></li>`).join('')}</ol>
-    <div class="off">${IC('wifi-off')}Plays without internet once it is on your device</div>
-    <button class="btn small go" data-act="closeov">OK</button></div></div>`;
+    <div class="off">${IC('wifi-off')}${t('offline')}</div>
+    <button class="btn small go" data-act="closeov">${t('ok')}</button></div></div>`;
 }
 
 function titleHTML() {
   return `<div class="hero">
     <h1>MAMAI</h1><i></i>
-    <p class="lead">Eight big markets in Port Moresby, one PMV ride after another. Play poker hands at each market. Your goal is to play cards from your bilum, because they hold the goods you see on the cards: fish, spears, pigs and garden food. Your grandparents, Bubu Ama and Bubu Ina, guide you. Each one bends the rules of a hand so it counts for more.</p>
-    <button class="btn play" data-act="start" style="font-size:24px;padding:14px 38px">Start</button>
-    <div class="rivalpick" role="group" aria-label="Race the Kazens"><span class="rf">${chiefArt('rival', 'f', '')}</span><span>Race the Kazens</span>${Object.keys(RIVAL_MODES).map(m => `<button class="${ui.rivalMode === m ? 'on' : ''}" data-act="rival" data-m="${m}" aria-pressed="${ui.rivalMode === m}">${m === 'off' ? 'Off' : RIVAL_MODES[m].label}</button>`).join('')}</div>
+    <p class="lead">${t('lead')}</p>
+    <button class="btn play" data-act="start" style="font-size:24px;padding:14px 38px">${t('start')}</button>
+    <div class="rivalpick" role="group" aria-label="${t('raceKazens')}"><span class="rf">${chiefArt('rival', 'f', '')}</span><span>${t('raceKazens')}</span>${Object.keys(RIVAL_MODES).map(m => `<button class="${ui.rivalMode === m ? 'on' : ''}" data-act="rival" data-m="${m}" aria-pressed="${ui.rivalMode === m}">${m === 'off' ? t('off') : RIVAL_MODES[m].label}</button>`).join('')}</div>
+    <div class="langpick" role="group" aria-label="${t('language')}">${Object.keys(LANGS).map(l => `<button class="${LANG === l ? 'on' : ''}" data-act="setlang" data-l="${l}" lang="${LANG_TAG[l]}" aria-pressed="${LANG === l}">${LANGS[l]}</button>`).join('')}</div>
     ${getAppBtn()}
-    ${ui.best ? `<div class="chip">Furthest: ${MARKETS[Math.min(ui.best, MAX_ROUND) - 1].name}, <b>${ui.best}</b> of ${MAX_ROUND}${ui.best >= MAX_ROUND ? ' (all done)' : ''}</div>` : ''}
+    ${ui.best ? `<div class="chip">${t('furthest', { market: MARKETS[Math.min(ui.best, MAX_ROUND) - 1].name, n: ui.best, max: MAX_ROUND })}</div>` : ''}
     ${routeHTML(0, false, true)}
-    <details class="how"${innerWidth > 760 ? ' open' : ''}><summary><h3>How it works</h3></summary><ul>
-      <li>Each <b>market</b> is a day of three rounds: <b>Moning</b>, <b>Belo</b> (midday), then the <b>boss vendor</b>. Each round has a sales target, and you get a few <b>hands</b> and <b>discards</b> to reach it.</li>
-      <li>Your hand is drawn from the bilum. Pick up to 5 cards and play them as a poker hand. Score is <b>Chips x Mult</b>.</li>
-      <li>After every round, collect <b>pig tusks</b> (your money) and spend them at the <b>Stoa</b> (trade store) on Bubus to guide you, hand upgrades and a wider circle for more guides.</li>
-      <li>You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.</li>
-      <li>Racing the <b>Kazens</b>: your cousin Kazen Kev or Kazen Kat sets up at the same markets. You take turns, one hand each. If your cousin reaches the target first, you lose the round. They get tougher market by market.</li>
-      <li>Buy <b>kaikai</b> (food) at the Stoa and eat it mid-round for an extra hand, an extra discard, a fresh hand, or a mumu feast that doubles your next hand. Pair Bubus from the same <b>region</b> for a Wantok bonus. Between markets, something always happens on the <b>PMV</b>.</li>
-      <li>The boss round has a bigger target and the boss's house rule. Beat all ${MAX_ROUND} bosses, ending at Gordons, to win.</li>
+    <details class="how"${innerWidth > 760 ? ' open' : ''}><summary><h3>${t('howItWorks')}</h3></summary><ul>
+      ${t('how', { max: MAX_ROUND }).map(x => `<li>${x}</li>`).join('')}
     </ul>
-    <p class="note">A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 22 Bubus, one for every province, each wearing that province's icon and carrying two powers. Any of them can turn up as a Bubu Ama (grandfather) or a Bubu Ina (grandmother). They are comic, loving caricatures of the elders who guide a family, played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.</p></details>
+    <p class="note">${t('note')}</p></details>
     <div class="suitkey">${SUITS.map((u, i) => `<div class="sk s${i}">${suitSvg(i, '')}<b>${u.name}</b><span>${u.en}</span></div>`).join('')}</div>
   </div>`;
 }
 
 /* When you lose, the boss vendor who beat you has a few words. */
-const EARLY_TAUNTS = ['Not even lunchtime and you are done?', 'You did not even make it to my stall.', 'I was still setting up and you already left.'];
-const RIVAL_TAUNTS = ['Sori kazen! Family discount does not apply.', 'Same grandmother, different luck.', 'I will buy you a scone with my winnings.', 'Tell Aunty I said hello. From the winner.'];
-const tauntList = () => (ui.lostTo === 'rival' ? RIVAL_TAUNTS : (S.stage || 0) < BOSS_STAGE ? EARLY_TAUNTS : curBoss().taunts);
+const tauntList = () => (ui.lostTo === 'rival' ? t('rivalTaunts') : (S.stage || 0) < BOSS_STAGE ? t('earlyTaunts') : curBoss().taunts);
 function pickTaunt() { const list = tauntList(); let i = Math.floor(Math.random() * list.length); if (list.length > 1 && i === ui.tauntI) i = (i + 1) % list.length; ui.tauntI = i; }
 function tauntHTML(target) {
   const byRival = ui.lostTo === 'rival' && R;
@@ -2949,38 +3408,38 @@ function tauntHTML(target) {
   if (ui.tauntI == null) pickTaunt();
   const near = S.score >= target * 0.8;
   return `<div class="taunt"><div class="face" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</div>
-    <div class="speech"><b>${esc(b.name)}</b><p>${near ? 'So close! ' : ''}${esc(list[ui.tauntI] || list[0])}</p><button class="ghost small" data-act="taunt">Another one</button></div></div>`;
+    <div class="speech"><b>${esc(b.name)}</b><p>${near ? t('soClose') : ''}${esc(list[ui.tauntI] || list[0])}</p><button class="ghost small" data-act="taunt">${t('anotherOne')}</button></div></div>`;
 }
 function endHTML(won) {
   const target = targetOf(S, Math.min(S.round, MAX_ROUND), Math.min(S.stage || 0, BOSS_STAGE));
   return `<div class="center-col"><div class="sheet">
-    <div class="tag">${won ? 'All ' + MAX_ROUND + ' markets done' : 'Market ' + S.round + ' of ' + MAX_ROUND + ' · ' + LEVELS[S.stage || 0].name}</div>
-    <h2>${won ? 'Port Moresby is yours.' : ui.lostTo === 'rival' && R ? esc(R.name) + ' sold out first at ' + MARKETS[Math.min(S.round, MAX_ROUND) - 1].short + '.' : 'The hands ran out at ' + MARKETS[Math.min(S.round, MAX_ROUND) - 1].short + '.'}</h2>
-    ${won && R ? `<p class="round-sub" style="margin:-6px 0 0">And you beat ${esc(R.name)} at every single round.</p>` : ''}
+    <div class="tag">${won ? t('allDone', { n: MAX_ROUND }) : t('marketNofM', { n: S.round, max: MAX_ROUND, lvl: LEVELS[S.stage || 0].name })}</div>
+    <h2>${won ? t('pomYours') : ui.lostTo === 'rival' && R ? esc(t('rivalFirst', { name: R.name, short: MARKETS[Math.min(S.round, MAX_ROUND) - 1].short })) : t('handsRanOut', { short: MARKETS[Math.min(S.round, MAX_ROUND) - 1].short })}</h2>
+    ${won && R ? `<p class="round-sub" style="margin:-6px 0 0">${esc(t('beatEvery', { name: R.name }))}</p>` : ''}
     ${routeHTML(won ? MAX_ROUND + 1 : S.round, !won)}
     ${won ? '' : tauntHTML(target)}
     <div class="lines">
-      ${won ? '' : `<div><span>Sales</span><span>${S.score} / ${target}</span></div>`}
-      <div><span>Hands played</span><span>${S.stats.handsPlayed}</span></div>
-      <div><span>Biggest hand</span><span>${S.stats.bestHand}</span></div>
-      <div><span>Guides with you</span><span>${S.wantok.length}</span></div>
+      ${won ? '' : `<div><span>${t('sales')}</span><span>${S.score} / ${target}</span></div>`}
+      <div><span>${t('handsPlayed')}</span><span>${S.stats.handsPlayed}</span></div>
+      <div><span>${t('biggestHand')}</span><span>${S.stats.bestHand}</span></div>
+      <div><span>${t('guidesWith')}</span><span>${S.wantok.length}</span></div>
     </div>
     ${S.wantok.length ? `<div class="slots" style="flex-wrap:wrap">${S.wantok.map(id => wantokHTML(id)).join('')}</div>` : ''}
-    <button class="btn play" data-act="start">${won ? 'Play again' : 'Try again'}</button>
+    <button class="btn play" data-act="start">${won ? t('playAgain') : t('tryAgain')}</button>
   </div></div>`;
 }
 
 function overlayHTML() {
   if (ui.overlay === 'getapp') return appSheetHTML();
   if (ui.overlay !== 'hands') return '';
-  const rows = HAND_ORDER.map(t => {
-    const lv = (S && S.levels[t]) || 1, st = handStats(t, lv);
-    return `<tr><td>${HANDS[t].name}<small>${HANDS[t].tp}</small></td><td>Lv ${lv}</td><td>${st.chips} x ${st.mult}</td></tr>`;
+  const rows = HAND_ORDER.map(ty => {
+    const lv = (S && S.levels[ty]) || 1, st = handStats(ty, lv);
+    return `<tr><td>${HANDS[ty].name}<small>${HANDS[ty].tp}</small></td><td>${t('lv', { n: lv })}</td><td>${st.chips} x ${st.mult}</td></tr>`;
   }).join('');
-  return `<div class="veil" data-act="closeov"><div class="modal" role="dialog" aria-label="Poker hands" data-keep>
-    <div class="mhead"><h3>Hands</h3>${getAppBtn('small')}</div><table><thead><tr><th>Hand</th><th>Level</th><th>Chips x Mult</th></tr></thead><tbody>${rows}</tbody></table>
-    <div class="note">Tok Pisin names are flavour and still to be checked. Buy a Stori at the Stoa to raise a hand's level.</div>
-    <button class="btn small go" data-act="closeov">Close</button></div></div>`;
+  return `<div class="veil" data-act="closeov"><div class="modal" role="dialog" aria-label="${t('handsTip')}" data-keep>
+    <div class="mhead"><h3>${t('handsTitle')}</h3>${getAppBtn('small')}</div><table><thead><tr><th>${t('hand')}</th><th>${t('levelCol')}</th><th>${t('chipsXMult')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="note">${t('handsNote')}</div>
+    <button class="btn small go" data-act="closeov">${t('close')}</button></div></div>`;
 }
 
 function render() {
@@ -3022,44 +3481,44 @@ function startGame() {
   announceBoss();
   // the first game: say once how the table works now that there are no Play / Discard buttons
   try { if (!localStorage.getItem('mamai-tip-table')) { localStorage.setItem('mamai-tip-table', '1');
-    setTimeout(() => { if (ui.screen === 'play' && !ui.busy) say('Pick cards, then tap the middle to play them, or the discard pile on the left to swap them. Tap the bilum to sort.'); }, 2600); } } catch (e) {}
+    setTimeout(() => { if (ui.screen === 'play' && !ui.busy) say(t('tipTable')); }, 2600); } } catch (e) {}
 }
 function announceBoss() {
   const b = S.twist, m = MARKETS[S.round - 1];
-  if (b) setTimeout(() => say(`Boss round! ${b.name}: \u201c${b.says}\u201d`), 500);
-  else if (!S.stage) setTimeout(() => say(`${m.name}. Boss later today: ${curBoss().name}`), 500);
+  if (b) setTimeout(() => say(t('bossRound', { name: b.name, says: b.says })), 500);
+  else if (!S.stage) setTimeout(() => say(t('bossLater', { market: m.name, name: curBoss().name })), 500);
 }
 function rivalSync() { ui.turn = 'you'; ui.lostTo = null; ui.rivalBought = []; if (R) { rivalStart(R, S); ui.rShown = 0; } }
 /* the rival's turn, shown on the table: they may swap cards, then play one hand */
 async function rivalMove() {
   await sleep(REDUCED ? 100 : 650);                 // let your cards leave and the new ones land
-  const before = R.score, t = rivalTurn(R);
-  if (!t) return null;                              // out of hands: your cousin just watches
+  const before = R.score, tn = rivalTurn(R);
+  if (!tn) return null;                             // out of hands: your cousin just watches
   ui.turn = 'rival'; ui.rShown = before; render();
-  if (t.ate && t.ate.length) { say(`${R.name} eats ${t.ate.map(f => KAIKAI[f].name).join(' and ')}`); await sleep(REDUCED ? 100 : 750); }
-  if (t.tossed.length) { say(`${R.name} swaps ${t.tossed.length} card${t.tossed.length > 1 ? 's' : ''}`); await sleep(REDUCED ? 100 : 750); }
+  if (tn.ate && tn.ate.length) { say(t('rivalEats', { name: R.name, foods: tn.ate.map(f => KAIKAI[f].name).join(t('and')) })); await sleep(REDUCED ? 100 : 750); }
+  if (tn.tossed.length) { say(t('rivalSwaps', { name: R.name, n: tn.tossed.length })); await sleep(REDUCED ? 100 : 750); }
   sfx.rival();
-  await showRivalPlay(t, R);
+  await showRivalPlay(tn, R);
   ui.rShown = R.score; ui.turn = 'you';
-  if (t.out === 'won') {
+  if (tn.out === 'won') {
     ui.busy = false; ui.lostTo = 'rival'; sfx.lose();
     ui.screen = 'lost'; ui.tauntI = null; pickTaunt(); saveBest(S.round - 1); setTimeout(() => sfx.laugh(), 900);
     render(); return 'won';
   }
-  render(); return t.out;
+  render(); return tn.out;
 }
 // the middle of the table and the red pile are the Play and Discard buttons now
 function tablePlay() {
   if (ui.busy || ui.screen !== 'play') return;
-  if (!S.sel.size) return say('Pick up to 5 cards, then tap the middle to play them.');
+  if (!S.sel.size) return say(t('pickToPlay'));
   if (S.handsLeft < 1) return;
   return doPlay();
 }
 function doDiscard() {
   if (ui.busy || ui.screen !== 'play') return;
-  if (S.discardsLeft < 1) return say('No discards left this round.');
-  if (!S.sel.size) return say('Pick cards, then tap here to swap them for new ones.');
-  if (discardSel(S)) { if (S.lastDiscardPay) say(`+$${S.lastDiscardPay} from the discard`); else render(); }
+  if (S.discardsLeft < 1) return say(t('noDiscards'));
+  if (!S.sel.size) return say(t('pickToSwap'));
+  if (discardSel(S)) { if (S.lastDiscardPay) say(t('discardPay', { n: S.lastDiscardPay })); else render(); }
 }
 async function doPlay() {
   if (ui.busy) return;
@@ -3108,6 +3567,9 @@ document.addEventListener('click', e => {
   if (act === 'rival') { ui.rivalMode = el.dataset.m; try { localStorage.setItem('mamai-rival', ui.rivalMode); } catch (e) {} return render(); }
   if (act === 'restart') { ui.screen = 'title'; ui.overlay = null; return render(); }
   if (act === 'hands') { ui.overlay = 'hands'; return render(); }
+  if (act === 'theme') { const next = THEME() === 'light' ? 'dark' : 'light'; try { localStorage.setItem('mamai-theme', next); } catch (e) {} applyTheme(); return render(); }
+  if (act === 'lang') { const order = Object.keys(LANGS); return setLang(order[(order.indexOf(LANG) + 1) % order.length]); }
+  if (act === 'setlang') return setLang(el.dataset.l);
   if (act === 'getapp') {
     if (APP.prompt) {                         // Chrome, Edge, Android: the browser's own install box
       const p = APP.prompt; APP.prompt = null;
@@ -3117,7 +3579,7 @@ document.addEventListener('click', e => {
     ui.overlay = 'getapp'; return render();
   }
   if (act === 'taunt') { pickTaunt(); sfx.laugh(); return render(); }
-  if (act === 'sound') { sfx.toggle(); el.innerHTML = IC(sfx.on ? 'sound' : 'mute'); el.title = 'Sound ' + (sfx.on ? 'on' : 'off'); el.setAttribute('aria-pressed', sfx.on); return; }
+  if (act === 'sound') { sfx.toggle(); el.innerHTML = IC(sfx.on ? 'sound' : 'mute'); el.title = sfx.on ? t('soundOn') : t('soundOff'); el.setAttribute('aria-pressed', sfx.on); return; }
   if (act === 'closeov') { ui.overlay = null; return render(); }
   if (!S || ui.busy) return;
   if (act === 'sort') { S.sort = el.dataset.by; sortHand(S); return render(); }
@@ -3125,21 +3587,21 @@ document.addEventListener('click', e => {
   if (act === 'play') return tablePlay();
   if (act === 'discard') return doDiscard();
   if (act === 'pickw') { ui.picked = ui.picked === el.dataset.id ? null : el.dataset.id; ui.shoutN = (ui.shoutN || 0) + 1; if (ui.picked) chiefTalks(S, ui.picked); else { sfx.hush(); ui.talking = null; } return render(); }
-  if (act === 'sell') { const id = el.dataset.id; S.kina += sellPrice(id); S.wantok = S.wantok.filter(w => w !== id); delete S.gender[id]; ui.picked = null; say(`${WANTOK[id].name} sold for $${sellPrice(id)}`); return; }
-  if (act === 'rchief') { const w = WANTOK[el.dataset.id]; chiefTalks(R, el.dataset.id); return say(`${R ? R.name + "'s " : ''}${bubuName(R, el.dataset.id)}: ${w.text}`); }
-  if (act === 'stallinfo') { const l = LEVELS[S.stage || 0]; return say(`${l.name} (${l.en}): the stalls are quiet. Earn what you can before the boss comes.`); }
-  if (act === 'bossinfo') { const b = curBoss(); return say(`${S.twist ? '' : 'Later today: '}${b.name}. ${b.text}`); }
+  if (act === 'sell') { const id = el.dataset.id; S.kina += sellPrice(id); S.wantok = S.wantok.filter(w => w !== id); delete S.gender[id]; ui.picked = null; say(t('soldFor', { name: WANTOK[id].name, n: sellPrice(id) })); return; }
+  if (act === 'rchief') { const w = WANTOK[el.dataset.id]; chiefTalks(R, el.dataset.id); return say(t('rchief', { who: R ? t('rivalOwner', { name: R.name }) : '', bubu: bubuName(R, el.dataset.id), text: w.text })); }
+  if (act === 'stallinfo') { const l = LEVELS[S.stage || 0]; return say(t('stallInfo', { lvl: l.name, en: l.en })); }
+  if (act === 'bossinfo') { const b = curBoss(); return say(t('bossInfo', { later: S.twist ? '' : t('laterToday'), name: b.name, text: b.text })); }
   if (act === 'slotskip') return finishSlot();
   if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
   if (act === 'buy') { const it = S.shop[+el.dataset.i]; if (!it || it.sold) return;
     if (!canBuy(S, it)) {
       const full = it.kind === 'wantok' && S.wantok.length >= S.slots, pocket = it.kind === 'food' && (S.food || []).length >= FOOD_SLOTS;
-      say(full ? 'Your guides are full. Tap one in your bilum to sell it first.' : pocket ? 'Your pocket is full. Eat a kaikai first.' : `You need ${it.cost - S.kina} more pig tusk${it.cost - S.kina === 1 ? '' : 's'}.`);
+      say(full ? t('needFull') : pocket ? t('needPocket') : t('needTusks', { n: it.cost - S.kina }));
       return shake(`.item[data-i="${el.dataset.i}"]`);
     }
-    if (buy(S, it)) { say(it.kind === 'wantok' ? `${WANTOK[it.id].name} joins your guides` : it.kind === 'food' ? `${KAIKAI[it.id].name} goes in your pocket` : it.kind === 'stori' ? `${HANDS[it.type].name} is now level ${S.levels[it.type]}` : 'Your circle of guides has grown'); } return; }
-  if (act === 'reroll') { const cost = 3 + ui.rerolls; if (S.kina >= cost) { S.kina -= cost; ui.rerolls++; S.shop = genShop(S); render(); } else { say(`New stock costs ${cost} pig tusks.`); shake('.scard.reroll'); } return; }
-  if (act === 'eat') { if (ui.screen !== 'play') return; const f = eatFood(S, +el.dataset.i); if (f) { sfx.eat(); say(`${KAIKAI[f].name}: ${KAIKAI[f].text}`); } return; }
+    if (buy(S, it)) { say(it.kind === 'wantok' ? t('joins', { name: WANTOK[it.id].name }) : it.kind === 'food' ? t('inPocket', { name: KAIKAI[it.id].name }) : it.kind === 'stori' ? t('nowLevel', { hand: HANDS[it.type].name, n: S.levels[it.type] }) : t('circleGrown')); } return; }
+  if (act === 'reroll') { const cost = 3 + ui.rerolls; if (S.kina >= cost) { S.kina -= cost; ui.rerolls++; S.shop = genShop(S); render(); } else { say(t('stockCosts', { n: cost })); shake('.scard.reroll'); } return; }
+  if (act === 'eat') { if (ui.screen !== 'play') return; const f = eatFood(S, +el.dataset.i); if (f) { sfx.eat(); say(t('foodSays', { name: KAIKAI[f].name, text: KAIKAI[f].text })); } return; }
   if (act === 'choose') { const ev = ui.event; if (!ev || !applyChoice(S, R, ev, +el.dataset.i)) return; ui.event = null; sfx.clunk(2); nextRound(S); rivalSync(); ui.screen = 'play'; ui.picked = null; render(); return announceBoss(); }
   if (act === 'next' && S.stage === BOSS_STAGE && !isLastRound(S)) { ui.event = pickEvent(); ui.screen = 'pmv'; sfx.lever(); return render(); }
   if (act === 'next') { nextRound(S); rivalSync(); ui.screen = 'play'; ui.picked = null; render(); return announceBoss(); }
