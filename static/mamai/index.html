@@ -352,6 +352,81 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .appsheet .off { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; font-weight: 700; }
 .appsheet .off .ic { width: 18px; height: 18px; }
 .appsheet .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+/* the table is the controls: the middle plays, the red pile discards, the draw pile sorts */
+.actions:empty { display: none; }
+.cards { pointer-events: none; }
+.bc { pointer-events: auto; }
+.zone { cursor: default; }
+.zone.ready { cursor: pointer; border-color: rgba(252,209,22,.75); background: rgba(252,209,22,.07); }
+#zgo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
+  background: rgba(252,209,22,.14); color: var(--gold); opacity: 0; transition: opacity .2s; pointer-events: none; }
+#zgo .ic { width: 30px; height: 30px; margin-left: 4px; }
+#zgo .fi { width: 34px; height: 34px; }
+.zone.ready #zgo { opacity: 1; animation: zgo 1.6s ease-in-out infinite; }
+.zone.feast.ready #zgo { background: rgba(124,196,106,.22); box-shadow: 0 0 0 3px #7cc46a, 0 0 18px rgba(124,196,106,.6); }
+.zone.live #zgo, .zone.aim #zgo { opacity: 0; animation: none; }
+@keyframes zgo { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.1); } }
+#discpile, #deckpile { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* the discard pile always looks like a place to drop cards: an outlined spot with the discard icon */
+#discpile.empty { opacity: 1; }
+#discpile.empty i:nth-child(1) { transform: none; filter: none; background: rgba(0,0,0,.22); border: 2px dashed rgba(252,209,22,.45); box-shadow: none; }
+#discpile .dxi { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 46%; height: auto; aspect-ratio: 1; color: var(--gold); opacity: .8; z-index: 2;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); pointer-events: none; }
+#discpile:not(.empty) .dxi { color: #fff; opacity: .9; }
+#discpile.ready i, #discpile.aim i { border-color: var(--gold); }
+#discpile.ready i:last-of-type, #discpile.aim i:last-of-type, #discpile.empty.ready i:nth-child(1), #discpile.empty.aim i:nth-child(1) { box-shadow: 0 0 0 3px var(--gold), 0 0 18px rgba(252,209,22,.6); }
+#discpile.ready .dxi, #discpile.aim .dxi { opacity: 1; color: var(--gold); }
+#discpile.ready { animation: pileready 1.6s ease-in-out infinite; }
+#discpile.aim { animation: none; }
+@keyframes pileready { 0%, 100% { filter: none; } 50% { filter: brightness(1.25); } }
+#discpile.none { opacity: .4; }
+.pile b { display: inline-flex; align-items: center; gap: 2px; }
+.pile b .ic { width: 14px; height: 14px; color: var(--gold); }
+.pile .sorti { position: absolute; right: -8px; top: -8px; display: inline-flex; align-items: center; padding: 3px 4px; border-radius: 999px; background: var(--ground-2); border: 1px solid var(--muted); color: var(--ink); box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+.pile .sorti .ic { width: 14px; height: 14px; }
+#discpile:focus-visible i:nth-child(3), #deckpile:focus-visible i:nth-child(3) { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--gold); }
+.zone:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .zone.ready #zgo, #discpile.ready { animation: none; } }
+/* the Stoa: every item is a card you tap to buy; restock and leave are cards too */
+.item { position: relative; cursor: pointer; text-align: left; color: inherit; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; -webkit-tap-highlight-color: transparent; }
+.item .tile { position: relative; }
+.item.can:hover, .item.can:focus-visible { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 18px -10px rgba(0,0,0,.8), 0 0 0 1px var(--gold); }
+.item.can:active { transform: translateY(0) scale(.98); }
+.item.cant, .item.full { cursor: not-allowed; }
+.item.cant .tile, .item.full .tile { filter: saturate(.55) brightness(.8); }
+.item.sold { opacity: .4; cursor: default; }
+.item.nope, .scard.nope { animation: nope .4s ease; }
+.pricetag { position: absolute; right: 6px; top: 6px; display: inline-flex; align-items: center; gap: 2px; padding: 4px 10px 4px 8px; border-radius: 999px;
+  background: var(--gold); color: #2a1f00; font-family: var(--f-big); font-size: 17px; line-height: 1; box-shadow: 0 3px 0 rgba(0,0,0,.45), 0 0 0 2px var(--ground); z-index: 2; }
+.item .tile .pricetag svg, .scard .pricetag svg, .pricetag .tk svg { width: 20px; height: 20px; }
+.item .tile .pricetag .ic, .item .tile .pricetag .fi { width: 18px; height: 18px; }
+.scard.reroll .pricetag { right: -8px; top: -10px; }
+.item.cant .pricetag { background: #4a2a2a; color: #ff9aa5; }
+.pricetag.full { background: var(--ground-3); color: var(--muted); padding: 4px 8px; gap: 3px; }
+.pricetag.full .ic, .pricetag.full .fi { width: 18px; height: 18px; }
+.pricetag.sold { background: var(--leaf); color: #fff; padding: 4px 7px; }
+.pricetag.sold .ic { width: 18px; height: 18px; }
+.stoa-cards { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.scard { position: relative; display: flex; align-items: center; gap: 10px; border-radius: 12px; cursor: pointer; min-height: 64px; -webkit-tap-highlight-color: transparent; transition: transform .15s ease, box-shadow .15s ease; box-shadow: 0 4px 0 rgba(0,0,0,.4); }
+.scard:hover, .scard:focus-visible { transform: translateY(-2px); }
+.scard:active { transform: translateY(1px); box-shadow: 0 2px 0 rgba(0,0,0,.4); }
+.scard.reroll { width: 82px; justify-content: center; border: 1px solid rgba(0,0,0,.55); overflow: visible;
+  background: repeating-linear-gradient(60deg, transparent 0 6px, rgba(252,209,22,.38) 6px 7px), repeating-linear-gradient(-60deg, transparent 0 6px, rgba(252,209,22,.38) 6px 7px), #9b0f20; }
+.scard.reroll .sic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; }
+.scard.reroll .sic .ic { width: 24px; height: 24px; }
+.scard.reroll.cant { filter: grayscale(.7) brightness(.7); cursor: not-allowed; }
+.scard.reroll.cant .pricetag { background: #4a2a2a; color: #ff9aa5; }
+.scard.go { padding: 10px 16px 10px 12px; background: var(--card); color: var(--card-ink); border: 1px solid rgba(0,0,0,.35); }
+.scard.go .nic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--leaf); color: #fff; }
+.scard.go .nic .ic { width: 26px; height: 26px; }
+.scard.go.boss .nic { background: var(--red); }
+.scard.go .nface { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; background: var(--tint, #555); display: block; }
+.scard.go .nface svg { width: 100%; height: 100%; display: block; }
+.scard.go .nl { flex: 1 1 auto; min-width: 0; font-family: var(--f-display); font-size: 22px; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scard.go .arr { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--leaf); color: #fff; }
+.scard.go.boss .arr { background: var(--red); }
+.scard.go .arr .ic { width: 24px; height: 24px; }
+@media (prefers-reduced-motion: reduce) { .item, .scard { transition: none; } }
 /* pig tusk money */
 .tk { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tk svg { width: 1.15em; height: 1.15em; flex: none; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
@@ -632,7 +707,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lines { display: grid; gap: 6px; font-family: var(--f-num); font-size: 15px; }
 .lines div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 5px; }
 .lines .tot { color: var(--gold); border-bottom: 0; font-family: var(--f-big); font-size: 26px; }
-.market { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.market { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: 10px; }
 .item { background: var(--ground); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .item .tile { aspect-ratio: 1.3; border-radius: 10px; display: grid; place-items: center; background: var(--tint, #555); color: #f7f0e3; }
 .item .tile svg { width: 84px; height: 84px; }
@@ -839,6 +914,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
     <symbol id="i-addhome" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.900"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/></symbol>
     <symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></g></symbol>
     <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M2.500 9a14 14 0 0 1 19 0M5.500 12.500a9.500 9.500 0 0 1 13 0M8.700 15.900a5 5 0 0 1 6.600 0" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round"/><circle cx="12" cy="19.300" r="1.400" fill="currentColor"/><path d="M4 3l16 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z" fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 24 24"><path d="M5 12.500 10 17.500 19 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.500c2.500 0 3.800 1.300 5.500 5s3 5 5.500 5H20M3 17h3.500c1.600 0 2.700-.6 3.600-1.800M14.200 8.400C15.100 7.500 16 7 17.500 7H20M17.500 4.500 20 7l-2.500 2.500M17.500 14.500 20 17l-2.500 2.500" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="2.500" y="6" width="19" height="10.500" rx="2.500" fill="currentColor"/><path d="M5 9h4v3H5zM10.500 9h4v3h-4zM16 9h3v3h-3z" fill="#1d1208" opacity=".55"/><circle cx="7" cy="17" r="2" fill="#1d1208" stroke="currentColor" stroke-width="1.400"/><circle cx="17" cy="17" r="2" fill="#1d1208" stroke="currentColor" stroke-width="1.400"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.500 18.500 12 13 17.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18 18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="4.500" cy="6" r="1.800"/><circle cx="4.500" cy="12" r="1.800"/><circle cx="4.500" cy="18" r="1.800"/><rect x="8.500" y="4.800" width="13" height="2.400" rx="1.200"/><rect x="8.500" y="10.800" width="13" height="2.400" rx="1.200"/><rect x="8.500" y="16.800" width="13" height="2.400" rx="1.200"/></g></symbol>
     <symbol id="i-restart" viewBox="0 0 24 24"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><path d="M19.800 3.500v4.800H15" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-rise" viewBox="0 0 24 24"><path d="M5.500 17a6.500 6.500 0 0 1 13 0z" fill="currentColor"/><path d="M2 19.500h20M12 4v3M4.500 8.500l2 2M19.500 8.500l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -1733,7 +1814,7 @@ function boardMeasure() {
   const W = f.clientWidth || 640;
   // phones get bigger cards that overlap in the fan, and slimmer piles so the play zone stays wide
   const narrow = W < 560;
-  let cw = narrow ? clampN(Math.round(W / 5.6), 54, 72) : clampN(Math.round(W / 9), 54, 90);
+  let cw = narrow ? clampN(Math.round(W / 5.1), 54, 78) : clampN(Math.round(W / 9), 54, 90);
   if (narrow) {
     // the table gets whatever height is left between it and the Play button, and the cards shrink to fit
     const top = f.getBoundingClientRect().top + (window.scrollY || 0);
@@ -1741,7 +1822,7 @@ function boardMeasure() {
     const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
     const avail = vh - top - actH - 10;
     const maxCh = (avail - 64) / 2.44;              // felt height is 2.44 card heights plus 62px of fixed gaps
-    cw = clampN(Math.min(cw, Math.floor(maxCh / 1.4)), 44, 72);
+    cw = clampN(Math.min(cw, Math.floor(maxCh / 1.4)), 44, 78);
   }
   const ch = Math.round(cw * 1.4);
   const pw = narrow ? Math.round(cw * 0.66) : cw, ph = Math.round(pw * 1.4), gap = narrow ? 8 : 14;
@@ -1882,8 +1963,19 @@ function layoutBoard() {
     const off = isDebuffed(S, c); el._card.classList.toggle('soaked', off); if (off) el._card.dataset.why = (tw && tw.why) || 'no score';
   }
   // piles and play-zone label
-  const pile = (id, n, label) => { const p = $(id); if (!p) return; p.classList.toggle('empty', n < 1); p.title = label; p.innerHTML = `<i></i><i></i><i></i><b aria-label="${label}: ${n}">${n}</b>`; };
-  pile('#deckpile', S.deck.length, 'Bilum'); pile('#discpile', S.discard.length, 'Discard');
+  // the piles double as buttons: the red one discards (its number is discards left), the draw pile sorts
+  const pile = (id, n, label, extra) => { const p = $(id); if (!p) return; p.classList.toggle('empty', n < 1); p.title = label; p.setAttribute('aria-label', label); p.innerHTML = `<i></i><i></i><i></i>${extra || ''}`; return p; };
+  const busy = ui.busy || !!a, nSel = S.sel.size;
+  pile('#deckpile', S.deck.length, `Bilum, ${S.deck.length} cards. Tap to sort by ${S.sort === 'suit' ? 'rank' : 'suit'}`,
+    `<b>${S.deck.length}</b><em class="sorti" aria-hidden="true">${S.sort === 'suit' ? SUIT_ICON(0) + SUIT_ICON(2) : IC('rank')}</em>`);
+  const xpile = pile('#discpile', S.discard.length + 1, `Discard the picked cards (${S.discardsLeft} discards left)`, `${IC('disc', 'dxi')}<b>${S.discardsLeft}</b>`);
+  if (xpile) { xpile.classList.toggle('ready', !busy && nSel > 0 && S.discardsLeft > 0); xpile.classList.toggle('none', S.discardsLeft < 1); xpile.classList.toggle('empty', S.discard.length < 1); }
+  const zg = $('#zgo'); if (zg) zg.innerHTML = S.feast ? FOOD_ICON('mumu') : IC('play');
+  if (board.zone) {
+    board.zone.classList.toggle('ready', !busy && nSel > 0 && S.handsLeft > 0);
+    board.zone.classList.toggle('feast', !!S.feast);
+    board.zone.setAttribute('aria-label', S.feast ? 'Play the picked cards (mumu feast: x2 Mult)' : 'Play the picked cards');
+  }
   const dp = $('#deckpile'), xp = $('#discpile');
   if (dp) pose(dp, board.deck.x, board.deck.y, 0, 1);
   if (xp) pose(xp, board.disc.x, board.disc.y, 0, 1);
@@ -2054,25 +2146,40 @@ function onTouchMove(e) {
       if (setSel(t.id, t.add)) render();
     } else { t.mode = 'paint'; setSel(t.id, t.add); }
   }
-  if (t.mode === 'up') aimAt(t, e.clientY);
+  if (t.mode === 'up') aimAt(t, e.clientX, e.clientY);
+  else if (t.mode === 'paint') setAim(t, S.sel.size > 0 ? dropTarget(e.clientX, e.clientY, true) : null);   // a sweep that ends on the pile or the middle counts too
   const id = laneAt(e.clientX, e.clientY);
   peek(id);
   if (id != null && !t.painted.has(id)) { t.painted.add(id); if (setSel(id, t.add)) render(); }
 }
 /* Swiping up: the picked cards follow the finger, and once it is well inside the play zone, letting go plays them */
-function aimAt(t, clientY) {
-  const r = board.felt.getBoundingClientRect(), y = clientY - r.top;
+/* where a finger or a dragged card is pointing: the red pile (discard), the middle (play) or nowhere */
+function dropTarget(clientX, clientY, strict) {
+  const r = board.felt.getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
+  const d = board.disc, w = board.pw / 2 + 22, h = board.pw * 0.7 + 22;
+  if (S.discardsLeft > 0 && Math.abs(x - d.x) < w && Math.abs(y - d.y) < h) return 'discard';
+  if (y < board.zoneY + board.ch * (strict ? 0.25 : 0.5)) return 'play';
+  return null;
+}
+function setAim(t, target) {
+  if (target === t.aim) return;
+  t.aim = target;
+  board.zone.classList.toggle('aim', target === 'play');
+  const xp = $('#discpile'); if (xp) xp.classList.toggle('aim', target === 'discard');
+  if (target) buzz(14);
+}
+function aimAt(t, clientX, clientY) {
   const room = board.handY - board.zoneY;
   const pull = clampN(t.sy - clientY - 14, 0, room);
-  const aim = S.sel.size > 0 && y < board.zoneY + board.ch * 0.25;
   board.felt.classList.toggle('pulling', pull > 0);
   board.felt.style.setProperty('--pull', Math.round(pull * 0.85) + 'px');
-  if (aim !== !!t.aim) { t.aim = aim; board.zone.classList.toggle('aim', aim); if (aim) buzz(14); }
+  setAim(t, S.sel.size > 0 ? dropTarget(clientX, clientY, true) : null);
 }
 function endAim() {
   if (!board.felt) return;
   board.felt.classList.remove('pulling'); board.felt.style.removeProperty('--pull');
   if (board.zone) board.zone.classList.remove('aim');
+  const xp = $('#discpile'); if (xp) xp.classList.remove('aim');
 }
 function onTouchUp(e) {
   const t = board.touch; if (!t || (e && e.pointerId !== t.pid)) return;
@@ -2085,10 +2192,10 @@ function onTouchUp(e) {
   if (t.mode === 'move') { board.touch = null; onBoardUp(); return; }
   if (!t.mode && e && e.type === 'pointerup') setSel(t.id, !S.sel.has(t.id));
   board.touch = null;
-  if (t.mode === 'up' && t.aim && e && e.type === 'pointerup' && S.sel.size && typeof doPlay === 'function') { doPlay(); return; }
+  if ((t.mode === 'up' || t.mode === 'paint') && t.aim && e && e.type === 'pointerup' && S.sel.size) { if (t.aim === 'discard') doDiscard(); else doPlay(); return; }
   render();
   // the first time someone plays by touch, show the gestures once
-  try { if (!localStorage.getItem('mamai-touchtip2')) { localStorage.setItem('mamai-touchtip2', '1'); say('Flick a card up to pick it, down to drop it. Swipe up into the middle to play.'); } } catch (err) {}
+  try { if (!localStorage.getItem('mamai-touchtip2')) { localStorage.setItem('mamai-touchtip2', '1'); say('Flick cards up to pick them. Swipe them into the middle to play, or onto the discard pile to swap them.'); } } catch (err) {}
 }
 
 function onBoardDown(e) {
@@ -2117,6 +2224,9 @@ function onBoardMove(e) {
   const cx = e.clientX - r.left - d.gx, cy = e.clientY - r.top - d.gy;
   d.rot = d.rot * 0.7 + clampN((e.clientX - d.lx) * 1.2, -16, 16) * 0.3; d.lx = e.clientX;
   pose(d.el, cx, cy, d.rot, 1.1, 300);
+  d.ly = e.clientY; d.lxx = e.clientX;
+  const tgt = (S.sel.size || 1) <= 5 ? dropTarget(e.clientX, e.clientY, false) : null;
+  if (tgt !== d.aim) { d.aim = tgt; board.zone.classList.toggle('aim', tgt === 'play'); const xp = $('#discpile'); if (xp) xp.classList.toggle('aim', tgt === 'discard'); }
   const ids = boardIds(), slots = handSlots(ids.length);
   let best = 0, bd = 1e9;
   slots.forEach((s, i) => { const dx = Math.abs(s.x - cx); if (dx < bd) { bd = dx; best = i; } });
@@ -2131,6 +2241,15 @@ function onBoardUp() {
   if (!d) return;
   if (!d.moved) { toggleSel(d.id); return; }
   d.el.classList.remove('dragging'); d.el.style.transition = '';
+  endAim();
+  if (d.aim) {
+    // dropped on the middle or the red pile: the dragged card joins the picked ones, then play or discard them
+    if (!S.sel.has(d.id) && S.sel.size < 5) S.sel.add(d.id);
+    board.dragOrder = null;
+    if (d.aim === 'discard') doDiscard(); else tablePlay();
+    if (!ui.busy) render();
+    return;
+  }
   const map = new Map(S.hand.map(c => [c.id, c]));
   const order = board.dragOrder || [];
   S.hand = order.map(id => map.get(id)).concat(S.hand.filter(c => !order.includes(c.id)));
@@ -2533,7 +2652,10 @@ function rivalRowHTML() {
   return `<div class="rivalbox">${chiefs ? `<div class="rchiefs" aria-label="${esc(R.name)}'s Bubus">${chiefs}</div>` : ''}
     <div class="rivalrow" title="${esc(R.name)} is racing you to the same target" aria-label="${esc(R.name)}: ${shown}"><span class="rf">${chiefArt('rival', R.g, '')}</span><div class="rbar"><i style="width:${pct}%"></i></div><b>${shown}</b></div></div>`;
 }
+// The button row is gone: the table is the controls (tap the middle to play, the red pile to discard,
+// the draw pile to sort). Kept as a function so the layout code still has an #actions box to measure.
 function actionsHTML() {
+  return '';
   const n = S.sel.size;
   const canPlay = !ui.busy && n >= 1 && n <= 5 && S.handsLeft > 0;
   const canDisc = !ui.busy && n >= 1 && S.discardsLeft > 0;
@@ -2545,8 +2667,8 @@ function playSkeleton() {
   return `<div class="table"><aside class="panel" id="aside"></aside><section class="board">
     <div id="bilumwrap"></div>
     <div class="felt" id="felt" role="group" aria-label="The card table">
-      <div class="zone" id="zone"><span id="zlabel"></span></div>
-      <div class="pile" id="discpile"></div><div class="pile" id="deckpile"></div>
+      <div class="zone" id="zone" data-act="play" role="button" tabindex="0" aria-label="Play the picked cards"><span id="zlabel"></span><span id="zgo" aria-hidden="true"></span></div>
+      <div class="pile" id="discpile" data-act="discard" role="button" tabindex="0"></div><div class="pile" id="deckpile" data-act="sortnext" role="button" tabindex="0"></div>
       <div class="cards" id="cards"></div>
       <div class="tally" id="tally" aria-live="polite"></div>
       <div class="turnb" id="turnb" aria-live="polite"></div>
@@ -2727,20 +2849,34 @@ function itemHTML(it, i) {
     text = `${h.name} goes from level ${lv} to ${lv + 1}: +${h.lc} Chips, +${h.lm} Mult.`;
   } else { tile = artSvg('bilum', ''); name = 'Wider Circle'; text = `One more seat for a guide (${S.slots} to ${S.slots + 1}).`; tint = '#7a5a12'; }
   const full = it.kind === 'wantok' && S.wantok.length >= S.slots, pocketFull = it.kind === 'food' && (S.food || []).length >= FOOD_SLOTS;
-  const label = it.sold ? 'Taken' : full ? 'Guides full' : pocketFull ? 'Pocket full' : `Buy ${TK(it.cost)}`;
-  return `<div class="item${it.sold ? ' sold' : ''}" style="--tint:${tint}"><div class="tile">${tile}</div><h4>${esc(name)}${reg}</h4>${prov ? `<div class="provline">${esc(prov)}</div>` : ''}<p>${tuskify(esc(text))}${quip ? ` <em class="quip">${esc(quip)}</em>` : ''}</p><button class="buy" data-act="buy" data-i="${i}" ${afford ? '' : 'disabled'}>${label}</button></div>`;
+  // the card itself is the Buy button; the price hangs on a tag in the corner
+  const state = it.sold ? 'sold' : full || pocketFull ? 'full' : afford ? 'can' : 'cant';
+  const tagHTML = it.sold ? `<span class="pricetag sold">${IC('tick')}</span>` : (full || pocketFull) ? `<span class="pricetag full" title="${full ? 'Guides full: sell one first' : 'Pocket full: eat one first'}">${IC('full')}${full ? IC('guides') : FOOD_ICON('sago')}</span>` : `<span class="pricetag">${TK(it.cost)}</span>`;
+  const aria = it.sold ? `${name}, taken` : full ? `${name}, guides full` : pocketFull ? `${name}, pocket full` : `Buy ${name} for ${it.cost} pig tusks`;
+  return `<div class="item ${state}" style="--tint:${tint}" data-act="buy" data-i="${i}" role="button" tabindex="${it.sold ? -1 : 0}" aria-label="${esc(aria)}"${it.sold ? ' aria-disabled="true"' : ''}><div class="tile">${tile}${tagHTML}</div><h4>${esc(name)}${reg}</h4>${prov ? `<div class="provline">${esc(prov)}</div>` : ''}<p>${tuskify(esc(text))}${quip ? ` <em class="quip">${esc(quip)}</em>` : ''}</p></div>`;
 }
 
+/* the Stoa's last two cards: a face-down one to restock the shelves, and one for where you go next */
+function rerollCardHTML(rr) {
+  const can = S.kina >= rr;
+  return `<div class="scard reroll${can ? '' : ' cant'}" data-act="reroll" role="button" tabindex="0" aria-label="New stock for ${rr} pig tusks" title="New stock">
+    <span class="back"></span><span class="sic">${IC('shuffle')}</span><span class="pricetag">${TK(rr)}</span></div>`;
+}
+function nextCardHTML() {
+  let icon, label, aria;
+  if (S.stage === BOSS_STAGE) { icon = IC('bus'); label = MARKETS[S.round].short; aria = `Catch the PMV to ${MARKETS[S.round].name}`; }
+  else if (S.stage + 1 === BOSS_STAGE) { const b = curBoss(); icon = `<span class="nface" style="--tint:${CHIEFS[b.id].vest}">${chiefArt(b.id, b.g, '')}</span>`; label = b.name; aria = `Face ${b.name}`; }
+  else { const l = LEVELS[S.stage + 1]; icon = IC(S.stage + 1 === 1 ? 'sun' : 'rise'); label = l.name; aria = `Back to the market for ${l.name}`; }
+  return `<div class="scard go${S.stage + 1 === BOSS_STAGE ? ' boss' : ''}" data-act="next" role="button" tabindex="0" aria-label="${esc(aria)}">
+    <span class="nic">${icon}</span><span class="nl">${esc(label)}</span><span class="arr">${IC('arrow')}</span></div>`;
+}
 function shopHTML() {
   const rr = 3 + ui.rerolls;
   return `<div class="center-col" style="max-width:860px"><div class="sheet">
-    <div class="market-head"><div><div class="tag">After ${S.stage === BOSS_STAGE ? MARKETS[S.round - 1].name : LEVELS[S.stage].name + ' at ' + MARKETS[S.round - 1].short}</div><h2>Stoa</h2></div><div class="chip money" title="Pig tusks: your money">${TK(S.kina)}</div></div>
+    <div class="market-head"><div><div class="tag">After ${S.stage === BOSS_STAGE ? MARKETS[S.round - 1].name : LEVELS[S.stage].name + ' at ' + MARKETS[S.round - 1].short}</div><h2>Stoa</h2></div></div>
     ${S.stage === BOSS_STAGE ? routeHTML(S.round + 1) : routeHTML(S.round)}
     <div class="market">${S.shop.map(itemHTML).join('')}</div>
-    <div class="actions" style="justify-content:space-between">
-      <button class="btn small disc" data-act="reroll" ${S.kina >= rr ? '' : 'disabled'}>Reroll ${TK(rr)}</button>
-      <button class="btn go" data-act="next">${S.stage === BOSS_STAGE ? `Catch the PMV to ${MARKETS[S.round].short}` : S.stage + 1 === BOSS_STAGE ? `Face ${esc(curBoss().name)}` : `Back for ${LEVELS[S.stage + 1].name}`}</button>
-    </div>
+    <div class="stoa-cards">${rerollCardHTML(rr)}${nextCardHTML()}</div>
   </div>${bilumHTML()}</div>`;
 }
 
@@ -2871,6 +3007,8 @@ function chiefTalks(who, id) {
   ui.talking = id; clearTimeout(chiefTalks.t);
   chiefTalks.t = setTimeout(() => { if (ui.talking === id) { ui.talking = null; render(); } }, secs * 1000 + 150);
 }
+// a little "no" wobble on something you cannot use (after the redraw, so it is not wiped)
+function shake(sel) { const n = document.querySelector(sel); if (!n) return; n.classList.remove('nope'); void n.offsetWidth; n.classList.add('nope'); setTimeout(() => n.classList.remove('nope'), 420); }
 function say(msg) { ui.toast = msg; render(); clearTimeout(say.t); say.t = setTimeout(() => { ui.toast = ''; render(); }, 1800); }
 
 /* ---- actions ---- */
@@ -2882,6 +3020,9 @@ function startGame() {
   rivalSync();
   render();
   announceBoss();
+  // the first game: say once how the table works now that there are no Play / Discard buttons
+  try { if (!localStorage.getItem('mamai-tip-table')) { localStorage.setItem('mamai-tip-table', '1');
+    setTimeout(() => { if (ui.screen === 'play' && !ui.busy) say('Pick cards, then tap the middle to play them, or the discard pile on the left to swap them. Tap the bilum to sort.'); }, 2600); } } catch (e) {}
 }
 function announceBoss() {
   const b = S.twist, m = MARKETS[S.round - 1];
@@ -2906,6 +3047,19 @@ async function rivalMove() {
     render(); return 'won';
   }
   render(); return t.out;
+}
+// the middle of the table and the red pile are the Play and Discard buttons now
+function tablePlay() {
+  if (ui.busy || ui.screen !== 'play') return;
+  if (!S.sel.size) return say('Pick up to 5 cards, then tap the middle to play them.');
+  if (S.handsLeft < 1) return;
+  return doPlay();
+}
+function doDiscard() {
+  if (ui.busy || ui.screen !== 'play') return;
+  if (S.discardsLeft < 1) return say('No discards left this round.');
+  if (!S.sel.size) return say('Pick cards, then tap here to swap them for new ones.');
+  if (discardSel(S)) { if (S.lastDiscardPay) say(`+$${S.lastDiscardPay} from the discard`); else render(); }
 }
 async function doPlay() {
   if (ui.busy) return;
@@ -2967,8 +3121,9 @@ document.addEventListener('click', e => {
   if (act === 'closeov') { ui.overlay = null; return render(); }
   if (!S || ui.busy) return;
   if (act === 'sort') { S.sort = el.dataset.by; sortHand(S); return render(); }
-  if (act === 'play') return doPlay();
-  if (act === 'discard') { if (discardSel(S)) { if (S.lastDiscardPay) say(`+$${S.lastDiscardPay} from the discard`); else render(); } return; }
+  if (act === 'sortnext') { if (ui.busy || ui.screen !== 'play') return; S.sort = S.sort === 'suit' ? 'rank' : 'suit'; sortHand(S); sfx.unlock(); return render(); }
+  if (act === 'play') return tablePlay();
+  if (act === 'discard') return doDiscard();
   if (act === 'pickw') { ui.picked = ui.picked === el.dataset.id ? null : el.dataset.id; ui.shoutN = (ui.shoutN || 0) + 1; if (ui.picked) chiefTalks(S, ui.picked); else { sfx.hush(); ui.talking = null; } return render(); }
   if (act === 'sell') { const id = el.dataset.id; S.kina += sellPrice(id); S.wantok = S.wantok.filter(w => w !== id); delete S.gender[id]; ui.picked = null; say(`${WANTOK[id].name} sold for $${sellPrice(id)}`); return; }
   if (act === 'rchief') { const w = WANTOK[el.dataset.id]; chiefTalks(R, el.dataset.id); return say(`${R ? R.name + "'s " : ''}${bubuName(R, el.dataset.id)}: ${w.text}`); }
@@ -2976,14 +3131,24 @@ document.addEventListener('click', e => {
   if (act === 'bossinfo') { const b = curBoss(); return say(`${S.twist ? '' : 'Later today: '}${b.name}. ${b.text}`); }
   if (act === 'slotskip') return finishSlot();
   if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
-  if (act === 'buy') { const it = S.shop[+el.dataset.i]; if (buy(S, it)) { say(it.kind === 'wantok' ? `${WANTOK[it.id].name} joins your guides` : it.kind === 'food' ? `${KAIKAI[it.id].name} goes in your pocket` : it.kind === 'stori' ? `${HANDS[it.type].name} is now level ${S.levels[it.type]}` : 'Your circle of guides has grown'); } return; }
-  if (act === 'reroll') { const cost = 3 + ui.rerolls; if (S.kina >= cost) { S.kina -= cost; ui.rerolls++; S.shop = genShop(S); render(); } return; }
+  if (act === 'buy') { const it = S.shop[+el.dataset.i]; if (!it || it.sold) return;
+    if (!canBuy(S, it)) {
+      const full = it.kind === 'wantok' && S.wantok.length >= S.slots, pocket = it.kind === 'food' && (S.food || []).length >= FOOD_SLOTS;
+      say(full ? 'Your guides are full. Tap one in your bilum to sell it first.' : pocket ? 'Your pocket is full. Eat a kaikai first.' : `You need ${it.cost - S.kina} more pig tusk${it.cost - S.kina === 1 ? '' : 's'}.`);
+      return shake(`.item[data-i="${el.dataset.i}"]`);
+    }
+    if (buy(S, it)) { say(it.kind === 'wantok' ? `${WANTOK[it.id].name} joins your guides` : it.kind === 'food' ? `${KAIKAI[it.id].name} goes in your pocket` : it.kind === 'stori' ? `${HANDS[it.type].name} is now level ${S.levels[it.type]}` : 'Your circle of guides has grown'); } return; }
+  if (act === 'reroll') { const cost = 3 + ui.rerolls; if (S.kina >= cost) { S.kina -= cost; ui.rerolls++; S.shop = genShop(S); render(); } else { say(`New stock costs ${cost} pig tusks.`); shake('.scard.reroll'); } return; }
   if (act === 'eat') { if (ui.screen !== 'play') return; const f = eatFood(S, +el.dataset.i); if (f) { sfx.eat(); say(`${KAIKAI[f].name}: ${KAIKAI[f].text}`); } return; }
   if (act === 'choose') { const ev = ui.event; if (!ev || !applyChoice(S, R, ev, +el.dataset.i)) return; ui.event = null; sfx.clunk(2); nextRound(S); rivalSync(); ui.screen = 'play'; ui.picked = null; render(); return announceBoss(); }
   if (act === 'next' && S.stage === BOSS_STAGE && !isLastRound(S)) { ui.event = pickEvent(); ui.screen = 'pmv'; sfx.lever(); return render(); }
   if (act === 'next') { nextRound(S); rivalSync(); ui.screen = 'play'; ui.picked = null; render(); return announceBoss(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ui.overlay) { ui.overlay = null; render(); } });
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if ((e.key === 'Enter' || e.key === ' ') && t && t.matches && t.matches('[role=button][data-act]')) { e.preventDefault(); t.click(); }
+});
 
 /* a viewer who has the page open when it is republished keeps their game */
 if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
