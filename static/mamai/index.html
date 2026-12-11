@@ -320,7 +320,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .talking .art, .rc.talking svg { animation: jabber .16s ease-in-out infinite alternate; transform-origin: 50% 90%; }
 @keyframes jabber { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-2px); } }
 @media (prefers-reduced-motion: reduce) { .talking .art, .rc.talking svg { animation: none; } }
-/* the boss card is a row of market stalls: empty in Moning and Belo, the boss behind the table in the boss round */
+/* the boss card is a row of market stalls: empty in Moning and Apinun, the boss behind the table in the boss round */
 .boss { position: relative; overflow: hidden; isolation: isolate; }
 .boss::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .3;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 80'%3E%3Cg transform='translate%280 0%29'%3E%3Crect x='10' y='14' width='4' height='62' fill='%239a7a3e'/%3E%3Crect x='86' y='14' width='4' height='62' fill='%239a7a3e'/%3E%3Cpath d='M10 30h4M10 48h4M86 30h4M86 48h4' stroke='%235e4620' stroke-width='1.200'/%3E%3Cpath d='M0 20L50 2l50 18z' fill='%23a5823f'/%3E%3Cpath d='M0 20L50 2l50 18' fill='none' stroke='%236f5222' stroke-width='1.500'/%3E%3Cpath d='M3 18l-1.500 7M8 18l-1.500 7M13 18l-1.500 7M18 18l-1.500 7M23 18l-1.500 7M28 18l-1.500 7M33 18l-1.500 7M38 18l-1.500 7M43 18l-1.500 7M48 18l-1.500 7M53 18l-1.500 7M58 18l-1.500 7M63 18l-1.500 7M68 18l-1.500 7M73 18l-1.500 7M78 18l-1.500 7M83 18l-1.500 7M88 18l-1.500 7M93 18l-1.500 7M98 18l-1.500 7' stroke='%237f6128' stroke-width='1.600' stroke-linecap='round'/%3E%3Cpath d='M20 13l30-9 30 9' fill='none' stroke='%23c9a560' stroke-width='1' opacity='.7'/%3E%3Crect x='4' y='52' width='92' height='7' rx='1.500' fill='%23b88d52'/%3E%3Cpath d='M6 52l3 7M12 52l3 7M18 52l3 7M24 52l3 7M30 52l3 7M36 52l3 7M42 52l3 7M48 52l3 7M54 52l3 7M60 52l3 7M66 52l3 7M72 52l3 7M78 52l3 7M84 52l3 7M90 52l3 7' stroke='%238a6233' stroke-width='1'/%3E%3Crect x='7' y='59' width='86' height='19' fill='%233d2a1a'/%3E%3Cg fill='%23e0c13a' stroke='%238a7417' stroke-width='.6'%3E%3Cpath d='M30 52c-2-6 2-10 7-10-3 3-4 6-3 10z'/%3E%3Cpath d='M36 52c-1-6 3-10 8-9-3 3-4 6-4 9z'/%3E%3Cpath d='M42 52c0-6 4-9 9-7-3 2-5 5-5 7z'/%3E%3C/g%3E%3Cpath d='M36 44c1-3 3-4 5-4' stroke='%235a6e1e' stroke-width='1.500' fill='none'/%3E%3C/g%3E%3Cg transform='translate%28100 0%29'%3E%3Crect x='10' y='14' width='4' height='62' fill='%239a7a3e'/%3E%3Crect x='86' y='14' width='4' height='62' fill='%239a7a3e'/%3E%3Cpath d='M10 30h4M10 48h4M86 30h4M86 48h4' stroke='%235e4620' stroke-width='1.200'/%3E%3Cpath d='M0 20L50 2l50 18z' fill='%23a5823f'/%3E%3Cpath d='M0 20L50 2l50 18' fill='none' stroke='%236f5222' stroke-width='1.500'/%3E%3Cpath d='M3 18l-1.500 7M8 18l-1.500 7M13 18l-1.500 7M18 18l-1.500 7M23 18l-1.500 7M28 18l-1.500 7M33 18l-1.500 7M38 18l-1.500 7M43 18l-1.500 7M48 18l-1.500 7M53 18l-1.500 7M58 18l-1.500 7M63 18l-1.500 7M68 18l-1.500 7M73 18l-1.500 7M78 18l-1.500 7M83 18l-1.500 7M88 18l-1.500 7M93 18l-1.500 7M98 18l-1.500 7' stroke='%237f6128' stroke-width='1.600' stroke-linecap='round'/%3E%3Cpath d='M20 13l30-9 30 9' fill='none' stroke='%23c9a560' stroke-width='1' opacity='.7'/%3E%3Crect x='4' y='52' width='92' height='7' rx='1.500' fill='%23b88d52'/%3E%3Cpath d='M6 52l3 7M12 52l3 7M18 52l3 7M24 52l3 7M30 52l3 7M36 52l3 7M42 52l3 7M48 52l3 7M54 52l3 7M60 52l3 7M66 52l3 7M72 52l3 7M78 52l3 7M84 52l3 7M90 52l3 7' stroke='%238a6233' stroke-width='1'/%3E%3Crect x='7' y='59' width='86' height='19' fill='%233d2a1a'/%3E%3Cpath d='M30 22c2 8 2 14 0 20M62 22c-2 8-2 14 0 20' stroke='%235e4620' stroke-width='1'/%3E%3Cpath d='M23 34h16l-2 14H25z' fill='%23c8102e'/%3E%3Cpath d='M25 38h12M24.500 42h13' stroke='%23fcd116' stroke-width='1.300'/%3E%3Cpath d='M55 34h16l-2 14H57z' fill='%23fcd116'/%3E%3Cpath d='M57 38h12M56.500 42h13' stroke='%231d120c' stroke-width='1.300'/%3E%3C/g%3E%3Cg transform='translate%28200 0%29'%3E%3Crect x='10' y='14' width='4' height='62' fill='%239a7a3e'/%3E%3Crect x='86' y='14' width='4' height='62' fill='%239a7a3e'/%3E%3Cpath d='M10 30h4M10 48h4M86 30h4M86 48h4' stroke='%235e4620' stroke-width='1.200'/%3E%3Cpath d='M0 20L50 2l50 18z' fill='%23a5823f'/%3E%3Cpath d='M0 20L50 2l50 18' fill='none' stroke='%236f5222' stroke-width='1.500'/%3E%3Cpath d='M3 18l-1.500 7M8 18l-1.500 7M13 18l-1.500 7M18 18l-1.500 7M23 18l-1.500 7M28 18l-1.500 7M33 18l-1.500 7M38 18l-1.500 7M43 18l-1.500 7M48 18l-1.500 7M53 18l-1.500 7M58 18l-1.500 7M63 18l-1.500 7M68 18l-1.500 7M73 18l-1.500 7M78 18l-1.500 7M83 18l-1.500 7M88 18l-1.500 7M93 18l-1.500 7M98 18l-1.500 7' stroke='%237f6128' stroke-width='1.600' stroke-linecap='round'/%3E%3Cpath d='M20 13l30-9 30 9' fill='none' stroke='%23c9a560' stroke-width='1' opacity='.7'/%3E%3Crect x='4' y='52' width='92' height='7' rx='1.500' fill='%23b88d52'/%3E%3Cpath d='M6 52l3 7M12 52l3 7M18 52l3 7M24 52l3 7M30 52l3 7M36 52l3 7M42 52l3 7M48 52l3 7M54 52l3 7M60 52l3 7M66 52l3 7M72 52l3 7M78 52l3 7M84 52l3 7M90 52l3 7' stroke='%238a6233' stroke-width='1'/%3E%3Crect x='7' y='59' width='86' height='19' fill='%233d2a1a'/%3E%3Cg fill='%23a24f5a' stroke='%235e2a30' stroke-width='.6'%3E%3Cellipse cx='36' cy='49' rx='6' ry='3.200'/%3E%3Cellipse cx='47' cy='49' rx='6' ry='3.200'/%3E%3Cellipse cx='58' cy='49' rx='6' ry='3.200'/%3E%3Cellipse cx='42' cy='45' rx='6' ry='3.200'/%3E%3Cellipse cx='53' cy='45' rx='6' ry='3.200'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat-x left bottom / auto 100%; }
@@ -928,6 +928,46 @@ button { font: inherit; color: inherit; cursor: pointer; }
 [data-theme="light"] .stat .n { text-shadow: none; }
 [data-theme="light"] .chip { background: var(--ground-2); }
 [data-theme="light"] .card { border-color: rgba(60,40,20,.28); }
+/* Print palette shared by the illustrated title and the lakatoi card backs. */
+:root {
+  --print-ink: #192422;
+  --print-paper: #f6e9c9;
+  --print-gold: #f1b54b;
+  /* The red band has one dark outline; broad corner turns stay distinct on small piles. */
+  --cardback: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 112' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpath id='band' d='M8 36V12Q8 8 12 8H32L25 15H15V25' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cg id='corner'%3E%3Cuse href='%23band' stroke='%2323201d' stroke-width='6'/%3E%3Cuse href='%23band' stroke='%23be382a' stroke-width='3.4'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23corner'/%3E%3Cuse href='%23corner' transform='translate(80 0) scale(-1 1)'/%3E%3Cuse href='%23corner' transform='translate(0 112) scale(1 -1)'/%3E%3Cuse href='%23corner' transform='translate(80 112) scale(-1 -1)'/%3E%3Cg id='lakatoi' fill='%2323201d'%3E%3Cpath d='M16 29Q26 47 38 33Q36 47 29 59Q20 50 16 29ZM39 26Q50 45 63 29Q60 45 52 57Q43 48 39 26Z'/%3E%3Cpath d='M29 56V68M52 54V67' fill='none' stroke='%2323201d' stroke-width='2.4'/%3E%3Cpath d='M32 65L36 60H44L48 65ZM16 65Q32 70 67 62Q63 70 54 71L27 73Q20 72 16 65ZM10 69Q27 79 63 72Q58 80 45 81H27Q16 80 10 69Z'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat, var(--print-paper);
+}
+.poster-head {
+  position: relative; isolation: isolate; container-type:inline-size; overflow: hidden; width: 100%; box-sizing: border-box;
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:center;
+  gap:14px 10px; padding:18px 12px;
+  background: var(--print-ink); color: var(--print-paper); border: 1px solid #59615a;
+  border-radius: 8px; box-shadow: inset 0 0 0 5px var(--print-ink), inset 0 0 0 6px #74664c;
+}
+/* Paired silhouettes overlap across a shared seam. */
+.poster-lockup { grid-column:2; grid-row:1 / span 3; display:grid; justify-items:center; gap:14px; padding:12px 4px; }
+.hero .poster-lockup h1 { font-size:clamp(44px,8cqi,72px); color:var(--print-paper); text-shadow:2px 3px #895033; }
+.print-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-self:start; padding:6px 3px; }
+.print-pair figure { min-width:0; margin:0; display:flex; flex-direction:column; }
+.print-pair svg { align-self:end; width:94%; max-width:112px; height:60px; color:var(--print-paper); transform-origin:70% 75%; transform:translate(18%,3px) rotate(-9deg); }
+.print-pair figure:nth-child(2) svg { align-self:start; color:#e6a958; transform-origin:30% 75%; transform:translate(-15%,-1px) rotate(7deg) scale(.88); }
+.print-pair:nth-of-type(3n) figure:first-child svg { color:#e18c72; }
+.print-pair:nth-of-type(2n) svg { transform:translate(18%,0) rotate(5deg) scale(.92); }
+.print-pair:nth-of-type(2n) figure:nth-child(2) svg { color:#a1c0af; transform:translate(-16%,4px) rotate(-6deg); }
+@container (max-width:620px) {
+  .poster-lockup { grid-column:1/-1; grid-row:2; padding:12px 6%; }
+  .hero .poster-lockup h1 { font-size:clamp(52px,14cqi,82px); }
+}
+@media (max-width:680px) { .poster-head { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:480px) { .poster-head { grid-template-columns:minmax(0,1fr); gap:9px; } .print-pair { padding-inline:4%; } }
+.hero .poster-head .lead { color: var(--print-paper); }
+.poster-head .btn.play { background: var(--print-gold); color: var(--print-ink); border: 2px solid var(--print-ink); border-radius: 6px; font-size: 24px; padding: 12px 38px; box-shadow: 0 3px 0 #a46d29; }
+.poster-head .btn.play:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.hero .route.full { box-sizing: border-box; padding: 10px; margin: 0; background: var(--print-paper); border-block: 2px dashed #92794e; }
+.hero .route.full::before { top: 30px; background: repeating-linear-gradient(90deg, #64543d 0 6px, transparent 6px 11px); }
+.hero .route.full span { color: #473e30; }
+.felt { background: #203530; box-shadow: inset 0 0 0 3px #35483f; }
+.zone:not(.live):not(.aim) { background: #263e37; box-shadow: none; }
+.bc.sel:not(.fd) .card { box-shadow: 0 0 0 2px var(--print-ink), 0 0 0 5px var(--print-gold); }
 /* the language buttons on the start screen */
 .langpick { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
 .langpick button { background: var(--ground-2); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-weight: 800; font-size: 14px; color: var(--muted); }
@@ -1308,12 +1348,12 @@ const MARKETS = [
   { name: '9-Mile Market',   short: '9-Mile',   line: 'Out on the highway. The PMVs stop here on the way into town.' },
   { name: 'Gordons Market',  short: 'Gordons',  line: 'The big one. Everybody in Moresby is here.' },
 ];
-/* Each market is a day of three rounds: Moning (morning), Belo (midday), then the Bos, the boss vendor.
+/* Each market is a day of three rounds: Moning (morning), Apinun (afternoon), then the Bos, the boss vendor.
    TARGETS is each market's base sales target; the rounds multiply it, like Balatro's small, big and boss blinds. */
 const TARGETS = [300, 550, 1100, 2000, 3800, 7000, 12000, 19500];
 const LEVELS = [
   { id: 'moning', name: 'Moning', en: 'Morning', x: 1,   pay: 3 },
-  { id: 'belo',   name: 'Belo',   en: 'Midday',  x: 1.5, pay: 4 },
+  { id: 'apinun', name: 'Apinun', en: 'Afternoon', x: 1.5, pay: 4 },
   { id: 'bos',    name: 'Bos',    en: 'The boss', x: 2,  pay: 5 },
 ];
 const BOSS_STAGE = LEVELS.length - 1;
@@ -2606,7 +2646,7 @@ STR.en = {
   furthest: v => `Furthest: ${v.market}, <b>${v.n}</b> of ${v.max}${v.n >= v.max ? ' (all done)' : ''}`,
   howItWorks: 'How it works',
   how: [
-    'Each <b>market</b> is a day of three rounds: <b>Moning</b>, <b>Belo</b> (midday), then the <b>boss vendor</b>. Each round has a sales target, and you get a few <b>hands</b> and <b>discards</b> to reach it.',
+    'Each <b>market</b> is a day of three rounds: <b>Moning</b>, <b>Apinun</b> (afternoon), then the <b>boss vendor</b>. Each round has a sales target, and you get a few <b>hands</b> and <b>discards</b> to reach it.',
     'Your hand is drawn from the bilum. Pick up to 5 cards and play them as a poker hand. Score is <b>Chips x Mult</b>.',
     'After every round, collect <b>pig tusks</b> (your money) and spend them at the <b>Stoa</b> (trade store) on Bubus to guide you, hand upgrades and a wider circle for more guides.',
     'You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.',
@@ -2683,7 +2723,7 @@ STR.ja = {
   furthest: v => `最高記録：${v.market}（<b>${v.n}</b>/${v.max}）${v.n >= v.max ? '全クリア' : ''}`,
   howItWorks: '遊び方',
   how: [
-    '<b>市場</b>は1日3ラウンド：<b>Moning</b>（朝）、<b>Belo</b>（昼）、そして<b>ボスの売り手</b>。ラウンドごとに売上目標があり、決まった数の<b>ハンド</b>と<b>捨て札</b>で達成します。',
+    '<b>市場</b>は1日3ラウンド：<b>Moning</b>（朝）、<b>Apinun</b>（午後）、そして<b>ボスの売り手</b>。ラウンドごとに売上目標があり、決まった数の<b>ハンド</b>と<b>捨て札</b>で達成します。',
     '手札はビルムから配られます。最大5枚を選んでポーカーの役として出します。得点は<b>チップ×倍率</b>です。',
     'ラウンドが終わるたびに<b>豚の牙</b>（お金）がもらえます。<b>Stoa</b>（売店）で、ガイドのBubu、役の強化、ガイド席の追加に使いましょう。',
     '最初のガイドは<b>Lepei</b>。何もしない、売っても0の眠たいガイドです。席を温めているだけ。',
@@ -2756,7 +2796,7 @@ STR.zh = {
   furthest: v => `最远纪录：${v.market}（<b>${v.n}</b>/${v.max}）${v.n >= v.max ? '全部完成' : ''}`,
   howItWorks: '玩法',
   how: [
-    '每个<b>市场</b>是一天，分三个回合：<b>Moning</b>（早上）、<b>Belo</b>（中午），最后是<b>摊主老板</b>。每回合都有销售目标，你有几次<b>出牌</b>和<b>弃牌</b>机会来达成。',
+    '每个<b>市场</b>是一天，分三个回合：<b>Moning</b>（早上）、<b>Apinun</b>（下午），最后是<b>摊主老板</b>。每回合都有销售目标，你有几次<b>出牌</b>和<b>弃牌</b>机会来达成。',
     '手牌从布袋里抽。最多选 5 张，按扑克牌型打出。得分 = <b>筹码 × 倍率</b>。',
     '每回合结束后，你会得到<b>猪牙</b>（你的钱），可以在 <b>Stoa</b>（小卖店）买 Bubu 向导、升级牌型，或者买更多向导座位。',
     '一开始你只有 <b>Lepei</b>，一个爱睡觉的向导，什么都不做，卖也卖不出钱，只是占个座位。',
@@ -2878,7 +2918,7 @@ DT.zh.markets = [
 ];
 DT.ja.marketWord = '{short} 市場'; DT.zh.marketWord = '{short} 市场';
 
-DT.ja.levels = ['朝', '昼', 'ボス']; DT.zh.levels = ['早上', '中午', '老板'];
+DT.ja.levels = ['朝', '午後', 'ボス']; DT.zh.levels = ['早上', '下午', '老板'];
 
 DT.ja.bosses = {
   bkaukau: { role: 'さつまいも売り', text: '1トエアまで値切る。捨て札が1回少ない。', says: 'これが最安値。そして最高値でもある。', taunts: ['目標は300キナなのに、小銭しか持ってこなかったの？', '家に帰ってカウカウを食べて、明日また来な。', 'うちの孫のほうが上手。しかも4歳。'] },
@@ -3181,7 +3221,7 @@ function renderPlay() {
   syncBoard();
 }
 
-/* Moning and Belo: the stalls are empty and the boss has not turned up yet, you are just earning */
+/* Moning and Apinun: the stalls are empty and the boss has not turned up yet, you are just earning */
 function stallHTML() {
   const l = LEVELS[S.stage || 0];
   return `<button class="boss empty" data-act="stallinfo" title="${esc(t('stallTip', { name: l.name, en: l.en }))}"><span class="stg">${IC(S.stage ? 'sun' : 'rise')}</span><span class="bn">${esc(l.name)}</span></button>`;
@@ -3210,7 +3250,7 @@ function ruleIcon(b) {
   return `<span class="ri${strike ? ' strike' : ''}" title="${esc(b.text)}">${inner}</span>`;
 }
 const curBoss = () => MARKETS[Math.min(S.round, MAX_ROUND) - 1].boss;
-/* the day at one market: Moning, Belo, then the boss */
+/* the day at one market: Moning, Apinun, then the boss */
 function dayHTML(shown) {
   const st = shown == null ? (S.stage || 0) : shown, b = curBoss();
   return `<ol class="day" aria-label="${t('roundsAria')}">${LEVELS.map((l, i) => {
@@ -3415,16 +3455,71 @@ function appSheetHTML() {
     <button class="btn small go" data-act="closeov">${t('ok')}</button></div></div>`;
 }
 
+/* Original spot illustrations, not flags or official emblems. Each entry has a
+   province name, subject labels (EN / JA / ZH), a solid ink shape and line work. */
+const PROVINCE_PRINTS = [
+  [['Southern','南部','南部'], [
+    ['Central',['Sogeri Plateau','ソゲリ高原','索盖里高原'],'M3 32L12 26L18 25L25 14L47 14L52 21L60 25L61 32Z','M7 35H58M26 19H43'],
+    ['Gulf',['Purari River delta','プラリ川のデルタ','普拉里河三角洲'],'M28 3H35L34 14L39 21L57 33L44 29L34 23L37 36L30 28L27 23L12 35L21 21L6 27L25 16Z','M5 36L13 36M47 36H59'],
+    ['Milne Bay',['Sailau sailing canoe','サイラウ帆走カヌー','Sailau 帆船'],'M30 5Q44 12 49 23L32 22ZM5 25Q32 32 59 23Q52 34 20 34Q11 32 5 25Z','M30 5V28M11 35Q34 39 54 33'],
+    ['National Capital District',['Parliament House','国会議事堂','国会大厦'],'M5 26Q17 25 24 17L33 4Q35 18 58 26L53 27Q37 23 32 15Q22 25 10 28Z','M13 28V33H53V28M23 27V32M32 23V32M42 27V32M6 35H59'],
+    ['Oro (Northern)',['Mount Lamington','ラミントン山','拉明顿山'],'M3 33L17 21L26 12L30 17L35 14L41 8L47 18L61 33Z','M7 36H58'],
+    ['Western',['Pig-nosed turtle','スッポンモドキ','猪鼻龟'],'M10 20Q16 7 33 10Q43 11 47 18Q52 14 56 17L62 18L61 22L54 23L47 23Q40 28 27 27L17 34Q13 35 17 26L7 27L11 23L4 22Z','M34 27Q39 36 45 33L41 27']
+  ]],
+  [['Highlands','高地','高地'], [
+    ['Eastern Highlands',['Goroka coffee cherries','ゴロカのコーヒーの実','戈罗卡咖啡果'],'M16 23Q11 9 24 6Q28 16 16 23ZM31 19Q39 5 52 10Q46 22 31 19ZM30 26a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM19 30a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z','M10 34L42 12M24 26L26 22M35 22L33 18'],
+    ['Enga',['Lake Sirunki','シルンキ湖','锡伦基湖'],'M4 23L15 15L23 18L34 10L43 17L52 14L61 23ZM13 28Q24 24 46 27Q57 31 41 33Q18 35 13 28Z','M21 37H38'],
+    ['Hela',['Hides Ridge','ハイズ山稜','海兹山脊'],'M2 31L9 26L15 25L20 19L27 19L32 14L40 15L47 10L57 12L62 20L50 19L42 24L33 24L27 29L18 29L13 32Z','M18 35L29 32L37 28L44 28L54 23'],
+    ['Jiwaka',['Waghi Valley gardens','ワギ谷の畑','瓦吉河谷农田'],'M3 21L11 12L22 19L30 22L37 21L48 12L61 19V22L48 17L38 25H24L11 17L4 23Z','M8 32L22 27M15 36L30 27M28 36L37 27M44 34L48 28M8 31L53 34'],
+    ['Simbu (Chimbu)',['Mount Wilhelm','ウィルヘルム山','威廉山'],'M2 34L16 20L21 23L32 5L38 15L44 13L61 34H49L42 22L37 26L32 15L24 28L17 26L11 34Z','M23 34L31 24'],
+    ['Southern Highlands',['Lake Kutubu','クトゥブ湖','库图布湖'],'M6 31Q9 25 20 23Q24 18 32 18Q37 16 42 11Q49 6 59 7Q58 12 48 16Q44 22 36 23Q29 28 18 30Q10 35 6 31Z','M20 34Q32 30 38 26M42 7L48 4'],
+    ['Western Highlands',['Ribbon-tailed astrapia','オジロオナガフウチョウ','缎带长尾风鸟'],'M12 20Q16 13 24 12Q26 4 32 6L38 9L32 11Q30 21 20 23L13 24Z','M19 22Q19 34 38 30T58 34M15 23Q17 38 38 35Q47 32 54 37']
+  ]],
+  [['Momase','モマセ','莫马塞'], [
+    ['East Sepik',['Freshwater crocodile','淡水ワニ','淡水鳄'],'M3 25Q11 26 21 18L24 19L27 15L30 18L34 14L37 17L43 17L47 14L50 17L62 17L61 21L48 23L40 24L42 30L37 29L33 24L23 25L19 30L16 29L18 25Q10 29 3 25Z','M6 33H15M44 33H57'],
+    ['Madang',['Manam Island','マナム島','马纳姆岛'],'M4 28Q17 25 25 16L31 7L36 8Q42 20 60 28Z','M4 33Q11 30 18 33T32 33T46 33T60 33'],
+    ['Morobe',['Huon Gulf','フオン湾','休恩湾'],'M6 5L36 7L58 13L51 16L37 15L24 18L22 23L32 29L48 34L40 36L17 29L8 20Z','M32 21Q40 18 50 20M40 25H54'],
+    ['Sandaun (West Sepik)',['Torricelli Mountains','トリチェリ山脈','托里切利山脉'],'M3 24L16 9L25 17L32 12L39 18L48 8L61 22L49 14L40 23L32 18L26 22L16 15ZM3 32L18 23L29 27L43 19L61 32Z','M9 36H54']
+  ]],
+  [['Islands','島嶼部','岛屿'], [
+    ['Autonomous Region of Bougainville',['Buka Passage','ブカ海峡','布卡海峡'],'M3 5H51L43 11L32 12L22 19L12 18L3 24ZM61 13V35H10L21 28L31 27L45 19L53 20Z','M8 28L19 23M37 17L47 13'],
+    ['East New Britain',['Tavurvur','タブルブル山','塔武尔火山'],'M4 33L18 24L26 17L33 20L39 17L47 26L60 33Z','M31 15Q39 11 32 8Q26 4 36 3M39 11Q46 7 42 4'],
+    ['Manus',['Manus superb pitta','マヌス島のヤイロチョウ','马努斯岛八色鸫'],'M13 24L8 22L15 20Q17 12 27 12Q29 5 36 7Q41 7 43 12L52 14L43 16Q42 26 34 28Q22 32 13 24Z','M27 29L25 34H20M34 28L33 34H38'],
+    ['New Ireland',['Boluminski Highway','ボルミンスキー・ハイウェイ','博卢明斯基公路'],'M6 36Q12 25 29 21Q47 16 38 12Q30 7 50 4Q38 9 44 12Q53 19 34 25Q22 29 20 36Z','M28 36Q33 30 46 26Q54 23 59 18M48 34H58'],
+    ['West New Britain',['Kimbe Bay clownfish','キンベ湾のクマノミ','金贝湾小丑鱼'],'M7 14L18 19Q23 12 31 12L35 8L42 12Q54 13 59 21Q54 28 43 29L36 33L32 29Q24 29 18 23L7 28ZM24 18L27 26L30 27L27 15ZM38 14L41 27L44 26L41 14Z','M53 20h.5']
+  ]]
+];
+function posterCollageHTML() {
+  const i = LANG === 'ja' ? 1 : LANG === 'zh' ? 2 : 0;
+  const prints = new Map(PROVINCE_PRINTS.flatMap(([, entries]) => entries.map(entry => [entry[0], entry])));
+  const pairs = [
+    ['Milne Bay','Morobe'], ['Simbu (Chimbu)','Western Highlands'],
+    ['Gulf','Western'], ['Madang','Manus'], ['Hela','Southern Highlands'],
+    ['West New Britain','East New Britain'], ['Oro (Northern)','Eastern Highlands'],
+    ['Sandaun (West Sepik)','East Sepik'], ['Enga','Jiwaka'],
+    ['New Ireland','Autonomous Region of Bougainville'], ['Central','National Capital District']
+  ];
+  function stamp(name) {
+    const [, subject, ink, lines] = prints.get(name);
+    return `<figure role="presentation"><svg viewBox="0 0 64 40" role="img" aria-label="${name} — ${subject[i]}" focusable="false"><path d="${ink}" fill="currentColor" fill-rule="evenodd"/><path d="${lines}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></figure>`;
+  }
+  return pairs.map(pair => `<div class="print-pair">${pair.map(stamp).join('')}</div>`).join('');
+}
+
 function titleHTML() {
   return `<div class="hero">
-    <h1>MAMAI</h1><i></i>
-    <p class="lead">${t('lead')}</p>
-    <button class="btn play" data-act="start" style="font-size:24px;padding:14px 38px">${t('start')}</button>
+    <header class="poster-head">
+      <div class="poster-lockup"><h1>MAMAI</h1>
+        <p class="lead">${t('lead')}</p>
+        <button class="btn play" data-act="start">${t('start')}</button>
+      </div>
+      ${posterCollageHTML()}
+    </header>
+    ${routeHTML(0, false, true)}
     <div class="rivalpick" role="group" aria-label="${t('raceKazens')}"><span class="rf">${chiefArt('rival', 'f', '')}</span><span>${t('raceKazens')}</span>${Object.keys(RIVAL_MODES).map(m => `<button class="${ui.rivalMode === m ? 'on' : ''}" data-act="rival" data-m="${m}" aria-pressed="${ui.rivalMode === m}">${m === 'off' ? t('off') : RIVAL_MODES[m].label}</button>`).join('')}</div>
     <div class="langpick" role="group" aria-label="${t('language')}">${Object.keys(LANGS).map(l => `<button class="${LANG === l ? 'on' : ''}" data-act="setlang" data-l="${l}" lang="${LANG_TAG[l]}" aria-pressed="${LANG === l}">${LANGS[l]}</button>`).join('')}</div>
     ${getAppBtn()}
     ${ui.best ? `<div class="chip">${t('furthest', { market: MARKETS[Math.min(ui.best, MAX_ROUND) - 1].name, n: ui.best, max: MAX_ROUND })}</div>` : ''}
-    ${routeHTML(0, false, true)}
     <details class="how"${innerWidth > 760 ? ' open' : ''}><summary><h3>${t('howItWorks')}</h3></summary><ul>
       ${t('how', { max: MAX_ROUND }).map(x => `<li>${x}</li>`).join('')}
     </ul>
