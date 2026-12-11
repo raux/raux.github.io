@@ -1,7 +1,7 @@
 /* Mamai offline: every file the game needs is kept in the browser's cache.
    The page itself is fetched fresh when there is a network (so updates arrive), and
    falls back to the saved copy when there is not. Everything else comes from the cache. */
-const VERSION = 'mamai-6b60827f0e';
+const VERSION = 'mamai-5a1518568c';
 const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon-32.png", "fonts/dm-mono-400-latin-ext.woff2", "fonts/dm-mono-400-latin.woff2", "fonts/dm-mono-500-latin-ext.woff2", "fonts/dm-mono-500-latin.woff2", "fonts/lilita-one-latin-ext.woff2", "fonts/lilita-one-latin.woff2", "fonts/nunito-latin-ext.woff2", "fonts/nunito-latin.woff2"];
 
 self.addEventListener('install', e => {
