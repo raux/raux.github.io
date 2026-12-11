@@ -1,7 +1,114 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Mamai: a Balatro-style card game with Papua New Guinea culture. Take the PMV to eight big markets in Port Moresby, race your cousins the Kazens, beat each boss vendor, and win pig tusks on the Kina Masin."><meta name="theme-color" content="#15110f"><title>Mamai | raux.github.io</title><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Mamai: a Balatro-style card game with Papua New Guinea culture. Take the PMV to eight big markets in Port Moresby, race your cousins the Kazens, beat each boss vendor, and win pig tusks on the Kina Masin."><meta name="theme-color" content="#15110f"><title>Mamai | raux.github.io</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mamai"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}[hidden]{display:none!important}</style></head><body>
+<style>
+/* latin-ext */
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/dm-mono-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/dm-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/dm-mono-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/dm-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/lilita-one-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/lilita-one-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/nunito-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/nunito-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/nunito-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/nunito-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
 <style>
 /* Layout: a card table. Round info on the left, the bilum of Chiefs above your hand on the right.
    One deliberate look: a warm night with the red, black and gold of Papua New Guinea. */
@@ -375,6 +482,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes tableshake { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-4px,2px); } 40% { transform: translate(4px,-2px); } 60% { transform: translate(-3px,-1px); } 80% { transform: translate(2px,1px); } }
 .zone { position: absolute; border: 2px dashed rgba(252,209,22,.22); border-radius: 18px; background: rgba(0,0,0,.14); transition: border-color .3s, background .3s; }
 .zone.live { border-color: rgba(252,209,22,.65); background: rgba(252,209,22,.06); }
+/* swipe-up-to-play: the picked cards rise with the finger and the zone lights up when letting go will play them */
+.felt.pulling .bc.sel:not(.in-zone):not(.exiting) .tilt { --lift: calc(var(--pull, 0px) * -1); transition: none; }
+.zone.aim { border-style: solid; border-color: var(--gold); background: rgba(252,209,22,.16); box-shadow: inset 0 0 26px rgba(252,209,22,.35); }
+.zone.aim #zlabel { color: var(--gold); }
 #zlabel .zc, #zlabel .zm { font-family: var(--f-big); color: #fff; padding: 1px 7px; border-radius: 7px; margin-left: 6px; font-size: 15px; }
 #zlabel .zc { background: #2d62b0; } #zlabel .zm { background: var(--red); margin-left: 0; } #zlabel .zx { margin: 0 4px; color: var(--ink); }
 #zlabel { position: absolute; left: 12px; top: 5px; font-family: var(--f-display); font-size: 15px; letter-spacing: .04em; color: rgba(244,236,223,.7); white-space: nowrap; }
@@ -1912,17 +2023,38 @@ function onTouchMove(e) {
   const t = board.touch; if (!t || e.pointerId !== t.pid) return;
   if (t.mode === 'move') { onBoardMove(e); return; }
   if (!t.mode) {
-    if (Math.hypot(e.clientX - t.sx, e.clientY - t.sy) < 14) return;   // still a tap
-    clearTimeout(t.hold); t.mode = 'paint';
-    setSel(t.id, t.add);
+    const dx = e.clientX - t.sx, dy = e.clientY - t.sy;
+    if (Math.hypot(dx, dy) < 14) return;                               // still a tap
+    clearTimeout(t.hold);
+    if (Math.abs(dy) > Math.abs(dx) * 1.2) {                          // a flick: up picks the card, down drops it
+      t.mode = dy < 0 ? 'up' : 'down'; t.add = dy < 0;
+      if (setSel(t.id, t.add)) render();
+    } else { t.mode = 'paint'; setSel(t.id, t.add); }
   }
+  if (t.mode === 'up') aimAt(t, e.clientY);
   const id = laneAt(e.clientX, e.clientY);
   peek(id);
   if (id != null && !t.painted.has(id)) { t.painted.add(id); if (setSel(id, t.add)) render(); }
 }
+/* Swiping up: the picked cards follow the finger, and once it is well inside the play zone, letting go plays them */
+function aimAt(t, clientY) {
+  const r = board.felt.getBoundingClientRect(), y = clientY - r.top;
+  const room = board.handY - board.zoneY;
+  const pull = clampN(t.sy - clientY - 14, 0, room);
+  const aim = S.sel.size > 0 && y < board.zoneY + board.ch * 0.25;
+  board.felt.classList.toggle('pulling', pull > 0);
+  board.felt.style.setProperty('--pull', Math.round(pull * 0.85) + 'px');
+  if (aim !== !!t.aim) { t.aim = aim; board.zone.classList.toggle('aim', aim); if (aim) buzz(14); }
+}
+function endAim() {
+  if (!board.felt) return;
+  board.felt.classList.remove('pulling'); board.felt.style.removeProperty('--pull');
+  if (board.zone) board.zone.classList.remove('aim');
+}
 function onTouchUp(e) {
   const t = board.touch; if (!t || (e && e.pointerId !== t.pid)) return;
   clearTimeout(t.hold);
+  endAim();
   document.removeEventListener('pointermove', onTouchMove);
   document.removeEventListener('pointerup', onTouchUp);
   document.removeEventListener('pointercancel', onTouchUp);
@@ -1930,9 +2062,10 @@ function onTouchUp(e) {
   if (t.mode === 'move') { board.touch = null; onBoardUp(); return; }
   if (!t.mode && e && e.type === 'pointerup') setSel(t.id, !S.sel.has(t.id));
   board.touch = null;
+  if (t.mode === 'up' && t.aim && e && e.type === 'pointerup' && S.sel.size && typeof doPlay === 'function') { doPlay(); return; }
   render();
-  // the first time someone plays by touch, show the two gestures once
-  try { if (!localStorage.getItem('mamai-touchtip')) { localStorage.setItem('mamai-touchtip', '1'); say('Swipe across cards to pick several. Hold a card to move it.'); } } catch (err) {}
+  // the first time someone plays by touch, show the gestures once
+  try { if (!localStorage.getItem('mamai-touchtip2')) { localStorage.setItem('mamai-touchtip2', '1'); say('Flick a card up to pick it, down to drop it. Swipe up into the middle to play.'); } } catch (err) {}
 }
 
 function onBoardDown(e) {
@@ -2789,5 +2922,10 @@ if (window.claude && window.claude.hot && window.claude.hot.snapshot) {
   try { window.claude.hot.snapshot(() => ({ best: ui.best })); } catch (e) {}
 }
 render();
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) {
+  addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
 </script>
 </body></html>
