@@ -4,19 +4,19 @@
 #   facts     <- bib/publications.bib
 #   curation  <- bib/deck-overrides.yaml  (themes, loglines, featured)
 #
-# Last generated 2026-11-16 · 156 papers
+# Last generated 2026-12-12 · 156 papers
 
 featured: "BonsAIDE: An Extended Vision for Human-AI Interaction in IDEs"
 
 spotlight:
-  - "What Do Practitioners Ask About Code Clone? A Preliminary Investigation of Stack Overflow"
-  - "Interacting with AI Reasoning Models: Harnessing \"Thoughts\" for AI-Driven Software Engineering"
-  - "Search-Based Software Library Recommendation Using Multi-Objective Optimization"
-  - "An Empirical Study of Security-Policy Related Issues in Open Source Projects"
-  - "Code-Based Vulnerability Detection in Node.js Applications: How Far Are We?"
-  - "Modeling Library Dependencies and Updates in Large Software Repository Universes"
-  - "Understanding the Role of Images on Stack Overflow"
-  - "Reusing My Own Code: Preliminary Results for Competitive Coding in Jupyter Notebooks"
+  - "An Exploration of npm Package Co-Usage Examples from Stack Overflow"
+  - "Open Source at a Crossroads: The Future of Licensing Driven by Monetization"
+  - "An Exploration of Cross-Patch Collaborations via Patch Linkage in OpenStack"
+  - "Understanding the Role of External Pull Requests in the NPM Ecosystem"
+  - "The Life and Death of Software Ecosystems"
+  - "Not Only for Developers: Exploring Plugin Maintenance for Knowledge-Centric Communities"
+  - "Automated Code Review Assignments: An Alternative Perspective of Code Ownership on GitHub"
+  - "Determining Code Proficiency Levels from Python Textbooks"
 
 papers:
   - title: "A Longitudinal Analysis of Good First Issue Practices and Newcomer Pull Requests in Popular OSS Projects"
