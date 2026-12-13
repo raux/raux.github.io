@@ -404,6 +404,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .item .tile .pricetag svg, .scard .pricetag svg, .pricetag .tk svg { width: 20px; height: 20px; }
 .item .tile .pricetag .ic, .item .tile .pricetag .fi { width: 18px; height: 18px; }
 .scard.reroll .pricetag { right: -8px; top: -10px; }
+/* picking which card gets the mark */
+.markpick { max-width: 520px; text-align: center; justify-items: center; }
+.markpick h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 22px; display: inline-flex; align-items: center; gap: 8px; }
+.markpick h3 .mki { width: 30px; height: 30px; }
+.markpick .pickrow { display: flex; gap: 8px; justify-content: center; width: 100%; }
+.markpick .pickrow .card { flex: 1 1 0; max-width: 84px; cursor: pointer; }
+.markpick .pickrow .card:hover, .markpick .pickrow .card:focus-visible { transform: translateY(-6px); box-shadow: 0 0 0 3px var(--gold), 0 10px 14px -8px rgba(0,0,0,.7); }
+.markpick p { margin: 0; color: var(--muted); font-size: 14px; }
 .item.cant .pricetag { background: #4a2a2a; color: #ff9aa5; }
 .pricetag.full { background: var(--ground-3); color: var(--muted); padding: 4px 8px; gap: 3px; }
 .pricetag.full .ic, .pricetag.full .fi { width: 18px; height: 18px; }
@@ -542,6 +550,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card .cr { position: absolute; left: 7cqw; top: 3cqw; font-family: var(--f-display); font-size: 42cqw; line-height: 1; letter-spacing: -.02em; }
 .card .cs { position: absolute; right: 7cqw; top: 8cqw; width: 26cqw; height: 26cqw; }
 .card .pips { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card .mkf { position: absolute; inset: 3cqw; border-radius: 7px; border: 3cqw solid var(--mk); pointer-events: none; opacity: .9; }
+.card .mkf.mk-bilas { --mk: #2d62b0; } .card .mkf.mk-paia { --mk: #c8341f; } .card .mkf.mk-kina { --mk: #c99a0a; }
+.card .mkf.mk-olkala { border-image: linear-gradient(135deg, #d3162c 0 25%, #fcd116 25% 50%, #1d120c 50% 75%, #1f8a7a 75%) 1; border-radius: 0; inset: 4cqw; }
+.card .mk { position: absolute; left: 5cqw; bottom: 5cqw; width: 30cqw; height: 30cqw; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
 .card .cb { position: absolute; left: 50%; top: 64%; width: 56cqw; height: 56cqw; transform: translate(-50%, -50%); opacity: .95; }
 .card { background: var(--tapaband) left bottom 4% / 20% auto repeat-x, repeating-linear-gradient(0deg, rgba(122,74,42,.035) 0 1px, transparent 1px 5px), var(--card); }
 .bc.fd .card { background: var(--cardback); }
@@ -958,7 +970,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .hero .poster-lockup h1 { font-size:clamp(52px,14cqi,82px); }
 }
 @media (max-width:680px) { .poster-head { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width:480px) { .poster-head { grid-template-columns:minmax(0,1fr); gap:9px; } .print-pair { padding-inline:4%; } }
+/* phones: one strip of four print pairs above the title, so the start screen fits on one screen */
+@media (max-width:760px) {
+  .poster-head { grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px 4px; padding:10px 8px 12px; }
+  .poster-lockup { grid-column:1/-1; grid-row:2; gap:8px; padding:2px 2%; }
+  .hero .poster-lockup h1 { font-size:clamp(40px,13cqi,56px); }
+  .print-pair { padding:0; }
+  .print-pair svg { height:28px; max-width:52px; }
+  .poster-head > .print-pair:nth-child(n+6) { display:none; }
+  .hero { width:100%; }
+  .hero .poster-head .lead { font-size:14px; line-height:1.3; }
+  .hero .route.full { grid-template-columns:repeat(8,minmax(0,1fr)); row-gap:0; padding:8px 4px; }
+  .hero .route.full::before { display:block; top:23px; }
+  .hero .route.full i { width:30px; height:30px; }
+  .hero .route.full span { font-size:9px; }
+  .poster-head .btn.play { font-size:20px; padding:9px 32px; }
+}
 .hero .poster-head .lead { color: var(--print-paper); }
 .poster-head .btn.play { background: var(--print-gold); color: var(--print-ink); border: 2px solid var(--print-ink); border-radius: 6px; font-size: 24px; padding: 12px 38px; box-shadow: 0 3px 0 #a46d29; }
 .poster-head .btn.play:focus-visible { outline: 3px solid white; outline-offset: 3px; }
@@ -1024,6 +1051,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
     <symbol id="emb-q" viewBox="0 0 40 26"><path d="M4 4c3 11 9 17 16 17S33 15 36 4" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path fill="currentColor" d="M9.500 15.500c3 6 7 8.500 10.500 8.500s7.500-2.500 10.500-8.500c-3.200 2.400-6.600 3.400-10.500 3.400s-7.300-1-10.500-3.400z"/><path d="M13 19.200c2.200 1.600 4.500 2.300 7 2.300s4.800-.7 7-2.300" stroke="var(--card)" stroke-width="1" fill="none" opacity=".85"/><circle cx="7.600" cy="11" r="1.500" fill="currentColor"/><circle cx="32.400" cy="11" r="1.500" fill="currentColor"/></symbol>
     <symbol id="emb-k" viewBox="0 0 40 26"><path fill="currentColor" d="M20 24C18.800 15 19 7 20 .5c1 6.500 1.200 14.500 0 23.500zM20 24c-3-7.600-6-13.800-10.600-19.400 1.200 8 4.600 14 10.600 19.400zM20 24c3-7.600 6-13.800 10.600-19.400-1.200 8-4.600 14-10.600 19.400zM20 24C14.800 19.800 9 17 2.500 15.600 7 21 13 23.600 20 24zM20 24c5.200-4.200 11-7 17.500-8.400C33 21 27 23.600 20 24z"/><path d="M8 25.400h24" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path d="M11 25.400l2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2 2-2 2 2" fill="none" stroke="var(--card)" stroke-width=".8"/></symbol>
     <symbol id="emb-a" viewBox="0 0 40 26"><circle cx="20" cy="15" r="5" fill="currentColor"/><path d="M20 3.500v4M20 22.500v3M8.500 15h-4M35.500 15h-4M12 7l2.600 2.600M28 7l-2.600 2.600M12 23l2.600-2.600M28 23l-2.600-2.600" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><circle cx="20" cy="15" r="2" fill="var(--card)"/></symbol>
+    <symbol id="mk-bilas" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2d62b0" stroke="#f6ecd8" stroke-width="1.500"/><path d="M5 10.500l2.300-2.300 2.300 2.300 2.400-2.300 2.400 2.300 2.300-2.300 2.300 2.300" fill="none" stroke="#f6ecd8" stroke-width="1.700" stroke-linejoin="round"/><circle cx="8" cy="15" r="1.400" fill="#fcd116"/><circle cx="12" cy="16.300" r="1.400" fill="#f6ecd8"/><circle cx="16" cy="15" r="1.400" fill="#fcd116"/></symbol>
+    <symbol id="mk-paia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#9b0f20" stroke="#f6ecd8" stroke-width="1.500"/><path d="M12 3.800c1 3.300 5.600 5.400 5.600 10a5.600 5.600 0 0 1-11.200 0c0-2.400 1.400-3.700 2.300-5 .3 1.800 1 2.700 1.900 3.100-.4-3.200.2-5.900 1.400-8.100z" fill="#ff8a3d"/><path d="M12 11c.7 1.700 2.700 2.600 2.700 4.700a2.700 2.700 0 0 1-5.400 0c0-1.400.9-2.400 1.700-3 .1.900.4 1.300.8 1.500-.1-1.300 0-2.300.2-3.200z" fill="#fcd116"/></symbol>
+    <symbol id="mk-kina" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#7a5a12" stroke="#f6ecd8" stroke-width="1.500"/><path d="M4.300 9.200c1.600 6.500 4.600 9.600 7.700 9.600s6.100-3.100 7.700-9.600c-2 2-4.700 3.100-7.700 3.100s-5.700-1.100-7.700-3.100z" fill="#fcd116"/><path d="M6.700 11.800c1.400 3.300 3.200 5 5.300 5s3.900-1.700 5.300-5" fill="none" stroke="#7a5a12" stroke-width=".9" opacity=".7"/><path d="M4.300 9.200C6 6.900 8.700 5.900 12 5.900s6 1 7.700 3.300" fill="none" stroke="#fcd116" stroke-width="1.400" stroke-linecap="round"/></symbol>
+    <symbol id="mk-olkala" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f6ecd8"/><path d="M12 12V2.200A9.800 9.800 0 0 1 21.800 12z" fill="#d3162c"/><path d="M12 12h9.800A9.800 9.800 0 0 1 12 21.800z" fill="#fcd116"/><path d="M12 12v9.800A9.800 9.800 0 0 1 2.200 12z" fill="#1d120c"/><path d="M12 12H2.200A9.800 9.800 0 0 1 12 2.200z" fill="#1f8a7a"/><circle cx="12" cy="12" r="3.200" fill="#f6ecd8"/><circle cx="12" cy="12" r="11" fill="none" stroke="#f6ecd8" stroke-width="1.500"/></symbol>
     <symbol id="suit-pis" viewBox="0 0 32 32"><path fill="currentColor" d="M2.200 16C5.800 9.300 12.400 6.600 19 9.400L28.800 4.200 26.200 16l2.600 11.800L19 22.600C12.400 25.400 5.800 22.700 2.200 16z"/><circle cx="8" cy="14.700" r="1.900" fill="var(--card)"/><circle cx="8" cy="14.700" r=".8" fill="currentColor"/><path d="M11.300 10.400c1.900 3.500 1.900 7.700 0 11.200" fill="none" stroke="var(--card)" stroke-width="1.200" stroke-linecap="round"/><path d="M13.800 12.700l1.900 3.300 1.900-3.300 1.900 3.300 1.900-3.300M13.800 19.300l1.900-3.300 1.900 3.300 1.900-3.300 1.900 3.300" fill="none" stroke="var(--card)" stroke-width="1.100" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.200 9.700l1.300 6.300-1.300 6.300" fill="none" stroke="var(--card)" stroke-width="1" opacity=".8"/></symbol>
     <symbol id="suit-hanta" viewBox="0 0 32 32"><g transform="rotate(40 16 16)"><path fill="currentColor" d="M16 .600c3.700 3.700 4.300 8 0 12.400-4.300-4.400-3.700-8.700 0-12.400z"/><path d="M12.400 9l-2.300 2.500M19.600 9l2.300 2.500" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path d="M16 3.200v8" stroke="var(--card)" stroke-width="1.100" stroke-linecap="round" opacity=".85"/><rect x="14.900" y="12.200" width="2.200" height="17.200" rx="1.100" fill="currentColor"/><path d="M14.900 17.600h2.200M14.900 20.400h2.200M14.900 23.200h2.200" stroke="var(--card)" stroke-width=".9"/><path fill="currentColor" d="M16 13.600c-3.600.8-5.800 3-6.300 5.900 2.700-.3 4.800-1.700 6.300-4.100zM16 13.600c3.600.8 5.800 3 6.300 5.900-2.700-.3-4.800-1.700-6.300-4.100z"/><path fill="currentColor" d="M16 28.800l-2.400 2.600h4.800z"/></g></symbol>
     <symbol id="suit-pik" viewBox="0 0 32 32"><path fill="currentColor" d="M3.600 4.600l10 4.600-6.400 6.400zM28.400 4.600l-10 4.600 6.400 6.400z"/><ellipse cx="16" cy="17.800" rx="12.200" ry="10.600" fill="currentColor"/><path d="M12.300 11.800l1.850-2.600 1.850 2.600 1.850-2.600 1.850 2.600" fill="none" stroke="var(--card)" stroke-width="1.100" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10.600" cy="14.800" r="1.500" fill="var(--card)"/><circle cx="21.400" cy="14.800" r="1.500" fill="var(--card)"/><ellipse cx="16" cy="21.300" rx="5.800" ry="4.200" fill="var(--card)"/><ellipse cx="13.900" cy="21.300" rx="1.100" ry="1.700" fill="currentColor"/><ellipse cx="18.100" cy="21.300" rx="1.100" ry="1.700" fill="currentColor"/><path d="M9.600 25.200c-2.900.2-4.900-1.400-5.200-3.900.9 1.200 2.300 1.700 3.900 1.400M22.400 25.200c2.900.2 4.900-1.400 5.200-3.900-.9 1.200-2.300 1.700-3.900 1.400" fill="none" stroke="var(--card)" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -1089,7 +1120,7 @@ function evaluate(cs) {
   const counts = {};
   cs.forEach(c => { counts[c.rank] = (counts[c.rank] || 0) + 1; });
   const groups = Object.entries(counts).map(([r, k]) => ({ r: +r, k })).sort((a, b) => b.k - a.k || b.r - a.r);
-  const flush = n === 5 && cs.every(c => c.suit === cs[0].suit);
+  const flush = n === 5 && [0, 1, 2, 3].some(s => cs.every(c => hasSuit(c, s)));
   const ranks = [...new Set(cs.map(c => c.rank))].sort((a, b) => a - b);
   let straight = false;
   if (n === 5 && ranks.length === 5) {
@@ -1123,122 +1154,124 @@ const mix = (...es) => {
 };
 const sumPassive = (S, key) => S.wantok.reduce((n, id) => n + ((WANTOK[id].passive && WANTOK[id].passive[key]) || 0), 0);
 const isFace = r => r >= 11 && r <= 13;
+/* a card with the Olkala mark counts as every suit */
+const hasSuit = (c, s) => c.suit === s || c.mod === 'olkala';
 const firstHand = S => S.handsLeft === derived(S).hands;
 const PIS = 0, HANTA = 1, PIK = 2, GADEN = 3;
 
-const WANTOK = {
-  kundu:    { name: 'Bikmaus',     cost: 4, tint: '#8a3b1d', art: 'kundu',
-              text: '+4 Mult. Play a single card for +30 Chips.',
-              quip: 'Talks louder than the drum.',
-              shouts: ['The drum is jealous of me!', 'This is my quiet voice.', 'Even the crocodile stops to listen.'],
-              hand: x => mix({ m: 4 }, x.played.length === 1 ? { c: 30 } : null) },
-  kumul:    { name: 'Kumul',       cost: 5, tint: '#b8860b', art: 'kumul',
-              text: 'Each scored Ace gives +6 Mult. Each scored J, Q or K gives +10 Chips.',
-              quip: '{His} feathers need their own seat.',
-              shouts: ['Mind the feathers!', 'Do not stand behind me. I am wide.', 'This is my small headdress.'],
-              card: c => (c.rank === 14 ? { m: 6 } : isFace(c.rank) ? { c: 10 } : null) },
-  kokonas:  { name: 'Kokonas',     cost: 6, tint: '#2c7a4b', art: 'kokonas',
-              text: 'Each scored Gaden card gives +3 Mult. Earn $1 after every round.',
-              quip: 'Sits in the shade and takes the credit.',
-              shouts: ['I planted that. In my head.', 'Shade is a form of leadership.', 'The garden grows by itself. I supervise.'],
-              card: c => (c.suit === GADEN ? { m: 3 } : null), payout: 1 },
-  famili:   { name: 'Famili',      cost: 5, tint: '#a3283c', art: 'famili',
-              text: '+8 Mult if the hand holds a Pair or better of a kind. +8 Chips for every other guide you have.',
-              quip: 'Brought all fourteen cousins.',
-              shouts: ['Cousins, line up!', 'I have a cousin for that.', 'Everyone here is related to me.'],
-              hand: x => mix(PAIRISH.includes(x.type) ? { m: 8 } : null, { c: 8 * (x.S.wantok.length - 1) }) },
-  mumu:     { name: 'Ston Hot',    cost: 7, tint: '#6b4a2b', art: 'mumu',
-              text: 'Flush and Full House score x2 Mult. Straights get +30 Chips.',
-              quip: 'Guards the stones. Shares nothing.',
-              shouts: ['Hands off the stones!', 'It is not done. It is never done.', 'Nobody opens the mumu until I say.'],
-              hand: x => (x.type === 'flush' || x.type === 'fh' ? { x: 2 } : x.type === 'straight' ? { c: 30 } : null) },
-  singsing: { name: 'Singsing',    cost: 5, tint: '#7a3d8c', art: 'singsing',
-              text: '+60 Chips when you play 5 cards. Earn $1 every time you discard.',
-              quip: 'Rehearsed for three days. Will perform for three more.',
-              shouts: ['Again from the top!', 'The feathers are warming up.', 'Wait, I have a second verse.'],
-              hand: x => (x.played.length === 5 ? { c: 60 } : null), passive: { discardPay: 1 } },
-  kaukau:   { name: 'Kaukau',      cost: 4, tint: '#8a5a2b', art: 'kaukau',
-              text: '+1 Chip for every card left in the draw pile. Each scored 2, 3, 4 or 5 gives +2 Mult.',
-              quip: 'Has loud opinions about sweet potato.',
-              shouts: ['Kaukau is not a side dish!', 'My grandfather ate kaukau. Respect.', 'Smell that? That is leadership.'],
-              hand: x => ({ c: x.S.deck.length }), card: c => (c.rank <= 5 ? { m: 2 } : null) },
-  saksak:   { name: 'Saksak',      cost: 5, tint: '#4d6a73', art: 'saksak',
-              text: '+20 Chips for every discard you have left. Spare hands pay an extra $1 each after a round.',
-              quip: 'Counts every discard like a miser counts shells.',
-              shouts: ['Keep the discards. Keep everything.', 'Never throw away a card you can sulk over.', 'I will save it for a feast. Another feast.'],
-              hand: x => (x.S.discardsLeft > 0 ? { c: 20 * x.S.discardsLeft } : null), passive: { spareBonus: 1 } },
-  tackle:   { name: 'Sixth Tackle', cost: 6, tint: '#2f5d8a', art: 'tackle',
-              text: 'Your last hand of a round scores x2 Mult. A lone High Card gets +25 Chips.',
-              quip: 'Only wakes up in the last minute.',
-              shouts: ['Now it is my minute!', 'I was only stretching until now.', 'Referee, I would like to speak.'],
-              hand: x => mix(x.S.handsLeft === 1 ? { x: 2 } : null, x.type === 'high' ? { c: 25 } : null) },
-  lakatoi:  { name: 'Lakatoi',     cost: 7, tint: '#1f6f78', art: 'lakatoi',
-              text: '+1 hand size. Earn $1 after every round.',
-              quip: '{His} boat always has room for one more card.',
-              shouts: ['Room for one more!', 'The sea is a road. I drive slowly.', 'The cargo is fine. The cargo is always fine.'],
-              passive: { handSize: 1 }, payout: 1 },
-  kopi:     { name: 'Kopi',        cost: 7, tint: '#5a3a28', art: 'kopi',
-              text: '+1 Hand every round. With 3 or more hands left, +20 Chips.',
-              quip: 'Cup number nine. Hands are shaking, in a good way.',
-              shouts: ['One more cup and I will explain everything.', 'I am not shaking. The world is.', 'Cup number ten. I feel great.'],
-              passive: { hands: 1 }, hand: x => (x.S.handsLeft >= 3 ? { c: 20 } : null) },
-  toksave:  { name: 'Tok Save',    cost: 5, tint: '#c47a12', art: 'toksave',
-              text: '+1 Discard every round. The interest cap rises from $5 to $8.',
-              quip: 'Knows everything. Will tell you twice.',
-              shouts: ['I already knew that.', 'As I told you earlier. And before.', 'Let me explain, slowly, three times.'],
-              passive: { discards: 1, interestCap: 3 } },
-  kina:     { name: 'Kina',        cost: 5, tint: '#9a7b2f', art: 'kina',
-              text: 'Earn $3 after every round. Each scored Pik card gives +15 Chips.',
-              quip: 'Charges a small fee. Always small.',
-              shouts: ['A small fee. Very small.', 'Shells add up, my friend.', 'I accept kina, shells, and respect.'],
-              payout: 3, card: c => (c.suit === PIK ? { c: 15 } : null) },
-  // the nine provinces added later
-  panpaip:  { name: 'Panpaip',     cost: 6, tint: '#a0522d', art: 'panpaip',
-              text: 'Straights score +8 Mult. Every scored card gives +1 Mult.',
-              quip: 'Plays one tune, in steps, all day.',
-              shouts: ['Listen: the pipes are in order.', 'Small pipe, big pipe, big feelings.', 'One tune. I only need one tune.'],
-              hand: x => (x.type === 'straight' || x.type === 'sf' ? { m: 8 } : null), card: () => ({ m: 1 }) },
-  sakkol:   { name: 'Sak Kol',     cost: 5, tint: '#4a7d9b', art: 'sakkol',
-              text: 'Each scored Pis card gives +15 Chips. Play 3 cards or fewer for +5 Mult.',
-              quip: 'Whistles at fish. The fish do not know what to do.',
-              shouts: ['Come, fish, come!', 'I called a shark once. It apologised.', 'The fish know my voice. They ignore it.'],
-              card: c => (c.suit === PIS ? { c: 15 } : null), hand: x => (x.played.length <= 3 ? { m: 5 } : null) },
-  riif:     { name: 'Riif',        cost: 5, tint: '#2a8f9d', art: 'riif',
-              text: '+2 Chips for every card in the discard pile. A Flush gets +25 Chips.',
-              quip: 'Slow, colourful, and very protective of the fish.',
-              shouts: ['Everything grows slowly. I am not slow.', 'The fish have rights too.', 'Colour is a lifestyle.'],
-              hand: x => mix({ c: 2 * x.S.discard.length }, x.type === 'flush' || x.type === 'sf' ? { c: 25 } : null) },
-  kanu:     { name: 'Kanu',        cost: 6, tint: '#5a7d3a', art: 'kanu',
-              text: '+1 Mult for every market you have reached. Play 4 or more cards for +20 Chips.',
-              quip: 'The river is long. So is {his} story.',
-              shouts: ['The river told me a story.', 'We are almost there. We are not almost there.', 'Paddle, paddle, the cards will come.'],
-              hand: x => mix({ m: x.S.round }, x.played.length >= 4 ? { c: 20 } : null) },
-  tapa:     { name: 'Tapa',        cost: 5, tint: '#b5651d', art: 'tapa',
-              text: 'Pair and Two Pair get +20 Chips. Each scored 7 gives +7 Mult.',
-              quip: 'Everything {he} wears matches. Everything.',
-              shouts: ['Notice how my hat matches my belt.', 'Pattern is a personality.', 'Everything I own has a twin.'],
-              hand: x => (x.type === 'pair' || x.type === 'twopair' ? { c: 20 } : null), card: c => (c.rank === 7 ? { m: 7 } : null) },
-  muruk:    { name: 'Muruk',       cost: 6, tint: '#3d3d5c', art: 'muruk',
-              text: 'Each scored Hanta card gives +4 Mult. Three of a Kind gets +8 Mult.',
-              quip: 'Kicks first. Asks later. Is a bird.',
-              shouts: ['I do not run, I travel quickly.', 'That was a warning kick.', 'I am a bird and I am furious.'],
-              card: c => (c.suit === HANTA ? { m: 4 } : null), hand: x => (x.type === 'three' ? { m: 8 } : null) },
-  trikangaru: { name: 'Tri Kangaru', cost: 8, tint: '#8a4a3a', art: 'trikangaru',
-              text: '+1 Mult for every card still in your hand. +1 hand size.',
-              quip: 'Hangs around. Is paid for it.',
-              shouts: ['Hanging on is a skill.', 'I did not fall. I descended.', 'Nobody can see me up here.'],
-              hand: x => ({ m: Math.max(0, x.S.hand.length - x.played.length) }), passive: { handSize: 1 } },
-  karkar:   { name: 'Karkar',      cost: 5, tint: '#c4531a', art: 'karkar',
-              text: 'Your first hand each round gets +40 Chips. Two Pair gets +6 Mult.',
-              quip: 'Rumbles all morning. Erupts at the right time.',
-              shouts: ['Do not mind the smoke.', 'I am only rumbling, so far.', 'It is under control. Mostly.'],
-              hand: x => mix(firstHand(x.S) ? { c: 40 } : null, x.type === 'twopair' ? { m: 6 } : null) },
-  wev:      { name: 'Wev',         cost: 7, tint: '#2a8fbd', art: 'wev',
-              text: '+2 Mult for every hand you already played this round. +1 Discard every round.',
-              quip: 'Surfs the table. Nobody asked him to.',
-              shouts: ['Catch the wave!', 'Big set coming. Big, big set.', 'Surf is up. The table is not water.'],
-              hand: x => { const n = derived(x.S).hands - x.S.handsLeft; return n > 0 ? { m: 2 * n } : null; }, passive: { discards: 1 } },
+/* Each province has two Bubus: a Bubu Ama (grandfather) and a Bubu Ina (grandmother), with different powers.
+   Ama powers are loud: big Mult and multipliers on certain hands. Ina powers are canny: Chips, cards held,
+   cards that trigger twice, tusks and bending the house rules. They share the province, name, jokes and colour.
+   PROVINCE_BUBU holds what the pair shares; BUBU_POWERS holds each one's power. Ids are <province>_m and <province>_f. */
+const PROVINCE_BUBU = {
+  kundu:    { name: 'Bikmaus',     tint: '#8a3b1d', quip: 'Talks louder than the drum.',
+              shouts: ['The drum is jealous of me!', 'This is my quiet voice.', 'Even the crocodile stops to listen.'] },
+  kumul:    { name: 'Kumul',       tint: '#b8860b', quip: '{His} feathers need their own seat.',
+              shouts: ['Mind the feathers!', 'Do not stand behind me. I am wide.', 'This is my small headdress.'] },
+  kokonas:  { name: 'Kokonas',     tint: '#2c7a4b', quip: 'Sits in the shade and takes the credit.',
+              shouts: ['I planted that. In my head.', 'Shade is a form of leadership.', 'The garden grows by itself. I supervise.'] },
+  famili:   { name: 'Famili',      tint: '#a3283c', quip: 'Brought all fourteen cousins.',
+              shouts: ['Cousins, line up!', 'I have a cousin for that.', 'Everyone here is related to me.'] },
+  mumu:     { name: 'Ston Hot',    tint: '#6b4a2b', quip: 'Guards the stones. Shares nothing.',
+              shouts: ['Hands off the stones!', 'It is not done. It is never done.', 'Nobody opens the mumu until I say.'] },
+  singsing: { name: 'Singsing',    tint: '#7a3d8c', quip: 'Rehearsed for three days. Will perform for three more.',
+              shouts: ['Again from the top!', 'The feathers are warming up.', 'Wait, I have a second verse.'] },
+  kaukau:   { name: 'Kaukau',      tint: '#8a5a2b', quip: 'Has loud opinions about sweet potato.',
+              shouts: ['Kaukau is not a side dish!', 'My grandfather ate kaukau. Respect.', 'Smell that? That is leadership.'] },
+  saksak:   { name: 'Saksak',      tint: '#4d6a73', quip: 'Counts every discard like a miser counts shells.',
+              shouts: ['Keep the discards. Keep everything.', 'Never throw away a card you can sulk over.', 'I will save it for a feast. Another feast.'] },
+  tackle:   { name: 'Sixth Tackle', tint: '#2f5d8a', quip: 'Only wakes up in the last minute.',
+              shouts: ['Now it is my minute!', 'I was only stretching until now.', 'Referee, I would like to speak.'] },
+  lakatoi:  { name: 'Lakatoi',     tint: '#1f6f78', quip: '{His} boat always has room for one more card.',
+              shouts: ['Room for one more!', 'The sea is a road. I drive slowly.', 'The cargo is fine. The cargo is always fine.'] },
+  kopi:     { name: 'Kopi',        tint: '#5a3a28', quip: 'Cup number nine. Hands are shaking, in a good way.',
+              shouts: ['One more cup and I will explain everything.', 'I am not shaking. The world is.', 'Cup number ten. I feel great.'] },
+  toksave:  { name: 'Tok Save',    tint: '#c47a12', quip: 'Knows everything. Will tell you twice.',
+              shouts: ['I already knew that.', 'As I told you earlier. And before.', 'Let me explain, slowly, three times.'] },
+  kina:     { name: 'Kina',        tint: '#9a7b2f', quip: 'Charges a small fee. Always small.',
+              shouts: ['A small fee. Very small.', 'Shells add up, my friend.', 'I accept kina, shells, and respect.'] },
+  panpaip:  { name: 'Panpaip',     tint: '#a0522d', quip: 'Plays one tune, in steps, all day.',
+              shouts: ['Listen: the pipes are in order.', 'Small pipe, big pipe, big feelings.', 'One tune. I only need one tune.'] },
+  sakkol:   { name: 'Sak Kol',     tint: '#4a7d9b', quip: 'Whistles at fish. The fish do not know what to do.',
+              shouts: ['Come, fish, come!', 'I called a shark once. It apologised.', 'The fish know my voice. They ignore it.'] },
+  riif:     { name: 'Riif',        tint: '#2a8f9d', quip: 'Slow, colourful, and very protective of the fish.',
+              shouts: ['Everything grows slowly. I am not slow.', 'The fish have rights too.', 'Colour is a lifestyle.'] },
+  kanu:     { name: 'Kanu',        tint: '#5a7d3a', quip: 'The river is long. So is {his} story.',
+              shouts: ['The river told me a story.', 'We are almost there. We are not almost there.', 'Paddle, paddle, the cards will come.'] },
+  tapa:     { name: 'Tapa',        tint: '#b5651d', quip: 'Everything {he} wears matches. Everything.',
+              shouts: ['Notice how my hat matches my belt.', 'Pattern is a personality.', 'Everything I own has a twin.'] },
+  muruk:    { name: 'Muruk',       tint: '#3d3d5c', quip: 'Kicks first. Asks later. Is a bird.',
+              shouts: ['I do not run, I travel quickly.', 'That was a warning kick.', 'I am a bird and I am furious.'] },
+  trikangaru: { name: 'Tri Kangaru', tint: '#8a4a3a', quip: 'Hangs around. Is paid for it.',
+              shouts: ['Hanging on is a skill.', 'I did not fall. I descended.', 'Nobody can see me up here.'] },
+  karkar:   { name: 'Karkar',      tint: '#c4531a', quip: 'Rumbles all morning. Erupts at the right time.',
+              shouts: ['Do not mind the smoke.', 'I am only rumbling, so far.', 'It is under control. Mostly.'] },
+  wev:      { name: 'Wev',         tint: '#2a8fbd', quip: 'Surfs the table. Nobody asked {him} to.',
+              shouts: ['Catch the wave!', 'Big set coming. Big, big set.', 'Surf is up. The table is not water.'] },
 };
+/* Hooks a power can use:
+   card(c, x)   each scoring card.    held(c, x)  each card left in your hand.    hand(x)  once per hand.
+   retrig(c, x) true = this scoring card counts twice.    payout  tusks after a round (a number, or a function of S).
+   passive: handSize, hands, discards, interestCap, discardPay, spareBonus, foodSlots, feastX, shopOff.
+   Effects: c = +Chips, m = +Mult, x = times Mult. x carries S, type, played, scoring. */
+const usedHands = S => derived(S).hands - S.handsLeft;
+const usedDiscards = S => derived(S).discards - S.discardsLeft;
+const BUBU_POWERS = {
+  // Highlands
+  kumul_m:    { cost: 5, text: 'Each scored Ace gives +8 Mult.', card: c => (c.rank === 14 ? { m: 8 } : null) },
+  kumul_f:    { cost: 5, text: 'Each scored J, Q or K gives +15 Chips and +1 Mult.', card: c => (isFace(c.rank) ? { c: 15, m: 1 } : null) },
+  famili_m:   { cost: 6, text: 'A Pair or better of one kind scores x1.5 Mult.', hand: x => (PAIRISH.includes(x.type) ? { x: 1.5 } : null) },
+  famili_f:   { cost: 5, text: '+10 Chips for every other Bubu you have, and +2 Mult for every Bubu Ina.',
+                hand: x => mix({ c: 10 * (x.S.wantok.length - 1) }, { m: 2 * x.S.wantok.filter(id => genderOf(x.S, id) === 'f').length }) },
+  mumu_m:     { cost: 7, text: 'Full House and Four of a Kind score x2 Mult.', hand: x => (x.type === 'fh' || x.type === 'four' ? { x: 2 } : null) },
+  mumu_f:     { cost: 5, text: 'Carry one more kaikai. A Mumu feast scores x3 Mult instead of x2. +3 Mult.', passive: { foodSlots: 1, feastX: 1 }, hand: () => ({ m: 3 }) },
+  singsing_m: { cost: 5, text: '+80 Chips when you play exactly 5 cards.', hand: x => (x.played.length === 5 ? { c: 80 } : null) },
+  singsing_f: { cost: 6, text: 'Earn $1 every time you discard. +3 Mult for every discard used this round.', passive: { discardPay: 1 }, hand: x => { const n = usedDiscards(x.S); return n > 0 ? { m: 3 * n } : null; } },
+  kaukau_m:   { cost: 5, text: 'Each scored 2, 3, 4 or 5 gives +4 Mult.', card: c => (c.rank <= 5 ? { m: 4 } : null) },
+  kaukau_f:   { cost: 5, text: '+1 Chip for every card left in the draw pile. Each 2, 3, 4 or 5 left in your hand gives +2 Mult.', hand: x => ({ c: x.S.deck.length }), held: c => (c.rank <= 5 ? { m: 2 } : null) },
+  kopi_m:     { cost: 7, text: '+1 Hand every round. Your first hand each round gets +6 Mult.', passive: { hands: 1 }, hand: x => (firstHand(x.S) ? { m: 6 } : null) },
+  kopi_f:     { cost: 6, text: '+1 hand size. Spare hands pay $2 each after a round.', passive: { handSize: 1, spareBonus: 1 } },
+  muruk_m:    { cost: 6, text: 'Three of a Kind scores x2 Mult.', hand: x => (x.type === 'three' ? { x: 2 } : null) },
+  muruk_f:    { cost: 6, text: 'Each scored Hanta card gives +5 Mult.', card: c => (hasSuit(c, HANTA) ? { m: 5 } : null) },
+  // Momase
+  kundu_m:    { cost: 5, text: '+5 Mult. A single card played scores x1.5 Mult.', hand: x => mix({ m: 5 }, x.played.length === 1 ? { x: 1.5 } : null) },
+  kundu_f:    { cost: 6, text: 'The first scoring card of every hand counts twice.', retrig: (c, x) => x.scoring[0] && c.id === x.scoring[0].id },
+  trikangaru_m: { cost: 7, text: 'Each Q or K left in your hand gives x1.3 Mult.', held: c => (c.rank === 12 || c.rank === 13 ? { x: 1.3 } : null) },
+  trikangaru_f: { cost: 6, text: '+2 hand size, but 1 less discard.', passive: { handSize: 2, discards: -1 } },
+  karkar_m:   { cost: 7, text: 'Your first hand each round scores x2 Mult.', hand: x => (firstHand(x.S) ? { x: 2 } : null) },
+  karkar_f:   { cost: 5, text: 'Your first hand each round gets +60 Chips. Two Pair gets +8 Mult.', hand: x => mix(firstHand(x.S) ? { c: 60 } : null, x.type === 'twopair' ? { m: 8 } : null) },
+  wev_m:      { cost: 6, text: '+3 Mult for every hand you already played this round.', hand: x => { const n = usedHands(x.S); return n > 0 ? { m: 3 * n } : null; } },
+  wev_f:      { cost: 5, text: '+1 Discard every round. +15 Chips for every discard used this round.', passive: { discards: 1 }, hand: x => { const n = usedDiscards(x.S); return n > 0 ? { c: 15 * n } : null; } },
+  // Southern
+  saksak_m:   { cost: 5, text: '+25 Chips for every discard you have left.', hand: x => (x.S.discardsLeft > 0 ? { c: 25 * x.S.discardsLeft } : null) },
+  saksak_f:   { cost: 5, text: 'Unused discards pay $1 each after a round. +4 Mult.', payout: S => S.discardsLeft || 0, hand: () => ({ m: 4 }) },
+  tackle_m:   { cost: 7, text: 'Your last hand of a round scores x2.5 Mult.', hand: x => (x.S.handsLeft === 1 ? { x: 2.5 } : null) },
+  tackle_f:   { cost: 5, text: 'High Card and Pair get +7 Mult.', hand: x => (x.type === 'high' || x.type === 'pair' ? { m: 7 } : null) },
+  lakatoi_m:  { cost: 7, text: '+1 hand size. Each scored Pis card gives +2 Mult.', passive: { handSize: 1 }, card: c => (hasSuit(c, PIS) ? { m: 2 } : null) },
+  lakatoi_f:  { cost: 6, text: 'Bubus in the Stoa cost $1 less. Earn $1 after every round.', passive: { shopOff: 1 }, payout: 1 },
+  toksave_m:  { cost: 5, text: '+1 Discard every round. A Flush gets +6 Mult.', passive: { discards: 1 }, hand: x => (x.type === 'flush' || x.type === 'sf' ? { m: 6 } : null) },
+  toksave_f:  { cost: 5, text: 'The interest cap rises from $5 to $10.', passive: { interestCap: 5 } },
+  kanu_m:     { cost: 6, text: '+2 Mult for every market you have reached.', hand: x => ({ m: 2 * x.S.round }) },
+  kanu_f:     { cost: 5, text: '+15 Chips for every market you have reached. Play 4 or more cards for +3 Mult.', hand: x => mix({ c: 15 * x.S.round }, x.played.length >= 4 ? { m: 3 } : null) },
+  tapa_m:     { cost: 6, text: 'Two Pair scores x2 Mult.', hand: x => (x.type === 'twopair' ? { x: 2 } : null) },
+  tapa_f:     { cost: 5, text: 'Each scored 7 counts twice. A Pair gets +20 Chips.', retrig: c => c.rank === 7, hand: x => (x.type === 'pair' ? { c: 20 } : null) },
+  // Islands
+  kokonas_m:  { cost: 6, text: 'Each scored Gaden card gives +4 Mult.', card: c => (hasSuit(c, GADEN) ? { m: 4 } : null) },
+  kokonas_f:  { cost: 5, text: 'Earn $2 after every round. Each Gaden card left in your hand gives +8 Chips.', payout: 2, held: c => (hasSuit(c, GADEN) ? { c: 8 } : null) },
+  kina_m:     { cost: 6, text: '+1 Mult for every $3 you have, up to +15.', hand: x => { const n = Math.min(15, Math.floor(x.S.kina / 3)); return n > 0 ? { m: n } : null; } },
+  kina_f:     { cost: 5, text: 'Earn $3 after every round. Cards with the Kina mark pay $2 instead of $1.', payout: 3, passive: { kinaMark: 1 } },
+  panpaip_m:  { cost: 7, text: 'A Straight scores x2 Mult.', hand: x => (x.type === 'straight' || x.type === 'sf' ? { x: 2 } : null) },
+  panpaip_f:  { cost: 7, text: 'Every scored card gives +2 Mult.', card: () => ({ m: 2 }) },
+  sakkol_m:   { cost: 5, text: 'Each scored Pis card gives +20 Chips.', card: c => (hasSuit(c, PIS) ? { c: 20 } : null) },
+  sakkol_f:   { cost: 6, text: 'Play 3 cards or fewer for x1.5 Mult.', hand: x => (x.played.length <= 3 ? { x: 1.5 } : null) },
+  riif_m:     { cost: 7, text: 'A Flush scores x2 Mult.', hand: x => (x.type === 'flush' || x.type === 'sf' ? { x: 2 } : null) },
+  riif_f:     { cost: 5, text: '+3 Chips for every card in the discard pile.', hand: x => (x.S.discard.length ? { c: 3 * x.S.discard.length } : null) },
+};
+const WANTOK = {};
+for (const [id, pw] of Object.entries(BUBU_POWERS)) {
+  const base = id.slice(0, -2), g = id.slice(-1), p = PROVINCE_BUBU[base];
+  WANTOK[id] = { name: p.name, tint: p.tint, art: base, base, g, quip: p.quip, shouts: p.shouts.slice(), ...pw };
+}
 
 /* Each Chief wears the icon of one province, so all 22 are here. Comic, affectionate, and still to be
    checked with people from those provinces. Some items are ceremonial, so the portraits stay light. */
@@ -1266,7 +1299,7 @@ const PROVINCE = {
   karkar:   { name: 'Madang',            icon: 'Karkar volcano' },
   wev:      { name: 'West Sepik',        icon: 'the Vanimo surf' },
 };
-for (const id of Object.keys(PROVINCE)) { WANTOK[id].prov = PROVINCE[id].name; WANTOK[id].icon = PROVINCE[id].icon; }
+for (const w of Object.values(WANTOK)) { w.prov = PROVINCE[w.base].name; w.icon = PROVINCE[w.base].icon; }
 /* Lepei is the starter Chief. No powers, no sale value. It only fills a seat, so it never turns up in the market. */
 WANTOK.lepei = { name: 'Lepei', cost: 0, tint: '#6f6a64', art: 'lepei', prov: 'the village', icon: 'an empty seat', starter: true,
   text: 'Does nothing and sells for nothing. It just takes up a seat.',
@@ -1279,13 +1312,13 @@ const WANTOK_IDS = Object.keys(WANTOK).filter(id => !WANTOK[id].starter);
    Two or more Chiefs from one region turn on that region's bonus, and it grows with each extra Chief. */
 const REGIONS = {
   hailans: { name: 'Hailans', en: 'Highlands', text: '+1 Mult for each Highlands Bubu',
-             ids: ['kumul', 'famili', 'mumu', 'singsing', 'kaukau', 'kopi', 'muruk'] },
+             ids: ['kumul_m', 'kumul_f', 'famili_m', 'famili_f', 'mumu_m', 'mumu_f', 'singsing_m', 'singsing_f', 'kaukau_m', 'kaukau_f', 'kopi_m', 'kopi_f', 'muruk_m', 'muruk_f'] },
   momase:  { name: 'Momase', en: 'Momase', text: '+10 Chips for each Momase Bubu',
-             ids: ['kundu', 'trikangaru', 'karkar', 'wev'] },
+             ids: ['kundu_m', 'kundu_f', 'trikangaru_m', 'trikangaru_f', 'karkar_m', 'karkar_f', 'wev_m', 'wev_f'] },
   saut:    { name: 'Saut', en: 'Southern', text: '+1 tusk after every round for each Southern Bubu',
-             ids: ['saksak', 'tackle', 'lakatoi', 'toksave', 'kanu', 'tapa'] },
+             ids: ['saksak_m', 'saksak_f', 'tackle_m', 'tackle_f', 'lakatoi_m', 'lakatoi_f', 'toksave_m', 'toksave_f', 'kanu_m', 'kanu_f', 'tapa_m', 'tapa_f'] },
   ailans:  { name: 'Ailans', en: 'Islands', text: 'x1.1 Mult with two Island Bubus, x1.25 with three or more',
-             ids: ['kokonas', 'kina', 'panpaip', 'sakkol', 'riif'] },
+             ids: ['kokonas_m', 'kokonas_f', 'kina_m', 'kina_f', 'panpaip_m', 'panpaip_f', 'sakkol_m', 'sakkol_f', 'riif_m', 'riif_f'] },
 };
 const REGION_OF = {};
 for (const [r, def] of Object.entries(REGIONS)) for (const id of def.ids) { REGION_OF[id] = r; WANTOK[id].region = r; }
@@ -1303,8 +1336,21 @@ function wantokEffect(region, count) {
   return null;   // Saut pays tusks instead (see roundPayout)
 }
 
+/* ---- marks: power-ups painted onto single cards in your bilum. They stay on that card for the whole run. ---- */
+const MARKS = {
+  bilas:  { name: 'Bilas',  en: 'Face paint',  cost: 4, text: '+30 Chips when this card scores.' },
+  paia:   { name: 'Paia',   en: 'Fire',        cost: 5, text: '+4 Mult when this card scores.' },
+  kina:   { name: 'Kina',   en: 'Shell money', cost: 4, text: 'Earn $1 when this card scores.' },
+  olkala: { name: 'Olkala', en: 'All colours', cost: 5, text: 'Counts as every suit, so it fits any Flush.' },
+};
+const MARK_IDS = Object.keys(MARKS);
+const markPay = S => 1 + sumPassive(S, 'kinaMark');
+/* what a mark adds when its card scores (Olkala works in evaluate instead) */
+const markEffect = (c, S) => (c.mod === 'bilas' ? { c: 30 } : c.mod === 'paia' ? { m: 4 } : c.mod === 'kina' ? { earn: markPay(S) } : null);
+
 /* ---- kaikai: food you carry (two at most) and eat during a round, one use each ---- */
 const FOOD_SLOTS = 2;
+const foodSlots = S => FOOD_SLOTS + sumPassive(S, 'foodSlots');
 const KAIKAI = {
   sago:   { name: 'Sago',   en: 'Sago starch',  cost: 5, text: '+1 hand this round.' },
   kaukau: { name: 'Kaukau', en: 'Sweet potato', cost: 4, text: '+1 discard this round.' },
@@ -1329,11 +1375,10 @@ function eatFood(S, i) {
   return f;
 }
 
-/* Every Chief can turn up as a man or a meri (woman). It is rolled when the Chief shows up in the market
-   and stays with them in your bilum. The powers are the same either way. */
-const PRON = { m: { he: 'he', his: 'his', He: 'He', His: 'His' }, f: { he: 'she', his: 'her', He: 'She', His: 'Her' } };
+/* Every Bubu is fixed as an Ama or an Ina (see BUBU_POWERS). Only Lepei, the starter, is rolled at random. */
+const PRON = { m: { he: 'he', his: 'his', him: 'him', He: 'He', His: 'His' }, f: { he: 'she', his: 'her', him: 'her', He: 'She', His: 'Her' } };
 const quipFor = (w, g) => (w.quip || '').replace(/\{(\w+)\}/g, (_, k) => PRON[g === 'f' ? 'f' : 'm'][k]);
-const genderOf = (S, id) => (S.gender && S.gender[id]) || 'm';
+const genderOf = (S, id) => (WANTOK[id] && WANTOK[id].g) || (S && S.gender && S.gender[id]) || 'm';
 const rollGender = () => (Math.random() < 0.5 ? 'f' : 'm');
 
 /* The challenge: eight big markets in Port Moresby, one after another. Each has a sales target.
@@ -1417,40 +1462,56 @@ function computeScore(played, S) {
     if (e.x) mult *= e.x;
     steps.push({ ...base, ...e, chips, mult });
   };
+  let earn = 0;
+  const x0 = { S, type: ev.type, played, scoring: ev.scoring };
   for (const c of played) {
     if (!scoringIds.has(c.id)) continue;
     if (isDebuffed(S, c)) { steps.push({ k: 'card', id: c.id, debuffed: true, chips, mult }); continue; }
-    const cv = chipVal(c.rank);
-    chips += cv;
-    steps.push({ k: 'card', id: c.id, c: cv, chips, mult });
+    const again = S.wantok.filter(w => WANTOK[w].retrig && WANTOK[w].retrig(c, x0));
+    for (let rep = 0; rep <= again.length; rep++) {
+      if (rep > 0) steps.push({ k: 'again', id: c.id, by: again[rep - 1], chips, mult });
+      const cv = chipVal(c.rank);
+      chips += cv;
+      steps.push({ k: 'card', id: c.id, c: cv, chips, mult });
+      const me = markEffect(c, S);
+      if (me) { if (me.earn) { earn += me.earn; steps.push({ k: 'mark', id: c.id, mark: c.mod, earn: me.earn, chips, mult }); } else apply(me, { k: 'mark', id: c.id, mark: c.mod }); }
+      for (const w of S.wantok) {
+        const d = WANTOK[w].card && WANTOK[w].card(c, x0);
+        if (d) apply(d, { k: 'wantok', id: w, cardId: c.id });
+      }
+    }
+  }
+  const playedIds = new Set(played.map(c => c.id));
+  for (const c of S.hand) {
+    if (playedIds.has(c.id) || isDebuffed(S, c)) continue;
     for (const w of S.wantok) {
-      const d = WANTOK[w].card && WANTOK[w].card(c, { S, type: ev.type, played, scoring: ev.scoring });
-      if (d) apply(d, { k: 'wantok', id: w, cardId: c.id });
+      const d = WANTOK[w].held && WANTOK[w].held(c, x0);
+      if (d) apply(d, { k: 'wantok', id: w, cardId: c.id, held: true });
     }
   }
   for (const w of S.wantok) {
-    const d = WANTOK[w].hand && WANTOK[w].hand({ S, type: ev.type, played, scoring: ev.scoring });
+    const d = WANTOK[w].hand && WANTOK[w].hand(x0);
     if (d) apply(d, { k: 'wantok', id: w });
   }
   const sets = wantokSets(S);
   for (const r of Object.keys(sets)) { const d = wantokEffect(r, sets[r]); if (d) apply(d, { k: 'region', region: r, count: sets[r] }); }
-  if (S.feast) apply({ x: 2 }, { k: 'food', id: 'mumu' });
-  return { type: ev.type, level, scoring: ev.scoring, steps, chips, mult, total: Math.floor(chips * mult) };
+  if (S.feast) apply({ x: 2 + sumPassive(S, 'feastX') }, { k: 'food', id: 'mumu' });
+  return { type: ev.type, level, scoring: ev.scoring, steps, chips, mult, total: Math.floor(chips * mult), earn };
 }
 
 /* Quick preview with no Wantok, for the readout under the hand. */
 function previewScore(played, S) {
   const ev = evaluate(played);
   const hs = handStats(ev.type, S.levels[ev.type] || 1);
-  let chips = hs.chips;
-  for (const c of ev.scoring) if (!isDebuffed(S, c)) chips += chipVal(c.rank);
-  return { type: ev.type, chips, mult: hs.mult };
+  let chips = hs.chips, mult = hs.mult;
+  for (const c of ev.scoring) if (!isDebuffed(S, c)) { chips += chipVal(c.rank) + (c.mod === 'bilas' ? 30 : 0); mult += c.mod === 'paia' ? 4 : 0; }
+  return { type: ev.type, chips, mult };
 }
 
 /* ---- game flow ---- */
 function newGame() {
   return {
-    phase: 'play', round: 1, stage: 0, kina: 4, food: [], feast: false, road: null, wantok: [STARTER], gender: { [STARTER]: rollGender() }, slots: 5, levels: {},
+    phase: 'play', round: 1, stage: 0, kina: 4, food: [], feast: false, road: null, wantok: [STARTER], gender: { [STARTER]: rollGender() }, slots: 5, levels: {}, mods: {},
     deck: [], hand: [], discard: [], sel: new Set(), handsLeft: 0, discardsLeft: 0,
     score: 0, twist: null, shop: null, last: null, sort: 'rank', payout: null, stats: { handsPlayed: 0, bestHand: 0 },
   };
@@ -1467,7 +1528,7 @@ function drawUp(S) {
 function startRound(S) {
   S.twist = (S.stage || 0) === BOSS_STAGE ? (TWISTS[S.round] || null) : null;   // the boss rule only in the boss round
   const d = derived(S);
-  S.deck = shuffle(makeDeck());
+  S.deck = shuffle(makeDeck().map(c => (S.mods && S.mods[c.id] ? { ...c, mod: S.mods[c.id] } : c)));
   S.hand = []; S.discard = []; S.sel = new Set();
   S.handsLeft = d.hands; S.discardsLeft = d.discards; S.score = 0; S.last = null; S.feast = false;
   if (S.road) { S.handsLeft = Math.max(1, S.handsLeft + (S.road.hands || 0)); S.discardsLeft = Math.max(0, S.discardsLeft + (S.road.discards || 0)); S.road = null; }
@@ -1485,6 +1546,7 @@ function commitHand(S, played, res) {
   S.discard.push(...played);
   S.sel = new Set();
   S.score += res.total;
+  S.kina += res.earn || 0;
   S.handsLeft -= 1;
   S.feast = false;
   S.stats.handsPlayed += 1;
@@ -1518,7 +1580,7 @@ function roundPayout(S) {
   const spare = S.handsLeft * (1 + sumPassive(S, 'spareBonus'));
   const interest = Math.min(5 + sumPassive(S, 'interestCap'), Math.floor(S.kina / 5));
   const sets = wantokSets(S);
-  const shell = S.wantok.reduce((n, id) => n + (WANTOK[id].payout || 0), 0) + (sets.saut || 0);
+  const shell = S.wantok.reduce((n, id) => { const p = WANTOK[id].payout; return n + ((typeof p === 'function' ? p(S) : p) || 0); }, 0) + (sets.saut || 0);
   return { base, spare, interest, shell, total: base + spare + interest + shell };
 }
 
@@ -1527,25 +1589,33 @@ const SHOP_WANTOK = 3;
 function genShop(S) {
   const owned = new Set(S.wantok);
   const pool = shuffle(WANTOK_IDS.filter(id => !owned.has(id)));
-  const items = pool.slice(0, SHOP_WANTOK).map(id => ({ kind: 'wantok', id, cost: WANTOK[id].cost, g: rollGender() }));
+  const off = sumPassive(S, 'shopOff');
+  const items = pool.slice(0, SHOP_WANTOK).map(id => ({ kind: 'wantok', id, cost: Math.max(1, WANTOK[id].cost - off), g: WANTOK[id].g }));
   const type = HAND_ORDER[Math.floor(Math.random() * HAND_ORDER.length)];
   items.push({ kind: 'stori', type, cost: 3 });
   if (Math.random() < 0.5) { const food = FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)]; items.push({ kind: 'food', id: food, cost: KAIKAI[food].cost }); }   // kaikai is on sale half the time
+  if (Math.random() < 0.6) { const mod = MARK_IDS[Math.floor(Math.random() * MARK_IDS.length)]; items.push({ kind: 'mark', mod, cost: MARKS[mod].cost, cards: markChoices(S) }); }   // a mark is on sale most visits
   if (S.slots < 7 && Math.random() < 0.4) items.push({ kind: 'bilum', cost: 8 });
   return items;
 }
+/* five cards from your bilum to choose from when you buy a mark: ones with no mark yet */
+function markChoices(S, n = 5) { return shuffle(makeDeck().filter(c => !(S.mods && S.mods[c.id]))).slice(0, n).map(c => c.id); }
+const cardById = id => { const s = Math.floor(id / 20), r = id % 20; return { id, rank: r, suit: s }; };
 function sellPrice(id) { return Math.floor(WANTOK[id].cost / 2); }
 function canBuy(S, item) {
   if (item.sold || S.kina < item.cost) return false;
   if (item.kind === 'wantok' && S.wantok.length >= S.slots) return false;
-  if (item.kind === 'food' && (S.food || []).length >= FOOD_SLOTS) return false;
+  if (item.kind === 'mark' && !(item.cards && item.cards.length)) return false;
+  if (item.kind === 'food' && (S.food || []).length >= foodSlots(S)) return false;
   return true;
 }
-function buy(S, item) {
+function buy(S, item, cardId) {
   if (!canBuy(S, item)) return false;
+  if (item.kind === 'mark' && !item.cards.includes(cardId)) return false;   // a mark needs a card
   S.kina -= item.cost;
   item.sold = true;
-  if (item.kind === 'wantok') { S.wantok.push(item.id); S.gender = S.gender || {}; S.gender[item.id] = item.g === 'f' ? 'f' : 'm'; }
+  if (item.kind === 'wantok') { S.wantok.push(item.id); S.gender = S.gender || {}; S.gender[item.id] = genderOf(S, item.id); }
+  else if (item.kind === 'mark') { S.mods = S.mods || {}; S.mods[cardId] = item.mod; }
   else if (item.kind === 'stori') S.levels[item.type] = (S.levels[item.type] || 1) + 1;
   else if (item.kind === 'food') { S.food = S.food || []; S.food.push(item.id); }
   else if (item.kind === 'bilum') S.slots += 1;
@@ -1557,7 +1627,7 @@ function buy(S, item) {
 function giveChief(S) {
   const free = shuffle(WANTOK_IDS.filter(id => !S.wantok.includes(id)));
   if (!free.length || S.wantok.length >= S.slots) return null;
-  S.wantok.push(free[0]); S.gender = S.gender || {}; S.gender[free[0]] = rollGender();
+  S.wantok.push(free[0]); S.gender = S.gender || {}; S.gender[free[0]] = genderOf(S, free[0]);
   return free[0];
 }
 const PMV_EVENTS = [
@@ -1565,7 +1635,7 @@ const PMV_EVENTS = [
     choices: [{ label: 'Pay $3', ok: S => S.kina >= 3, run: S => { S.kina -= 3; } },
               { label: 'Wait it out', note: '-1 hand next round', run: S => { S.road = { hands: -1 }; } }] },
   { id: 'pinat', name: 'Pikinini selling kaikai', text: 'A kid runs alongside the window with food for sale.',
-    choices: [{ label: 'Buy one for $2', note: 'random kaikai', ok: S => S.kina >= 2 && S.food.length < FOOD_SLOTS, run: S => { S.kina -= 2; S.food.push(FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)]); } },
+    choices: [{ label: 'Buy one for $2', note: 'random kaikai', ok: S => S.kina >= 2 && S.food.length < foodSlots(S), run: S => { S.kina -= 2; S.food.push(FOOD_IDS[Math.floor(Math.random() * FOOD_IDS.length)]); } },
               { label: 'No thanks', run: () => {} }] },
   { id: 'wantok', name: 'A Bubu gets on', text: 'A Bubu from your line squeezes in and offers to guide you. Your cousin is on this bus too.',
     choices: [{ label: 'Make room', note: 'free Bubu for you, and one for your cousin', ok: S => S.wantok.length < S.slots, run: (S, R) => { giveChief(S); if (R) giveChief(R); } },
@@ -1604,7 +1674,10 @@ function botEat(S, eff = 1) {
    One bot plays every AI seat: the rival cousin in the race, and the balance tests.
    It tries every set of up to 5 cards, discards toward a better hand when its best
    play is too weak for the hands it has left, and shops for Chiefs it likes. */
-const AI_CHIEFS = ['famili', 'kundu', 'wev', 'karkar', 'mumu', 'tackle', 'kanu', 'trikangaru', 'kopi', 'panpaip', 'toksave', 'singsing', 'tapa', 'saksak', 'riif', 'muruk', 'sakkol', 'kokonas', 'kumul', 'lakatoi', 'kaukau', 'kina'];
+const AI_CHIEFS = ['famili_m', 'panpaip_f', 'kundu_m', 'wev_m', 'karkar_m', 'sakkol_f', 'kanu_m', 'tackle_m', 'kina_m', 'famili_f', 'kopi_m', 'mumu_f', 'saksak_f',
+  'tapa_m', 'karkar_f', 'kundu_f', 'saksak_m', 'mumu_m', 'riif_m', 'muruk_m', 'kanu_f', 'singsing_f', 'tackle_f', 'kaukau_m', 'toksave_m', 'wev_f', 'panpaip_m',
+  'kumul_f', 'kopi_f', 'trikangaru_m', 'riif_f', 'singsing_m', 'muruk_f', 'kokonas_m', 'tapa_f', 'kaukau_f', 'lakatoi_m', 'sakkol_m', 'kumul_m', 'trikangaru_f',
+  'toksave_f', 'kokonas_f', 'kina_f', 'lakatoi_f'];
 const AI_STORI = ['pair', 'twopair', 'three', 'flush', 'straight', 'fh', 'high', 'four', 'sf'];
 function botBest(S) {
   const h = S.hand, n = h.length; let best = null;
@@ -1638,13 +1711,13 @@ function botTurn(S, care = 1.15, eff = 1) {
 }
 function botShop(S) {
   const shop = genShop(S);
-  const rank = x => x.kind === 'wantok' ? AI_CHIEFS.indexOf(x.id) : x.kind === 'stori' ? 5 + AI_STORI.indexOf(x.type) * 0.1 : x.kind === 'food' ? 15 : 20;
+  const rank = x => x.kind === 'wantok' ? AI_CHIEFS.indexOf(x.id) / 2 : x.kind === 'stori' ? 5 + AI_STORI.indexOf(x.type) * 0.1 : x.kind === 'food' ? 15 : x.kind === 'mark' ? 18 : 20;
   const order = [...shop].sort((a, b) => rank(a) - rank(b)), bought = [];
   if (S.wantok.includes('lepei') && S.wantok.length >= S.slots && shop.some(x => x.kind === 'wantok' && x.cost <= S.kina)) S.wantok = S.wantok.filter(w => w !== 'lepei');
   for (const it of order) {
     if (it.kind === 'bilum' && S.wantok.length < S.slots) continue;
     if (it.kind === 'stori' && !['pair', 'twopair', 'three', 'flush', 'straight', 'fh', 'high'].includes(it.type)) continue;
-    if (buy(S, it)) bought.push(it);
+    if (buy(S, it, it.kind === 'mark' ? it.cards[0] : undefined)) bought.push(it);
   }
   return bought;
 }
@@ -2014,7 +2087,8 @@ function layoutBoard() {
   if (!board.felt || !S) return;
   const a = ui.anim, tw = S.twist;
   const stepNow = a && a.res.steps[a.i];
-  const lit = stepNow ? (stepNow.k === 'card' ? stepNow.id : stepNow.cardId) : null;
+  const onCard = st => (st.k === 'card' || st.k === 'mark' || st.k === 'again' ? st.id : st.cardId);   // which card a scoring step belongs to
+  const lit = stepNow ? onCard(stepNow) : null;
   const playedIds = a ? new Set(a.played.map(c => c.id)) : new Set();
   const scoringIds = a ? new Set(a.res.scoring.map(c => c.id)) : null;
   const order = (board.dragOrder || S.hand.map(c => c.id)).filter(id => !playedIds.has(id));
@@ -2022,7 +2096,7 @@ function layoutBoard() {
   order.forEach((id, i) => {
     const el = board.els.get(id); if (!el) return;
     const sel = S.sel.has(id), s = slots[i];
-    el.classList.toggle('sel', sel); el.classList.remove('in-zone', 'hit', 'dim');
+    el.classList.toggle('sel', sel); el.classList.remove('in-zone', 'dim'); el.classList.toggle('hit', lit === id);   // a card held in hand lights up when a Bubu uses it
     el.setAttribute('aria-pressed', String(sel));
     if (board.drag && board.drag.moved && board.drag.id === id) return;
     pose(el, s.x, s.y - (sel ? board.ch * 0.34 : 0), sel ? s.r * 0.4 : s.r, sel ? 1.05 : 1, 20 + i + (sel ? 40 : 0));
@@ -2040,7 +2114,7 @@ function layoutBoard() {
   // what each played card has added so far, shown as a tag above it
   const adds = new Map();
   if (a) for (let k = 0; k <= Math.min(a.i, a.res.steps.length - 1); k++) {
-    const st = a.res.steps[k], id = st.k === 'card' ? st.id : st.cardId;
+    const st = a.res.steps[k], id = onCard(st);
     if (id == null || st.debuffed) continue;
     const t = adds.get(id) || { c: 0, m: 0, x: 1 };
     t.c += st.c || 0; t.m += st.m || 0; if (st.x) t.x *= st.x; adds.set(id, t);
@@ -2167,6 +2241,7 @@ function bubbleAt(target, text) {
 }
 // the numbers now live on the scoreboard and the card tags; Chiefs just speak up
 function fxStep(st, res) {
+  if (st.k === 'again') return bubbleAt(document.querySelector(`.wt[data-id="${st.by}"]`), shoutOf({ id: st.by, chips: st.chips }, res));
   if (st.k !== 'wantok') return;
   bubbleAt(document.querySelector(`.wt[data-id="${st.id}"]`), shoutOf(st, res));
 }
@@ -2523,7 +2598,9 @@ const sfx = (() => {
         if (st.debuffed) { noise(0.22, { vol: 0.3, freq: 420, q: 0.6, type: 'lowpass' }); tone(120, 0.18, { type: 'sine', vol: 0.18, to: 70 }); return; }
         knock(hz(SCALE[Math.min(n, SCALE.length - 1)])); return;
       }
-      if (st.k === 'wantok' || st.k === 'region' || st.k === 'food') {
+      if (st.k === 'again') { kundu(140); kundu(140, 0.09); return; }
+      if (st.k === 'mark' && st.earn) { tone(hz(19), 0.12, { type: 'triangle', vol: 0.14 }); tone(hz(24), 0.18, { type: 'triangle', vol: 0.12, at: 0.07 }); return; }
+      if (st.k === 'wantok' || st.k === 'region' || st.k === 'food' || st.k === 'mark') {
         if (st.x) { kundu(120); kundu(120, 0.1); tone(hz(12), 0.35, { type: 'square', vol: 0.09, at: 0.05, to: hz(19) }); return; }
         if (st.m) { kundu(150); tone(hz(14), 0.22, { type: 'sawtooth', vol: 0.07, at: 0.04, to: hz(16) }); return; }
         kundu(190, 0, 0.4); knock(hz(12), 0.06, 0.2);
@@ -2614,7 +2691,8 @@ STR.en = {
   // scoring
   chips: 'Chips', mult: 'Mult', level: 'level {n}', handLevel: '{hand}, level {n}', handLevelDot: '{hand} · level {n}',
   plusChips: '+{n} Chips', plusMult: '+{n} Mult', timesMult: 'x{n} Mult', blocked: 'blocked', noScore: '{card}{why}, no score',
-  cardChips: '{card}+{n} Chips', cardName: '{rank} of {suit}', regionStep: '{name} wantoks x{n}: {fx}', feastStep: 'Mumu feast: x2 Mult',
+  cardChips: '{card}+{n} Chips', cardName: '{rank} of {suit}', regionStep: '{name} wantoks x{n}: {fx}', feastStep: 'Mumu feast: x{n} Mult', againStep: '{card} counts again, thanks to {name}', markStep: '{card}: {fx}', plusTusk: '+{n} tusk',
+  markName: 'Mark: {name}', markText: '{en}. {text} Paint it on one card in your bilum.', markPickTitle: 'Paint {name} on a card', markPickNote: 'Pick one of these five cards. It keeps the mark for the rest of the run.', markOn: 'Paint the mark on the {card}', markDone: '{mark} painted on the {card}.',
   // bilum and kaikai
   guidesTitle: 'Guides: your Bubus', guidesAria: 'Guides: {n} of {max} seats', setTitle: '{name} wantoks: {text}', setAria: '{en} bonus, {n} Bubus',
   regionTip: '{name} ({en})', regionMatch: '{name} ({en}): makes {n} with your guides. {text}', sellFor: 'Sell for {tk}',
@@ -2652,9 +2730,10 @@ STR.en = {
     'You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.',
     'Racing the <b>Kazens</b>: your cousin Kazen Kev or Kazen Kat sets up at the same markets. You take turns, one hand each. If your cousin reaches the target first, you lose the round. They get tougher market by market.',
     'Buy <b>kaikai</b> (food) at the Stoa and eat it mid-round for an extra hand, an extra discard, a fresh hand, or a mumu feast that doubles your next hand. Pair Bubus from the same <b>region</b> for a Wantok bonus. Between markets, something always happens on the <b>PMV</b>.',
+    'At the Stoa you can also buy a <b>mark</b> to paint onto one card in your bilum for the rest of the run: <b>Bilas</b> +30 Chips, <b>Paia</b> +4 Mult, <b>Kina</b> earns a tusk, <b>Olkala</b> counts as every suit.',
     'The boss round has a bigger target and the boss’s house rule. Beat all {max} bosses, ending at Gordons, to win.',
   ],
-  note: 'A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 22 Bubus, one for every province, each wearing that province’s icon and carrying two powers. Any of them can turn up as a Bubu Ama (grandfather) or a Bubu Ina (grandmother). They are comic, loving caricatures of the elders who guide a family, played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.',
+  note: 'A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 44 Bubus: every province has a Bubu Ama (grandfather) and a Bubu Ina (grandmother), wearing that province’s icon, and each has a power of their own. Ama powers are loud (big Mult on certain hands); Ina powers are canny (Chips, cards in hand, cards that count twice, tusks and house rules). They are comic, loving caricatures of the elders who guide a family, played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.',
   // losing and winning
   soClose: 'So close! ', anotherOne: 'Another one',
   earlyTaunts: ['Not even lunchtime and you are done?', 'You did not even make it to my stall.', 'I was still setting up and you already left.'],
@@ -2697,7 +2776,8 @@ STR.ja = {
   roundsAria: 'この市場のラウンド', marketsAria: '8つの市場', lastHand: '前のハンド', total: '合計 {n}',
   chips: 'チップ', mult: '倍率', level: 'レベル{n}', handLevel: '{hand}・レベル{n}', handLevelDot: '{hand}・レベル{n}',
   plusChips: 'チップ+{n}', plusMult: '倍率+{n}', timesMult: '倍率×{n}', blocked: '無効', noScore: '{card}{why}、得点なし',
-  cardChips: '{card}チップ+{n}', cardName: '{suit}の{rank}', regionStep: '{name}のワントク×{n}：{fx}', feastStep: 'ムームーのごちそう：倍率×2',
+  cardChips: '{card}チップ+{n}', cardName: '{suit}の{rank}', regionStep: '{name}のワントク×{n}：{fx}', feastStep: 'ムームーのごちそう：倍率×{n}', againStep: '{name}のおかげで{card}をもう一度', markStep: '{card}：{fx}', plusTusk: '牙+{n}',
+  markName: 'しるし：{name}', markText: '{en}。{text}ビルムのカード1枚に描きます。', markPickTitle: '{name}をカードに描く', markPickNote: 'この5枚から1枚選んでください。しるしはランの最後まで残ります。', markOn: '{card}にしるしを描く', markDone: '{card}に{mark}を描きました。',
   guidesTitle: 'ガイド：あなたのBubu', guidesAria: 'ガイド：{max}席中{n}席', setTitle: '{name}のワントク：{text}', setAria: '{en}ボーナス、Bubu {n}人',
   regionTip: '{name}（{en}）', regionMatch: '{name}（{en}）：あなたのガイドと合わせて{n}人。{text}', sellFor: '{tk} で売る',
   eatAria: '{name}（{en}）を食べる：{text}', pocket: 'カイカイ', wtAria: '{name}、{region}：{text}',
@@ -2729,9 +2809,10 @@ STR.ja = {
     '最初のガイドは<b>Lepei</b>。何もしない、売っても0の眠たいガイドです。席を温めているだけ。',
     '<b>いとこ（Kazen）</b>と競争：Kazen Kev か Kazen Kat が同じ市場に店を出します。1ハンドずつ交代。いとこが先に目標に届いたら、そのラウンドは負け。市場を進むほど強くなります。',
     'Stoaで<b>カイカイ</b>（食べ物）を買い、ラウンド中に食べると、ハンド+1、捨て札+1、手札の総入れ替え、次のハンドの倍率×2（ムームーのごちそう）が使えます。同じ<b>地方</b>のBubuを集めるとワントク（同郷）ボーナス。市場の間には、<b>PMV</b>で必ず何かが起こります。',
+    'Stoaでは<b>しるし</b>も買えます。ビルムのカード1枚に描くと、そのランの間ずっと残ります：<b>Bilas</b> チップ+30、<b>Paia</b> 倍率+4、<b>Kina</b> 牙がもらえる、<b>Olkala</b> すべてのマークとして数える。',
     'ボスのラウンドは目標が大きく、ボス独自のルールがあります。Gordons まで {max} 人のボスを全員倒せば勝ちです。',
   ],
-  note: '試作版です。4つのマークは Pis（漁師）、Hanta（狩人）、Pik（豚飼い）、Gaden（農家）。Bubuは州ごとに22人いて、その州のシンボルを身につけ、2つの能力を持っています。誰でも Bubu Ama（おじいちゃん）か Bubu Ina（おばあちゃん）として現れます。家族を導く長老たちを、愛情とユーモアをこめて描いた戯画です。トク・ピシンの名前や雰囲気、文化的な表現は、今後パプアニューギニアの方々に確認していただく予定です。',
+  note: '試作版です。4つのマークは Pis（漁師）、Hanta（狩人）、Pik（豚飼い）、Gaden（農家）。Bubuは44人。どの州にも Bubu Ama（おじいちゃん）と Bubu Ina（おばあちゃん）がいて、州のシンボルを身につけ、それぞれ別の能力を持っています。Amaは豪快（特定の役で大きな倍率）、Inaは知恵者（チップ、手札、2回数えるカード、牙、ルール変更）。家族を導く長老たちを、愛情とユーモアをこめて描いた戯画です。トク・ピシンの名前や雰囲気、文化的な表現は、今後パプアニューギニアの方々に確認していただく予定です。',
   soClose: 'あと少し！ ', anotherOne: 'もう一言',
   earlyTaunts: ['お昼前にもう終わり？', 'わたしの屋台まで来られなかったね。', 'まだ準備中なのに、もう帰るの？'],
   rivalTaunts: ['ごめんね、いとこ！ 親戚割引はないよ。', '同じおばあちゃん、違う運。', '勝ったお金でスコーンをおごってあげる。', 'おばさんによろしく。勝者より。'],
@@ -2770,7 +2851,8 @@ STR.zh = {
   roundsAria: '这个市场的回合', marketsAria: '八个市场', lastHand: '上一手', total: '总计 {n}',
   chips: '筹码', mult: '倍率', level: '{n} 级', handLevel: '{hand}，{n} 级', handLevelDot: '{hand} · {n} 级',
   plusChips: '筹码 +{n}', plusMult: '倍率 +{n}', timesMult: '倍率 ×{n}', blocked: '无效', noScore: '{card}{why}，不计分',
-  cardChips: '{card}筹码 +{n}', cardName: '{suit} {rank}', regionStep: '{name} 老乡 ×{n}：{fx}', feastStep: 'Mumu 大餐：倍率 ×2',
+  cardChips: '{card}筹码 +{n}', cardName: '{suit} {rank}', regionStep: '{name} 老乡 ×{n}：{fx}', feastStep: 'Mumu 大餐：倍率 ×{n}', againStep: '多亏 {name}，{card}再算一次', markStep: '{card}：{fx}', plusTusk: '猪牙 +{n}',
+  markName: '印记：{name}', markText: '{en}。{text}画在布袋里的一张牌上。', markPickTitle: '把 {name} 画在一张牌上', markPickNote: '从这五张里选一张。印记会一直留到这局结束。', markOn: '把印记画在{card}上', markDone: '{mark} 已画在{card}上。',
   guidesTitle: '向导：你的 Bubu', guidesAria: '向导：{max} 个座位已坐 {n} 个', setTitle: '{name} 老乡：{text}', setAria: '{en}加成，{n} 位 Bubu',
   regionTip: '{name}（{en}）', regionMatch: '{name}（{en}）：加上你的向导共 {n} 位。{text}', sellFor: '卖出得 {tk}',
   eatAria: '吃掉 {name}（{en}）：{text}', pocket: 'Kaikai 食物', wtAria: '{name}，{region}：{text}',
@@ -2802,9 +2884,10 @@ STR.zh = {
     '一开始你只有 <b>Lepei</b>，一个爱睡觉的向导，什么都不做，卖也卖不出钱，只是占个座位。',
     '和<b>表亲（Kazen）</b>比赛：表亲 Kazen Kev 或 Kazen Kat 会在同一个市场摆摊。你们轮流出牌，一人一次。如果表亲先达到目标，这回合你就输了。市场越往后，表亲越厉害。',
     '在 Stoa 买 <b>kaikai</b>（食物），回合中吃掉可以多一次出牌、多一次弃牌、整手换牌，或者来一顿 mumu 大餐让下一手倍率翻倍。凑齐同一<b>地区</b>的 Bubu 有老乡（Wantok）加成。市场之间，坐 <b>PMV</b> 时总会发生点什么。',
+    '在 Stoa 还能买<b>印记</b>，画在布袋里的一张牌上，整局都在：<b>Bilas</b> 筹码 +30，<b>Paia</b> 倍率 +4，<b>Kina</b> 计分时得一颗猪牙，<b>Olkala</b> 算作所有花色。',
     '老板回合目标更高，还有老板自己的规矩。一路打到 Gordons，打败全部 {max} 位老板就赢了。',
   ],
-  note: '这是初版。四种花色是 Pis（渔民）、Hanta（猎人）、Pik（养猪人）和 Gaden（农夫）。一共有 22 位 Bubu，每个省一位，戴着该省的标志，各有两种能力。每一位都可能是 Bubu Ama（爷爷）或 Bubu Ina（奶奶）。他们是引导家族的长辈，以幽默和爱意画成的漫画形象。托克皮辛语的名字、语气和所有文化细节，之后都会请巴布亚新几内亚的朋友确认。',
+  note: '这是初版。四种花色是 Pis（渔民）、Hanta（猎人）、Pik（养猪人）和 Gaden（农夫）。一共有 44 位 Bubu：每个省都有一位 Bubu Ama（爷爷）和一位 Bubu Ina（奶奶），戴着该省的标志，各有自己的能力。Ama 的能力豪爽（特定牌型大倍率），Ina 的能力精明（筹码、手牌、计两次的牌、猪牙和改规矩）。他们是引导家族的长辈，以幽默和爱意画成的漫画形象。托克皮辛语的名字、语气和所有文化细节，之后都会请巴布亚新几内亚的朋友确认。',
   soClose: '就差一点！', anotherOne: '再来一句',
   earlyTaunts: ['还没到中午你就收摊了？', '你连我的摊位都没走到。', '我还在摆货，你已经走了。'],
   rivalTaunts: ['对不起啦表亲！亲戚也不打折。', '同一个奶奶，不同的运气。', '我用赢的钱请你吃司康饼。', '替我问候阿姨。来自赢家。'],
@@ -2898,7 +2981,7 @@ DT.zh.wantok = {
   muruk: { text: '每张计分的 Hanta 倍率 +4。三条倍率 +8。', quip: '先踢再问。是一只鸟。', shouts: ['我不是跑，我是快速移动。', '刚才那是警告的一脚。', '我是一只鸟，而且我很生气。'] },
   trikangaru: { text: '手里每剩一张牌倍率 +1。手牌上限 +1。', quip: '挂在那儿就有工钱拿。', shouts: ['挂着也是一种本事。', '我不是掉下来，是降落。', '在这上面谁也看不见我。'] },
   karkar: { text: '每回合第一手筹码 +40。两对倍率 +6。', quip: '一早上都在轰隆隆，关键时刻才喷发。', shouts: ['别在意那些烟。', '我现在只是轰隆隆而已。', '一切尽在掌握。大概吧。'] },
-  wev: { text: '本回合每已出一手倍率 +2。每回合弃牌 +1。', quip: '在牌桌上冲浪。没人叫他这么做。', shouts: ['赶上这个浪！', '大浪要来了，好大的浪。', '浪来了。可牌桌不是水啊。'] },
+  wev: { text: '本回合每已出一手倍率 +2。每回合弃牌 +1。', quip: '在牌桌上冲浪。根本没人请。', shouts: ['赶上这个浪！', '大浪要来了，好大的浪。', '浪来了。可牌桌不是水啊。'] },
   lepei: { text: '什么都不做，卖了也不值钱，只是占个座位。', quip: '来到市场，坐下了。', shouts: ['呼噜。轮到我了吗？', '我在给座位撑腰。', '没人叫我，我就喜欢这样。'] },
 };
 
@@ -2963,6 +3046,102 @@ DT.zh.hands = { sf: '同花顺', four: '四条', fh: '葫芦', flush: '同花', 
 DT.ja.suits = ['漁師', '狩人', '豚飼い', '農家']; DT.zh.suits = ['渔民', '猎人', '养猪人', '农夫'];
 DT.ja.modes = { easy: 'やさしい', hard: 'むずかしい' }; DT.zh.modes = { easy: '简单', hard: '困难' };
 
+/* the 44 Bubu powers (Ama = _m, Ina = _f); the jokes and shouts above are shared by each province's pair */
+DT.ja.powers = {
+  kumul_m: '得点したAごとに倍率+8。',
+  kumul_f: '得点したJ・Q・Kごとにチップ+15、倍率+1。',
+  famili_m: '同じ数字のペア以上の役は倍率×1.5。',
+  famili_f: 'ほかのBubu1人につきチップ+10。Bubu Ina 1人につき倍率+2。',
+  mumu_m: 'フルハウスとフォーカードは倍率×2。',
+  mumu_f: 'カイカイを1つ多く持てる。ムームーのごちそうが倍率×2ではなく×3に。倍率+3。',
+  singsing_m: 'ちょうど5枚出すとチップ+80。',
+  singsing_f: '捨て札するたびに$1。このラウンドで使った捨て札1回につき倍率+3。',
+  kaukau_m: '得点した2・3・4・5ごとに倍率+4。',
+  kaukau_f: '山札の残り1枚につきチップ+1。手札に残った2・3・4・5ごとに倍率+2。',
+  kopi_m: '毎ラウンド ハンド+1。毎ラウンド最初のハンドは倍率+6。',
+  kopi_f: '手札上限+1。使わなかったハンドはラウンド後に1つにつき$2。',
+  muruk_m: 'スリーカードは倍率×2。',
+  muruk_f: '得点したHantaごとに倍率+5。',
+  kundu_m: '倍率+5。カードを1枚だけ出すと倍率×1.5。',
+  kundu_f: '毎ハンド、最初に得点するカードを2回数える。',
+  trikangaru_m: '手札に残ったQ・Kごとに倍率×1.3。',
+  trikangaru_f: '手札上限+2。ただし捨て札-1。',
+  karkar_m: '毎ラウンド最初のハンドは倍率×2。',
+  karkar_f: '毎ラウンド最初のハンドはチップ+60。ツーペアは倍率+8。',
+  wev_m: 'このラウンドで出したハンド1つにつき倍率+3。',
+  wev_f: '毎ラウンド 捨て札+1。このラウンドで使った捨て札1回につきチップ+15。',
+  saksak_m: '残り捨て札1回につきチップ+25。',
+  saksak_f: '使わなかった捨て札はラウンド後に1回につき$1。倍率+4。',
+  tackle_m: 'ラウンド最後のハンドは倍率×2.5。',
+  tackle_f: 'ハイカードとワンペアは倍率+7。',
+  lakatoi_m: '手札上限+1。得点したPisごとに倍率+2。',
+  lakatoi_f: 'StoaのBubuが$1安くなる。毎ラウンド後に$1。',
+  toksave_m: '毎ラウンド 捨て札+1。フラッシュは倍率+6。',
+  toksave_f: '利息の上限が$5から$10に上がる。',
+  kanu_m: 'たどり着いた市場1つにつき倍率+2。',
+  kanu_f: 'たどり着いた市場1つにつきチップ+15。4枚以上出すと倍率+3。',
+  tapa_m: 'ツーペアは倍率×2。',
+  tapa_f: '得点した7は2回数える。ワンペアはチップ+20。',
+  kokonas_m: '得点したGadenごとに倍率+4。',
+  kokonas_f: '毎ラウンド後に$2。手札に残ったGadenごとにチップ+8。',
+  kina_m: '持っている$3ごとに倍率+1（最大+15）。',
+  kina_f: '毎ラウンド後に$3。Kinaのしるしのカードは$1ではなく$2。',
+  panpaip_m: 'ストレートは倍率×2。',
+  panpaip_f: '得点したカードごとに倍率+2。',
+  sakkol_m: '得点したPisごとにチップ+20。',
+  sakkol_f: '3枚以下で出すと倍率×1.5。',
+  riif_m: 'フラッシュは倍率×2。',
+  riif_f: '捨て札置き場のカード1枚につきチップ+3。',
+};
+DT.zh.powers = {
+  kumul_m: '每张计分的 A 倍率 +8。',
+  kumul_f: '每张计分的 J、Q、K 筹码 +15、倍率 +1。',
+  famili_m: '对子或更好的同点数牌型倍率 ×1.5。',
+  famili_f: '你每多一位 Bubu 筹码 +10；每有一位 Bubu Ina 倍率 +2。',
+  mumu_m: '葫芦和四条倍率 ×2。',
+  mumu_f: '多带一份 kaikai。Mumu 大餐的倍率从 ×2 变成 ×3。倍率 +3。',
+  singsing_m: '正好打出 5 张牌时筹码 +80。',
+  singsing_f: '每次弃牌得 $1。本回合每用掉一次弃牌倍率 +3。',
+  kaukau_m: '每张计分的 2、3、4、5 倍率 +4。',
+  kaukau_f: '抽牌堆每剩一张筹码 +1。手里每留一张 2、3、4、5 倍率 +2。',
+  kopi_m: '每回合出牌 +1。每回合第一手倍率 +6。',
+  kopi_f: '手牌上限 +1。回合结束时每剩一次出牌得 $2。',
+  muruk_m: '三条倍率 ×2。',
+  muruk_f: '每张计分的 Hanta 倍率 +5。',
+  kundu_m: '倍率 +5。只打出一张牌时倍率 ×1.5。',
+  kundu_f: '每一手第一张计分的牌算两次。',
+  trikangaru_m: '手里每留一张 Q 或 K 倍率 ×1.3。',
+  trikangaru_f: '手牌上限 +2，但弃牌 -1。',
+  karkar_m: '每回合第一手倍率 ×2。',
+  karkar_f: '每回合第一手筹码 +60。两对倍率 +8。',
+  wev_m: '本回合每已出一手倍率 +3。',
+  wev_f: '每回合弃牌 +1。本回合每用掉一次弃牌筹码 +15。',
+  saksak_m: '每剩一次弃牌筹码 +25。',
+  saksak_f: '回合结束时每剩一次弃牌得 $1。倍率 +4。',
+  tackle_m: '每回合最后一手倍率 ×2.5。',
+  tackle_f: '高牌和一对倍率 +7。',
+  lakatoi_m: '手牌上限 +1。每张计分的 Pis 倍率 +2。',
+  lakatoi_f: 'Stoa 里的 Bubu 便宜 $1。每回合结束得 $1。',
+  toksave_m: '每回合弃牌 +1。同花倍率 +6。',
+  toksave_f: '利息上限从 $5 提高到 $10。',
+  kanu_m: '每到过一个市场倍率 +2。',
+  kanu_f: '每到过一个市场筹码 +15。打出 4 张或更多时倍率 +3。',
+  tapa_m: '两对倍率 ×2。',
+  tapa_f: '每张计分的 7 算两次。一对筹码 +20。',
+  kokonas_m: '每张计分的 Gaden 倍率 +4。',
+  kokonas_f: '每回合结束得 $2。手里每留一张 Gaden 筹码 +8。',
+  kina_m: '你每有 $3 倍率 +1（最多 +15）。',
+  kina_f: '每回合结束得 $3。带 Kina 印记的牌给 $2，而不是 $1。',
+  panpaip_m: '顺子倍率 ×2。',
+  panpaip_f: '每张计分的牌倍率 +2。',
+  sakkol_m: '每张计分的 Pis 筹码 +20。',
+  sakkol_f: '打出 3 张或更少时倍率 ×1.5。',
+  riif_m: '同花倍率 ×2。',
+  riif_f: '弃牌堆每有一张牌筹码 +3。',
+};
+DT.ja.marks = { bilas: { en: '顔のペイント', text: 'このカードが得点するとチップ+30。' }, paia: { en: '火', text: 'このカードが得点すると倍率+4。' }, kina: { en: '貝のお金', text: 'このカードが得点すると$1。' }, olkala: { en: 'すべての色', text: 'すべてのマークとして数えるので、どのフラッシュにも入る。' } };
+DT.zh.marks = { bilas: { en: '脸部彩绘', text: '这张牌计分时筹码 +30。' }, paia: { en: '火', text: '这张牌计分时倍率 +4。' }, kina: { en: '贝壳钱', text: '这张牌计分时得 $1。' }, olkala: { en: '所有颜色', text: '算作所有花色，能放进任何同花。' } };
+
 /* English snapshot, taken once, so switching back restores the originals */
 let EN_SNAP = null;
 function snapEN() {
@@ -2972,6 +3151,7 @@ function snapEN() {
     wantok: Object.fromEntries(Object.entries(WANTOK).map(([k, w]) => [k, pick(w, ['text', 'quip', 'shouts'])])),
     regions: Object.fromEntries(Object.entries(REGIONS).map(([k, r]) => [k, pick(r, ['en', 'text'])])),
     kaikai: Object.fromEntries(Object.entries(KAIKAI).map(([k, f]) => [k, pick(f, ['en', 'text'])])),
+    marks: Object.fromEntries(Object.entries(MARKS).map(([k, f]) => [k, pick(f, ['en', 'text'])])),
     markets: MARKETS.map(m => pick(m, ['name', 'line'])),
     levels: LEVELS.map(l => l.en),
     bosses: Object.fromEntries(MARKETS.map(m => [m.boss.id, pick(m.boss, ['role', 'text', 'says', 'taunts', 'why'])])),
@@ -2984,7 +3164,11 @@ function snapEN() {
 function applyLang(lang) {
   snapEN();
   const D = lang === 'en' ? null : DT[lang], E = EN_SNAP;
-  for (const k of Object.keys(WANTOK)) Object.assign(WANTOK[k], E.wantok[k], D && D.wantok[k]);
+  for (const k of Object.keys(WANTOK)) {   // jokes and shouts by province, powers by Bubu
+    const w = WANTOK[k], p = D && D.wantok[w.base || k];
+    Object.assign(w, E.wantok[k], p && { quip: p.quip, shouts: p.shouts }, D && (D.powers[k] ? { text: D.powers[k] } : p && !w.base ? { text: p.text } : null));
+  }
+  for (const k of Object.keys(MARKS)) Object.assign(MARKS[k], E.marks[k], D && D.marks[k]);
   for (const k of Object.keys(REGIONS)) Object.assign(REGIONS[k], E.regions[k], D && D.regions[k]);
   for (const k of Object.keys(KAIKAI)) Object.assign(KAIKAI[k], E.kaikai[k], D && D.kaikai[k]);
   MARKETS.forEach((m, i) => { m.name = D ? D.marketWord.replace('{short}', m.short) : E.markets[i].name; m.line = D ? D.markets[i] : E.markets[i].line; });
@@ -3055,11 +3239,14 @@ function pipsSvg(c) {
   const uses = lay.map(([col, f]) => `<use href="#suit-${id}" x="${PIP_X[col] - size / 2}" y="${(top + f * (bottom - top) - size / 2).toFixed(1)}" width="${size}" height="${size}"/>`).join('');
   return `<svg class="pips" viewBox="0 0 100 140" aria-hidden="true">${uses}</svg>`;
 }
-const cardFace = c => `<span class="cr">${rankLabel(c.rank)}</span>${suitSvg(c.suit, 'cs')}${pipsSvg(c)}`;
+const cardFace = c => `<span class="cr">${rankLabel(c.rank)}</span>${suitSvg(c.suit, 'cs')}${pipsSvg(c)}${c.mod ? markBadge(c.mod) : ''}`;
+/* a mark painted on a card: a coloured frame and a badge in the bottom corner */
+const markBadge = (m, cls = 'mk') => `<span class="mkf mk-${m}"></span><svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#mk-${m}"/></svg>`;
+const markIcon = (m, cls = 'mki') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#mk-${m}"/></svg>`;
 function suitSvg(s, cls) { return `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true"><use href="#suit-${SUITS[s].id}"/></svg>`; }
 function chiefArt(id, g, cls) { return artSvg(g === 'f' ? id + '-f' : id, cls); }
 function artSvg(id, cls) { return `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><use href="#w-${id}"/></svg>`; }
-const cardName = c => t('cardName', { rank: rankLabel(c.rank), suit: SUITS[c.suit].name });
+const cardName = c => t('cardName', { rank: rankLabel(c.rank), suit: SUITS[c.suit].name }) + (c.mod ? ' (' + MARKS[c.mod].name + ')' : '');
 
 function cardHTML(c, o = {}) {
   const cls = ['card', 's' + c.suit];
@@ -3088,7 +3275,9 @@ function stepText(st, res, played) {
   if (st.k === 'base') return t('handLevel', { hand: HANDS[res.type].name, n: st.level });
   if (st.k === 'card') { const c = played && played.find(x => x.id === st.id); const nm = c ? cardName(c) + ': ' : ''; return st.debuffed ? t('noScore', { card: nm, why: (S.twist && S.twist.why) || t('blocked') }) : t('cardChips', { card: nm, n: st.c }); }
   if (st.k === 'region') { const R0 = REGIONS[st.region]; return t('regionStep', { name: R0.name, n: st.count, fx: st.c ? t('plusChips', { n: st.c }) : st.m ? t('plusMult', { n: st.m }) : t('timesMult', { n: st.x }) }); }
-  if (st.k === 'food') return t('feastStep');
+  if (st.k === 'food') return t('feastStep', { n: st.x });
+  if (st.k === 'again') { const c = played && played.find(x => x.id === st.id); return t('againStep', { card: c ? cardName(c) : '', name: bubuName(S, st.by) }); }
+  if (st.k === 'mark') { const c = played && played.find(x => x.id === st.id); return t('markStep', { card: c ? cardName(c) : '', fx: st.c ? t('plusChips', { n: st.c }) : st.m ? t('plusMult', { n: st.m }) : t('plusTusk', { n: st.earn }) }); }
   const w = WANTOK[st.id];
   const bits = [];
   if (st.c) bits.push(t('plusChips', { n: st.c }));
@@ -3142,7 +3331,7 @@ function bilumHTML() {
 /* the kaikai pocket: two slots; tap food to eat it during a round */
 function pocketHTML() {
   const food = S.food || [], live = ui.screen === 'play' && !ui.busy;
-  const cells = Array.from({ length: FOOD_SLOTS }, (_, i) => {
+  const cells = Array.from({ length: foodSlots(S) }, (_, i) => {
     const f = food[i]; if (!f) return '<span class="food empty" aria-hidden="true"></span>';
     const k = KAIKAI[f], can = live && canEat(S, i);
     return `<button class="food" data-act="eat" data-i="${i}" ${can ? '' : 'disabled'} title="${esc(k.name)} (${esc(k.en)}): ${esc(k.text)}" aria-label="${esc(t('eatAria', { name: k.name, en: k.en, text: k.text }))}">${FOOD_ICON(f)}</button>`;
@@ -3382,13 +3571,14 @@ function itemHTML(it, i) {
     const w = WANTOK[it.id]; tile = chiefArt(w.art, it.g, ''); name = bubu(it.g) + ' ' + w.name; text = w.text; quip = quipFor(w, it.g); tint = w.tint;
     if (w.region) { const have = S.wantok.filter(id => REGION_OF[id] === w.region).length; reg = `<span class="reg${have ? ' match' : ''}" title="${esc(have ? t('regionMatch', { name: REGIONS[w.region].name, en: REGIONS[w.region].en, n: have + 1, text: REGIONS[w.region].text }) : t('regionTip', { name: REGIONS[w.region].name, en: REGIONS[w.region].en }))}">${REGION_ICON(w.region)}${have ? have + 1 : ''}</span>`; }
   }
+  else if (it.kind === 'mark') { const m = MARKS[it.mod]; tile = `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="40" rx="4" fill="#f6ecd8" stroke="#1d120c" stroke-opacity=".35"/><use href="#mk-${it.mod}" x="12" y="12" width="24" height="24"/></svg>`; name = t('markName', { name: m.name }); text = t('markText', { en: m.en, text: m.text }); tint = '#2b4a5c'; }
   else if (it.kind === 'food') { const k = KAIKAI[it.id]; tile = FOOD_ICON(it.id, 'big'); name = t('kaikaiName', { name: k.name }); text = t('kaikaiText', { en: k.en, text: k.text }); tint = '#4a5d2a'; }
   else if (it.kind === 'stori') {
     const h = HANDS[it.type], lv = S.levels[it.type] || 1;
     tile = artSvg('stori', ''); name = t('storiName', { hand: h.name }); tint = '#5b3d73';
     text = t('storiText', { hand: h.name, a: lv, b: lv + 1, c: h.lc, m: h.lm });
   } else { tile = artSvg('bilum', ''); name = t('circleName'); text = t('circleText', { a: S.slots, b: S.slots + 1 }); tint = '#7a5a12'; }
-  const full = it.kind === 'wantok' && S.wantok.length >= S.slots, pocketFull = it.kind === 'food' && (S.food || []).length >= FOOD_SLOTS;
+  const full = it.kind === 'wantok' && S.wantok.length >= S.slots, pocketFull = it.kind === 'food' && (S.food || []).length >= foodSlots(S);
   // the card itself is the Buy button; the price hangs on a tag in the corner
   const state = it.sold ? 'sold' : full || pocketFull ? 'full' : afford ? 'can' : 'cant';
   const tagHTML = it.sold ? `<span class="pricetag sold">${IC('tick')}</span>` : (full || pocketFull) ? `<span class="pricetag full" title="${full ? t('guidesFullTip') : t('pocketFullTip')}">${IC('full')}${full ? IC('guides') : FOOD_ICON('sago')}</span>` : `<span class="pricetag">${TK(it.cost)}</span>`;
@@ -3437,6 +3627,16 @@ function deviceKind() {
   if (/Firefox\//.test(ua)) return 'firefox';
   if (/Safari\//.test(ua) && !/Chrome|Chromium|Edg\//.test(ua)) return 'mac-safari';
   return 'desktop';
+}
+/* choose which of five cards from your bilum gets the mark you are buying */
+function markPickHTML() {
+  const it = S.shop && S.shop[ui.markI]; if (!it || it.sold) { ui.overlay = null; return ''; }
+  const m = MARKS[it.mod];
+  const cards = it.cards.map(id => { const c = cardById(id); return `<button class="card s${c.suit}" data-act="markpick" data-id="${id}" aria-label="${esc(t('markOn', { card: cardName(c) }))}">${cardFace(c)}</button>`; }).join('');
+  return `<div class="veil" data-act="closeov"><div class="modal sheet markpick" role="dialog" aria-label="${esc(t('markPickTitle', { name: m.name }))}" data-keep>
+    <h3>${markIcon(it.mod)}${esc(t('markPickTitle', { name: m.name }))}</h3><p>${tuskify(esc(m.text))} ${t('markPickNote', { n: it.cost })}</p>
+    <div class="pickrow">${cards}</div>
+    <button class="btn small ghost" data-act="closeov">${t('close')}</button></div></div>`;
 }
 function appSheetHTML() {
   const k = deviceKind();
@@ -3560,6 +3760,7 @@ function endHTML(won) {
 
 function overlayHTML() {
   if (ui.overlay === 'getapp') return appSheetHTML();
+  if (ui.overlay === 'mark') return markPickHTML();
   if (ui.overlay !== 'hands') return '';
   const rows = HAND_ORDER.map(ty => {
     const lv = (S && S.levels[ty]) || 1, st = handStats(ty, lv);
@@ -3710,6 +3911,7 @@ document.addEventListener('click', e => {
   if (act === 'taunt') { pickTaunt(); sfx.laugh(); return render(); }
   if (act === 'sound') { sfx.toggle(); el.innerHTML = IC(sfx.on ? 'sound' : 'mute'); el.title = sfx.on ? t('soundOn') : t('soundOff'); el.setAttribute('aria-pressed', sfx.on); return; }
   if (act === 'closeov') { ui.overlay = null; return render(); }
+  if (act === 'markpick') { const it = S.shop && S.shop[ui.markI], id = +el.dataset.id; if (it && buy(S, it, id)) { ui.overlay = null; sfx.clunk && sfx.clunk(1); say(t('markDone', { mark: MARKS[it.mod].name, card: cardName(cardById(id)) })); } return; }
   if (!S || ui.busy) return;
   if (act === 'sort') { S.sort = el.dataset.by; sortHand(S); return render(); }
   if (act === 'sortnext') { if (ui.busy || ui.screen !== 'play') return; S.sort = S.sort === 'suit' ? 'rank' : 'suit'; sortHand(S); sfx.unlock(); return render(); }
@@ -3724,10 +3926,11 @@ document.addEventListener('click', e => {
   if (act === 'market') { S.kina += S.payout.total; S.shop = genShop(S); ui.rerolls = 0; ui.screen = 'shop'; ui.picked = null; return render(); }
   if (act === 'buy') { const it = S.shop[+el.dataset.i]; if (!it || it.sold) return;
     if (!canBuy(S, it)) {
-      const full = it.kind === 'wantok' && S.wantok.length >= S.slots, pocket = it.kind === 'food' && (S.food || []).length >= FOOD_SLOTS;
+      const full = it.kind === 'wantok' && S.wantok.length >= S.slots, pocket = it.kind === 'food' && (S.food || []).length >= foodSlots(S);
       say(full ? t('needFull') : pocket ? t('needPocket') : t('needTusks', { n: it.cost - S.kina }));
       return shake(`.item[data-i="${el.dataset.i}"]`);
     }
+    if (it.kind === 'mark') { ui.overlay = 'mark'; ui.markI = +el.dataset.i; return render(); }
     if (buy(S, it)) { say(it.kind === 'wantok' ? t('joins', { name: WANTOK[it.id].name }) : it.kind === 'food' ? t('inPocket', { name: KAIKAI[it.id].name }) : it.kind === 'stori' ? t('nowLevel', { hand: HANDS[it.type].name, n: S.levels[it.type] }) : t('circleGrown')); } return; }
   if (act === 'reroll') { const cost = 3 + ui.rerolls; if (S.kina >= cost) { S.kina -= cost; ui.rerolls++; S.shop = genShop(S); render(); } else { say(t('stockCosts', { n: cost })); shake('.scard.reroll'); } return; }
   if (act === 'eat') { if (ui.screen !== 'play') return; const f = eatFood(S, +el.dataset.i); if (f) { sfx.eat(); say(t('foodSays', { name: KAIKAI[f].name, text: KAIKAI[f].text })); } return; }
