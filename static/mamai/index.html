@@ -295,6 +295,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .food .fi { width: 100%; height: 100%; }
 .food:not(:disabled):hover { border-color: #7cc46a; transform: translateY(-2px); }
 .food:disabled { opacity: .55; cursor: default; }
+.food.sellable { position: relative; }
+.food .ftag { position: absolute; right: -7px; top: -8px; display: inline-flex; align-items: center; padding: 1px 4px; border-radius: 999px; background: var(--gold); color: #2a1f00; font-family: var(--f-big); font-size: 11px; line-height: 1.1; box-shadow: 0 2px 0 rgba(0,0,0,.4); }
+.food .ftag .tk svg { width: 12px; height: 12px; }
 .food.empty { border-style: dashed; border-color: rgba(124,196,106,.35); background: transparent; }
 .fi.big { width: 70px; height: 70px; }
 .wt .rg { position: absolute; left: 3px; top: 3px; width: 17px; height: 17px; border-radius: 50%; background: rgba(0,0,0,.45); color: rgba(255,255,255,.75); display: grid; place-items: center; }
@@ -550,10 +553,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card .cr { position: absolute; left: 7cqw; top: 3cqw; font-family: var(--f-display); font-size: 42cqw; line-height: 1; letter-spacing: -.02em; }
 .card .cs { position: absolute; right: 7cqw; top: 8cqw; width: 26cqw; height: 26cqw; }
 .card .pips { position: absolute; inset: 0; width: 100%; height: 100%; }
-.card .mkf { position: absolute; inset: 3cqw; border-radius: 7px; border: 3cqw solid var(--mk); pointer-events: none; opacity: .9; }
-.card .mkf.mk-bilas { --mk: #2d62b0; } .card .mkf.mk-paia { --mk: #c8341f; } .card .mkf.mk-kina { --mk: #c99a0a; }
-.card .mkf.mk-olkala { border-image: linear-gradient(135deg, #d3162c 0 25%, #fcd116 25% 50%, #1d120c 50% 75%, #1f8a7a 75%) 1; border-radius: 0; inset: 4cqw; }
-.card .mk { position: absolute; left: 5cqw; bottom: 5cqw; width: 30cqw; height: 30cqw; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
+.card .tat { position: absolute; inset: 0; width: 100%; height: 100%; color: #233042; opacity: .72; pointer-events: none; }
+.card .mk { position: absolute; left: 4cqw; bottom: 5cqw; width: 22cqw; height: 22cqw; filter: drop-shadow(0 1px 1px rgba(0,0,0,.4)); }
 .card .cb { position: absolute; left: 50%; top: 64%; width: 56cqw; height: 56cqw; transform: translate(-50%, -50%); opacity: .95; }
 .card { background: var(--tapaband) left bottom 4% / 20% auto repeat-x, repeating-linear-gradient(0deg, rgba(122,74,42,.035) 0 1px, transparent 1px 5px), var(--card); }
 .bc.fd .card { background: var(--cardback); }
@@ -1055,6 +1056,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
     <symbol id="mk-paia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#9b0f20" stroke="#f6ecd8" stroke-width="1.500"/><path d="M12 3.800c1 3.300 5.600 5.400 5.600 10a5.600 5.600 0 0 1-11.200 0c0-2.400 1.400-3.700 2.300-5 .3 1.800 1 2.700 1.900 3.100-.4-3.200.2-5.900 1.400-8.100z" fill="#ff8a3d"/><path d="M12 11c.7 1.700 2.700 2.600 2.700 4.700a2.700 2.700 0 0 1-5.400 0c0-1.400.9-2.400 1.700-3 .1.900.4 1.300.8 1.500-.1-1.300 0-2.300.2-3.200z" fill="#fcd116"/></symbol>
     <symbol id="mk-kina" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#7a5a12" stroke="#f6ecd8" stroke-width="1.500"/><path d="M4.300 9.200c1.600 6.500 4.600 9.600 7.700 9.600s6.100-3.100 7.700-9.600c-2 2-4.700 3.100-7.700 3.100s-5.700-1.100-7.700-3.100z" fill="#fcd116"/><path d="M6.700 11.800c1.400 3.300 3.200 5 5.300 5s3.900-1.700 5.300-5" fill="none" stroke="#7a5a12" stroke-width=".9" opacity=".7"/><path d="M4.300 9.200C6 6.900 8.700 5.900 12 5.900s6 1 7.700 3.300" fill="none" stroke="#fcd116" stroke-width="1.400" stroke-linecap="round"/></symbol>
     <symbol id="mk-olkala" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#f6ecd8"/><path d="M12 12V2.200A9.800 9.800 0 0 1 21.800 12z" fill="#d3162c"/><path d="M12 12h9.800A9.800 9.800 0 0 1 12 21.800z" fill="#fcd116"/><path d="M12 12v9.800A9.800 9.800 0 0 1 2.200 12z" fill="#1d120c"/><path d="M12 12H2.200A9.800 9.800 0 0 1 12 2.200z" fill="#1f8a7a"/><circle cx="12" cy="12" r="3.200" fill="#f6ecd8"/><circle cx="12" cy="12" r="11" fill="none" stroke="#f6ecd8" stroke-width="1.500"/></symbol>
+    <symbol id="mk-laki" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1f6f4a" stroke="#f6ecd8" stroke-width="1.500"/><path d="M12 4.200l1.900 5.900 5.900 1.900-5.900 1.900L12 19.800l-1.900-5.900L4.200 12l5.900-1.900z" fill="#fcd116"/><circle cx="17.600" cy="6.400" r="1.200" fill="#f6ecd8"/><circle cx="6.400" cy="17.600" r="1" fill="#f6ecd8"/></symbol>
+    <symbol id="tat-bilas" viewBox="0 0 100 140"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 46V100M14 46V100M86 44V126M99 44V126" stroke-width=".9"/><path d="M3 48l4.5 4 4.5-4"/><circle cx="7.5" cy="55" r=".9" fill="currentColor" stroke="none"/><path d="M3 57l4.5 4 4.5-4"/><circle cx="7.5" cy="64" r=".9" fill="currentColor" stroke="none"/><path d="M3 66l4.5 4 4.5-4"/><circle cx="7.5" cy="73" r=".9" fill="currentColor" stroke="none"/><path d="M3 75l4.5 4 4.5-4"/><circle cx="7.5" cy="82" r=".9" fill="currentColor" stroke="none"/><path d="M3 84l4.5 4 4.5-4"/><circle cx="7.5" cy="91" r=".9" fill="currentColor" stroke="none"/><path d="M88 46l4.5 4 4.5-4"/><circle cx="92.5" cy="53" r=".9" fill="currentColor" stroke="none"/><path d="M88 55l4.5 4 4.5-4"/><circle cx="92.5" cy="62" r=".9" fill="currentColor" stroke="none"/><path d="M88 64l4.5 4 4.5-4"/><circle cx="92.5" cy="71" r=".9" fill="currentColor" stroke="none"/><path d="M88 73l4.5 4 4.5-4"/><circle cx="92.5" cy="80" r=".9" fill="currentColor" stroke="none"/><path d="M88 82l4.5 4 4.5-4"/><circle cx="92.5" cy="89" r=".9" fill="currentColor" stroke="none"/><path d="M88 91l4.5 4 4.5-4"/><circle cx="92.5" cy="98" r=".9" fill="currentColor" stroke="none"/><path d="M88 100l4.5 4 4.5-4"/><circle cx="92.5" cy="107" r=".9" fill="currentColor" stroke="none"/><path d="M88 109l4.5 4 4.5-4"/><circle cx="92.5" cy="116" r=".9" fill="currentColor" stroke="none"/><path d="M88 118l4.5 4 4.5-4"/><circle cx="92.5" cy="125" r=".9" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="tat-paia" viewBox="0 0 100 140"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 54l2-8 2 8 2-8 2 8"/><path d="M5.5 57h4l-2 2.6z" fill="currentColor" stroke="none"/><path d="M3.5 68l2-8 2 8 2-8 2 8"/><path d="M5.5 71h4l-2 2.6z" fill="currentColor" stroke="none"/><path d="M3.5 82l2-8 2 8 2-8 2 8"/><path d="M5.5 85h4l-2 2.6z" fill="currentColor" stroke="none"/><path d="M3.5 96l2-8 2 8 2-8 2 8"/><path d="M5.5 99h4l-2 2.6z" fill="currentColor" stroke="none"/><path d="M88.5 52l2-8 2 8 2-8 2 8"/><path d="M90.5 55h4l-2 2.6z" fill="currentColor" stroke="none"/><path d="M88.5 66l2-8 2 8 2-8 2 8"/><path d="M90.5 69h4l-2 2.6z" fill="currentColor" stroke="none"/><path d="M88.5 80l2-8 2 8 2-8 2 8"/><path d="M90.5 83h4l-2 2.6z" fill="currentColor" stroke="none"/><path d="M88.5 94l2-8 2 8 2-8 2 8"/><path d="M90.5 97h4l-2 2.6z" fill="currentColor" stroke="none"/><path d="M88.5 108l2-8 2 8 2-8 2 8"/><path d="M90.5 111h4l-2 2.6z" fill="currentColor" stroke="none"/><path d="M88.5 122l2-8 2 8 2-8 2 8"/><path d="M90.5 125h4l-2 2.6z" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="tat-kina" viewBox="0 0 100 140"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M0.7 46V100M14.3 46V100M85.7 44V126M99.3 44V126" stroke-width=".9"/><path d="M3 48q4.5 6 9 0"/><path d="M4.9 49.2q2.6 3 5.2 0"/><circle cx="7.5" cy="56.5" r=".8" fill="currentColor" stroke="none"/><path d="M3 59q4.5 6 9 0"/><path d="M4.9 60.2q2.6 3 5.2 0"/><circle cx="7.5" cy="67.5" r=".8" fill="currentColor" stroke="none"/><path d="M3 70q4.5 6 9 0"/><path d="M4.9 71.2q2.6 3 5.2 0"/><circle cx="7.5" cy="78.5" r=".8" fill="currentColor" stroke="none"/><path d="M3 81q4.5 6 9 0"/><path d="M4.9 82.2q2.6 3 5.2 0"/><circle cx="7.5" cy="89.5" r=".8" fill="currentColor" stroke="none"/><path d="M88 46q4.5 6 9 0"/><path d="M89.9 47.2q2.6 3 5.2 0"/><circle cx="92.5" cy="54.5" r=".8" fill="currentColor" stroke="none"/><path d="M88 57q4.5 6 9 0"/><path d="M89.9 58.2q2.6 3 5.2 0"/><circle cx="92.5" cy="65.5" r=".8" fill="currentColor" stroke="none"/><path d="M88 68q4.5 6 9 0"/><path d="M89.9 69.2q2.6 3 5.2 0"/><circle cx="92.5" cy="76.5" r=".8" fill="currentColor" stroke="none"/><path d="M88 79q4.5 6 9 0"/><path d="M89.9 80.2q2.6 3 5.2 0"/><circle cx="92.5" cy="87.5" r=".8" fill="currentColor" stroke="none"/><path d="M88 90q4.5 6 9 0"/><path d="M89.9 91.2q2.6 3 5.2 0"/><circle cx="92.5" cy="98.5" r=".8" fill="currentColor" stroke="none"/><path d="M88 101q4.5 6 9 0"/><path d="M89.9 102.2q2.6 3 5.2 0"/><circle cx="92.5" cy="109.5" r=".8" fill="currentColor" stroke="none"/><path d="M88 112q4.5 6 9 0"/><path d="M89.9 113.2q2.6 3 5.2 0"/><circle cx="92.5" cy="120.5" r=".8" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="tat-olkala" viewBox="0 0 100 140"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 46V100M92.5 44V126" stroke-width=".7" stroke-dasharray="1 2.4"/><path d="M7.5 47l4.5 5-4.5 5-4.5-5z"/><circle cx="7.5" cy="52" r="1.5" fill="#d3162c" stroke="none"/><path d="M7.5 59l4.5 5-4.5 5-4.5-5z"/><circle cx="7.5" cy="64" r="1.5" fill="#1f8a7a" stroke="none"/><path d="M7.5 71l4.5 5-4.5 5-4.5-5z"/><circle cx="7.5" cy="76" r="1.5" fill="#c99a0a" stroke="none"/><path d="M7.5 83l4.5 5-4.5 5-4.5-5z"/><circle cx="7.5" cy="88" r="1.5" fill="#1d120c" stroke="none"/><path d="M92.5 45l4.5 5-4.5 5-4.5-5z"/><circle cx="92.5" cy="50" r="1.5" fill="#d3162c" stroke="none"/><path d="M92.5 57l4.5 5-4.5 5-4.5-5z"/><circle cx="92.5" cy="62" r="1.5" fill="#1f8a7a" stroke="none"/><path d="M92.5 69l4.5 5-4.5 5-4.5-5z"/><circle cx="92.5" cy="74" r="1.5" fill="#c99a0a" stroke="none"/><path d="M92.5 81l4.5 5-4.5 5-4.5-5z"/><circle cx="92.5" cy="86" r="1.5" fill="#1d120c" stroke="none"/><path d="M92.5 93l4.5 5-4.5 5-4.5-5z"/><circle cx="92.5" cy="98" r="1.5" fill="#d3162c" stroke="none"/><path d="M92.5 105l4.5 5-4.5 5-4.5-5z"/><circle cx="92.5" cy="110" r="1.5" fill="#1f8a7a" stroke="none"/></g></symbol>
+    <symbol id="tat-laki" viewBox="0 0 100 140"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M0.7 46V100M14.3 46V100M85.7 44V126M99.3 44V126" stroke-width=".9"/><path d="M7.5 52m-1 0a1 1 0 1 1 2 0a2.2 2.2 0 0 1-4.4 0a3.4 3.4 0 0 1 6.8 0a4.4 4.4 0 0 1-4.6 4.4"/><path d="M7.5 58.5v3.2M5.9 60.1h3.2" stroke-width="1"/><path d="M7.5 68m-1 0a1 1 0 1 1 2 0a2.2 2.2 0 0 1-4.4 0a3.4 3.4 0 0 1 6.8 0a4.4 4.4 0 0 1-4.6 4.4"/><path d="M7.5 74.5v3.2M5.9 76.1h3.2" stroke-width="1"/><path d="M7.5 84m-1 0a1 1 0 1 1 2 0a2.2 2.2 0 0 1-4.4 0a3.4 3.4 0 0 1 6.8 0a4.4 4.4 0 0 1-4.6 4.4"/><path d="M7.5 90.5v3.2M5.9 92.1h3.2" stroke-width="1"/><path d="M92.5 50m-1 0a1 1 0 1 1 2 0a2.2 2.2 0 0 1-4.4 0a3.4 3.4 0 0 1 6.8 0a4.4 4.4 0 0 1-4.6 4.4"/><path d="M92.5 56.5v3.2M90.9 58.1h3.2" stroke-width="1"/><path d="M92.5 66m-1 0a1 1 0 1 1 2 0a2.2 2.2 0 0 1-4.4 0a3.4 3.4 0 0 1 6.8 0a4.4 4.4 0 0 1-4.6 4.4"/><path d="M92.5 72.5v3.2M90.9 74.1h3.2" stroke-width="1"/><path d="M92.5 82m-1 0a1 1 0 1 1 2 0a2.2 2.2 0 0 1-4.4 0a3.4 3.4 0 0 1 6.8 0a4.4 4.4 0 0 1-4.6 4.4"/><path d="M92.5 88.5v3.2M90.9 90.1h3.2" stroke-width="1"/><path d="M92.5 98m-1 0a1 1 0 1 1 2 0a2.2 2.2 0 0 1-4.4 0a3.4 3.4 0 0 1 6.8 0a4.4 4.4 0 0 1-4.6 4.4"/><path d="M92.5 104.5v3.2M90.9 106.1h3.2" stroke-width="1"/><path d="M92.5 114m-1 0a1 1 0 1 1 2 0a2.2 2.2 0 0 1-4.4 0a3.4 3.4 0 0 1 6.8 0a4.4 4.4 0 0 1-4.6 4.4"/><path d="M92.5 120.5v3.2M90.9 122.1h3.2" stroke-width="1"/></g></symbol>
     <symbol id="suit-pis" viewBox="0 0 32 32"><path fill="currentColor" d="M2.200 16C5.800 9.300 12.400 6.600 19 9.400L28.800 4.200 26.200 16l2.600 11.800L19 22.600C12.400 25.400 5.800 22.700 2.200 16z"/><circle cx="8" cy="14.700" r="1.900" fill="var(--card)"/><circle cx="8" cy="14.700" r=".8" fill="currentColor"/><path d="M11.300 10.400c1.900 3.500 1.900 7.700 0 11.200" fill="none" stroke="var(--card)" stroke-width="1.200" stroke-linecap="round"/><path d="M13.800 12.700l1.900 3.300 1.900-3.300 1.900 3.300 1.900-3.300M13.800 19.300l1.900-3.300 1.900 3.300 1.900-3.300 1.900 3.300" fill="none" stroke="var(--card)" stroke-width="1.100" stroke-linejoin="round" stroke-linecap="round"/><path d="M24.200 9.700l1.300 6.300-1.300 6.300" fill="none" stroke="var(--card)" stroke-width="1" opacity=".8"/></symbol>
     <symbol id="suit-hanta" viewBox="0 0 32 32"><g transform="rotate(40 16 16)"><path fill="currentColor" d="M16 .600c3.700 3.700 4.300 8 0 12.400-4.300-4.400-3.700-8.700 0-12.400z"/><path d="M12.400 9l-2.300 2.500M19.600 9l2.300 2.500" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/><path d="M16 3.200v8" stroke="var(--card)" stroke-width="1.100" stroke-linecap="round" opacity=".85"/><rect x="14.900" y="12.200" width="2.200" height="17.200" rx="1.100" fill="currentColor"/><path d="M14.900 17.600h2.200M14.900 20.400h2.200M14.900 23.200h2.200" stroke="var(--card)" stroke-width=".9"/><path fill="currentColor" d="M16 13.600c-3.600.8-5.800 3-6.300 5.900 2.700-.3 4.800-1.700 6.300-4.100zM16 13.600c3.600.8 5.800 3 6.300 5.900-2.700-.3-4.800-1.700-6.300-4.100z"/><path fill="currentColor" d="M16 28.800l-2.400 2.600h4.800z"/></g></symbol>
     <symbol id="suit-pik" viewBox="0 0 32 32"><path fill="currentColor" d="M3.600 4.600l10 4.600-6.400 6.400zM28.400 4.600l-10 4.600 6.400 6.400z"/><ellipse cx="16" cy="17.800" rx="12.200" ry="10.600" fill="currentColor"/><path d="M12.300 11.800l1.850-2.600 1.850 2.600 1.850-2.600 1.850 2.600" fill="none" stroke="var(--card)" stroke-width="1.100" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10.600" cy="14.800" r="1.500" fill="var(--card)"/><circle cx="21.400" cy="14.800" r="1.500" fill="var(--card)"/><ellipse cx="16" cy="21.300" rx="5.800" ry="4.200" fill="var(--card)"/><ellipse cx="13.900" cy="21.300" rx="1.100" ry="1.700" fill="currentColor"/><ellipse cx="18.100" cy="21.300" rx="1.100" ry="1.700" fill="currentColor"/><path d="M9.600 25.200c-2.900.2-4.900-1.400-5.200-3.900.9 1.200 2.300 1.700 3.900 1.400M22.400 25.200c2.900.2 4.900-1.400 5.200-3.900-.9 1.200-2.300 1.700-3.900 1.400" fill="none" stroke="var(--card)" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -1342,11 +1349,21 @@ const MARKS = {
   paia:   { name: 'Paia',   en: 'Fire',        cost: 5, text: '+4 Mult when this card scores.' },
   kina:   { name: 'Kina',   en: 'Shell money', cost: 4, text: 'Earn $1 when this card scores.' },
   olkala: { name: 'Olkala', en: 'All colours', cost: 5, text: 'Counts as every suit, so it fits any Flush.' },
+  laki:   { name: 'Laki',   en: 'Lucky',       cost: 5, text: 'When this card scores: 1 in 4 chance of +20 Mult, 1 in 12 chance of $10.' },
 };
 const MARK_IDS = Object.keys(MARKS);
 const markPay = S => 1 + sumPassive(S, 'kinaMark');
+/* the dice for Laki cards. The bot swaps in a never-lucky roll while it weighs up its options, so it does not chase luck. */
+let luck = Math.random;
+const setLuck = fn => { const old = luck; luck = fn || Math.random; return old; };
 /* what a mark adds when its card scores (Olkala works in evaluate instead) */
-const markEffect = (c, S) => (c.mod === 'bilas' ? { c: 30 } : c.mod === 'paia' ? { m: 4 } : c.mod === 'kina' ? { earn: markPay(S) } : null);
+function markEffect(c, S) {
+  if (c.mod === 'bilas') return { c: 30 };
+  if (c.mod === 'paia') return { m: 4 };
+  if (c.mod === 'kina') return { earn: markPay(S) };
+  if (c.mod === 'laki') { const e = {}; if (luck() < 1 / 4) e.m = 20; if (luck() < 1 / 12) e.earn = 10; return e.m || e.earn ? { ...e, lucky: true } : null; }
+  return null;
+}
 
 /* ---- kaikai: food you carry (two at most) and eat during a round, one use each ---- */
 const FOOD_SLOTS = 2;
@@ -1474,7 +1491,10 @@ function computeScore(played, S) {
       chips += cv;
       steps.push({ k: 'card', id: c.id, c: cv, chips, mult });
       const me = markEffect(c, S);
-      if (me) { if (me.earn) { earn += me.earn; steps.push({ k: 'mark', id: c.id, mark: c.mod, earn: me.earn, chips, mult }); } else apply(me, { k: 'mark', id: c.id, mark: c.mod }); }
+      if (me) {
+        if (me.c || me.m) apply({ c: me.c, m: me.m }, { k: 'mark', id: c.id, mark: c.mod, lucky: me.lucky });
+        if (me.earn) { earn += me.earn; steps.push({ k: 'mark', id: c.id, mark: c.mod, earn: me.earn, lucky: me.lucky, chips, mult }); }
+      }
       for (const w of S.wantok) {
         const d = WANTOK[w].card && WANTOK[w].card(c, x0);
         if (d) apply(d, { k: 'wantok', id: w, cardId: c.id });
@@ -1602,6 +1622,9 @@ function genShop(S) {
 function markChoices(S, n = 5) { return shuffle(makeDeck().filter(c => !(S.mods && S.mods[c.id]))).slice(0, n).map(c => c.id); }
 const cardById = id => { const s = Math.floor(id / 20), r = id % 20; return { id, rank: r, suit: s }; };
 function sellPrice(id) { return Math.floor(WANTOK[id].cost / 2); }
+/* kaikai you are carrying can be sold back at the Stoa for half its price */
+const foodSellPrice = f => Math.max(1, Math.floor(KAIKAI[f].cost / 2));
+function sellFood(S, i) { const f = S.food && S.food[i]; if (!f) return null; S.food.splice(i, 1); const n = foodSellPrice(f); S.kina += n; return { f, n }; }
 function canBuy(S, item) {
   if (item.sold || S.kina < item.cost) return false;
   if (item.kind === 'wantok' && S.wantok.length >= S.slots) return false;
@@ -1681,12 +1704,15 @@ const AI_CHIEFS = ['famili_m', 'panpaip_f', 'kundu_m', 'wev_m', 'karkar_m', 'sak
 const AI_STORI = ['pair', 'twopair', 'three', 'flush', 'straight', 'fh', 'high', 'four', 'sf'];
 function botBest(S) {
   const h = S.hand, n = h.length; let best = null;
+  const old = setLuck(() => 1);   // weigh hands without counting on luck
+  try {
   for (let m = 1; m < (1 << n); m++) {
     let bits = 0; for (let i = 0; i < n; i++) if (m & (1 << i)) bits++;
     if (bits > 5) continue;
     const cards = h.filter((_, i) => m & (1 << i)), res = computeScore(cards, S);
     if (!best || res.total > best.res.total) best = { cards, res };
   }
+  } finally { setLuck(old); }
   return best;
 }
 /* one turn: discard as needed (care = how picky: 0 never discards), then play one hand.
@@ -2691,7 +2717,7 @@ STR.en = {
   // scoring
   chips: 'Chips', mult: 'Mult', level: 'level {n}', handLevel: '{hand}, level {n}', handLevelDot: '{hand} · level {n}',
   plusChips: '+{n} Chips', plusMult: '+{n} Mult', timesMult: 'x{n} Mult', blocked: 'blocked', noScore: '{card}{why}, no score',
-  cardChips: '{card}+{n} Chips', cardName: '{rank} of {suit}', regionStep: '{name} wantoks x{n}: {fx}', feastStep: 'Mumu feast: x{n} Mult', againStep: '{card} counts again, thanks to {name}', markStep: '{card}: {fx}', plusTusk: '+{n} tusk',
+  cardChips: '{card}+{n} Chips', cardName: '{rank} of {suit}', regionStep: '{name} wantoks x{n}: {fx}', feastStep: 'Mumu feast: x{n} Mult', againStep: '{card} counts again, thanks to {name}', markStep: '{card}: {fx}', lakiStep: 'Laki! {card}: {fx}', sellFoodTip: 'Sell {name} for {n} pig tusks', soldFood: 'Sold {name} for {n} pig tusks.', plusTusk: '+{n} tusk',
   markName: 'Mark: {name}', markText: '{en}. {text} Paint it on one card in your bilum.', markPickTitle: 'Paint {name} on a card', markPickNote: 'Pick one of these five cards. It keeps the mark for the rest of the run.', markOn: 'Paint the mark on the {card}', markDone: '{mark} painted on the {card}.',
   // bilum and kaikai
   guidesTitle: 'Guides: your Bubus', guidesAria: 'Guides: {n} of {max} seats', setTitle: '{name} wantoks: {text}', setAria: '{en} bonus, {n} Bubus',
@@ -2730,7 +2756,7 @@ STR.en = {
     'You start with <b>Lepei</b>, a sleepy guide who does nothing and sells for nothing. Lepei just keeps a seat warm.',
     'Racing the <b>Kazens</b>: your cousin Kazen Kev or Kazen Kat sets up at the same markets. You take turns, one hand each. If your cousin reaches the target first, you lose the round. They get tougher market by market.',
     'Buy <b>kaikai</b> (food) at the Stoa and eat it mid-round for an extra hand, an extra discard, a fresh hand, or a mumu feast that doubles your next hand. Pair Bubus from the same <b>region</b> for a Wantok bonus. Between markets, something always happens on the <b>PMV</b>.',
-    'At the Stoa you can also buy a <b>mark</b> to paint onto one card in your bilum for the rest of the run: <b>Bilas</b> +30 Chips, <b>Paia</b> +4 Mult, <b>Kina</b> earns a tusk, <b>Olkala</b> counts as every suit.',
+    'At the Stoa you can also buy a <b>mark</b> to paint onto one card in your bilum for the rest of the run: <b>Bilas</b> +30 Chips, <b>Paia</b> +4 Mult, <b>Kina</b> earns a tusk, <b>Olkala</b> counts as every suit, <b>Laki</b> is a lucky roll. Marked cards wear a tattoo. You can also sell kaikai back at the Stoa: tap it in your pocket.',
     'The boss round has a bigger target and the boss’s house rule. Beat all {max} bosses, ending at Gordons, to win.',
   ],
   note: 'A first sketch. The four suits are the Pis (fishers), Hanta (hunters), Pik (pig keepers) and Gaden (gardeners). There are 44 Bubus: every province has a Bubu Ama (grandfather) and a Bubu Ina (grandmother), wearing that province’s icon, and each has a power of their own. Ama powers are loud (big Mult on certain hands); Ina powers are canny (Chips, cards in hand, cards that count twice, tusks and house rules). They are comic, loving caricatures of the elders who guide a family, played for laughs and with affection. The Tok Pisin names, the tone and every cultural reference are still to be checked with people from Papua New Guinea before this goes further.',
@@ -2759,7 +2785,7 @@ STR.en = {
   pickToPlay: 'Pick up to 5 cards, then tap the middle to play them.', noDiscards: 'No discards left this round.', pickToSwap: 'Pick cards, then tap here to swap them for new ones.',
   discardPay: '+${n} from the discard', soldFor: '{name} sold for ${n}', rchief: '{who}{bubu}: {text}', rivalOwner: "{name}'s ",
   stallInfo: '{lvl} ({en}): the stalls are quiet. Earn what you can before the boss comes.', laterToday: 'Later today: ', bossInfo: '{later}{name}. {text}',
-  needFull: 'Your guides are full. Tap one in your bilum to sell it first.', needPocket: 'Your pocket is full. Eat a kaikai first.',
+  needFull: 'Your guides are full. Tap one in your bilum to sell it first.', needPocket: 'Your pocket is full. Tap a kaikai in your pocket to sell it first.',
   needTusks: v => `You need ${v.n} more pig tusk${v.n === 1 ? '' : 's'}.`,
   joins: '{name} joins your guides', inPocket: '{name} goes in your pocket', nowLevel: '{hand} is now level {n}', circleGrown: 'Your circle of guides has grown',
   stockCosts: 'New stock costs {n} pig tusks.', fiveMax: 'Five cards at most.', foodSays: '{name}: {text}',
@@ -2776,7 +2802,7 @@ STR.ja = {
   roundsAria: 'この市場のラウンド', marketsAria: '8つの市場', lastHand: '前のハンド', total: '合計 {n}',
   chips: 'チップ', mult: '倍率', level: 'レベル{n}', handLevel: '{hand}・レベル{n}', handLevelDot: '{hand}・レベル{n}',
   plusChips: 'チップ+{n}', plusMult: '倍率+{n}', timesMult: '倍率×{n}', blocked: '無効', noScore: '{card}{why}、得点なし',
-  cardChips: '{card}チップ+{n}', cardName: '{suit}の{rank}', regionStep: '{name}のワントク×{n}：{fx}', feastStep: 'ムームーのごちそう：倍率×{n}', againStep: '{name}のおかげで{card}をもう一度', markStep: '{card}：{fx}', plusTusk: '牙+{n}',
+  cardChips: '{card}チップ+{n}', cardName: '{suit}の{rank}', regionStep: '{name}のワントク×{n}：{fx}', feastStep: 'ムームーのごちそう：倍率×{n}', againStep: '{name}のおかげで{card}をもう一度', markStep: '{card}：{fx}', lakiStep: 'Laki！{card}：{fx}', sellFoodTip: '{name}を豚の牙{n}本で売る', soldFood: '{name}を豚の牙{n}本で売りました。', plusTusk: '牙+{n}',
   markName: 'しるし：{name}', markText: '{en}。{text}ビルムのカード1枚に描きます。', markPickTitle: '{name}をカードに描く', markPickNote: 'この5枚から1枚選んでください。しるしはランの最後まで残ります。', markOn: '{card}にしるしを描く', markDone: '{card}に{mark}を描きました。',
   guidesTitle: 'ガイド：あなたのBubu', guidesAria: 'ガイド：{max}席中{n}席', setTitle: '{name}のワントク：{text}', setAria: '{en}ボーナス、Bubu {n}人',
   regionTip: '{name}（{en}）', regionMatch: '{name}（{en}）：あなたのガイドと合わせて{n}人。{text}', sellFor: '{tk} で売る',
@@ -2809,7 +2835,7 @@ STR.ja = {
     '最初のガイドは<b>Lepei</b>。何もしない、売っても0の眠たいガイドです。席を温めているだけ。',
     '<b>いとこ（Kazen）</b>と競争：Kazen Kev か Kazen Kat が同じ市場に店を出します。1ハンドずつ交代。いとこが先に目標に届いたら、そのラウンドは負け。市場を進むほど強くなります。',
     'Stoaで<b>カイカイ</b>（食べ物）を買い、ラウンド中に食べると、ハンド+1、捨て札+1、手札の総入れ替え、次のハンドの倍率×2（ムームーのごちそう）が使えます。同じ<b>地方</b>のBubuを集めるとワントク（同郷）ボーナス。市場の間には、<b>PMV</b>で必ず何かが起こります。',
-    'Stoaでは<b>しるし</b>も買えます。ビルムのカード1枚に描くと、そのランの間ずっと残ります：<b>Bilas</b> チップ+30、<b>Paia</b> 倍率+4、<b>Kina</b> 牙がもらえる、<b>Olkala</b> すべてのマークとして数える。',
+    'Stoaでは<b>しるし</b>も買えます。ビルムのカード1枚に描くと、そのランの間ずっと残ります：<b>Bilas</b> チップ+30、<b>Paia</b> 倍率+4、<b>Kina</b> 牙がもらえる、<b>Olkala</b> すべてのマークとして数える、<b>Laki</b> 運だめし。しるしのあるカードにはタトゥーが入ります。カイカイはStoaでポケットのものをタップすると売れます。',
     'ボスのラウンドは目標が大きく、ボス独自のルールがあります。Gordons まで {max} 人のボスを全員倒せば勝ちです。',
   ],
   note: '試作版です。4つのマークは Pis（漁師）、Hanta（狩人）、Pik（豚飼い）、Gaden（農家）。Bubuは44人。どの州にも Bubu Ama（おじいちゃん）と Bubu Ina（おばあちゃん）がいて、州のシンボルを身につけ、それぞれ別の能力を持っています。Amaは豪快（特定の役で大きな倍率）、Inaは知恵者（チップ、手札、2回数えるカード、牙、ルール変更）。家族を導く長老たちを、愛情とユーモアをこめて描いた戯画です。トク・ピシンの名前や雰囲気、文化的な表現は、今後パプアニューギニアの方々に確認していただく予定です。',
@@ -2834,7 +2860,7 @@ STR.ja = {
   pickToPlay: '最大5枚を選んで、真ん中をタップして出しましょう。', noDiscards: 'このラウンドの捨て札はもうありません。', pickToSwap: '入れ替えたいカードを選んで、ここをタップ。',
   discardPay: '捨て札で +${n}', soldFor: '{name} を ${n} で売った', rchief: '{who}{bubu}：{text}', rivalOwner: '{name} の ',
   stallInfo: '{lvl}（{en}）：屋台はまだ静か。ボスが来る前に稼ごう。', laterToday: '今日のボス：', bossInfo: '{later}{name}。{text}',
-  needFull: 'ガイドが満席です。ビルムのガイドをタップして、先に1人売りましょう。', needPocket: 'ポケットが満杯です。先にカイカイを食べましょう。',
+  needFull: 'ガイドが満席です。ビルムのガイドをタップして、先に1人売りましょう。', needPocket: 'ポケットが満杯です。ポケットのカイカイをタップして、先に売りましょう。',
   needTusks: v => `豚の牙があと ${v.n} 本必要です。`,
   joins: '{name} がガイドに加わった', inPocket: '{name} をポケットに入れた', nowLevel: '{hand}がレベル{n}になった', circleGrown: 'ガイドの席が増えた',
   stockCosts: '品物の入れ替えには豚の牙 {n} 本。', fiveMax: '最大5枚までです。', foodSays: '{name}：{text}',
@@ -2851,7 +2877,7 @@ STR.zh = {
   roundsAria: '这个市场的回合', marketsAria: '八个市场', lastHand: '上一手', total: '总计 {n}',
   chips: '筹码', mult: '倍率', level: '{n} 级', handLevel: '{hand}，{n} 级', handLevelDot: '{hand} · {n} 级',
   plusChips: '筹码 +{n}', plusMult: '倍率 +{n}', timesMult: '倍率 ×{n}', blocked: '无效', noScore: '{card}{why}，不计分',
-  cardChips: '{card}筹码 +{n}', cardName: '{suit} {rank}', regionStep: '{name} 老乡 ×{n}：{fx}', feastStep: 'Mumu 大餐：倍率 ×{n}', againStep: '多亏 {name}，{card}再算一次', markStep: '{card}：{fx}', plusTusk: '猪牙 +{n}',
+  cardChips: '{card}筹码 +{n}', cardName: '{suit} {rank}', regionStep: '{name} 老乡 ×{n}：{fx}', feastStep: 'Mumu 大餐：倍率 ×{n}', againStep: '多亏 {name}，{card}再算一次', markStep: '{card}：{fx}', lakiStep: 'Laki！{card}：{fx}', sellFoodTip: '把 {name} 卖 {n} 根猪牙', soldFood: '{name} 卖了 {n} 根猪牙。', plusTusk: '猪牙 +{n}',
   markName: '印记：{name}', markText: '{en}。{text}画在布袋里的一张牌上。', markPickTitle: '把 {name} 画在一张牌上', markPickNote: '从这五张里选一张。印记会一直留到这局结束。', markOn: '把印记画在{card}上', markDone: '{mark} 已画在{card}上。',
   guidesTitle: '向导：你的 Bubu', guidesAria: '向导：{max} 个座位已坐 {n} 个', setTitle: '{name} 老乡：{text}', setAria: '{en}加成，{n} 位 Bubu',
   regionTip: '{name}（{en}）', regionMatch: '{name}（{en}）：加上你的向导共 {n} 位。{text}', sellFor: '卖出得 {tk}',
@@ -2884,7 +2910,7 @@ STR.zh = {
     '一开始你只有 <b>Lepei</b>，一个爱睡觉的向导，什么都不做，卖也卖不出钱，只是占个座位。',
     '和<b>表亲（Kazen）</b>比赛：表亲 Kazen Kev 或 Kazen Kat 会在同一个市场摆摊。你们轮流出牌，一人一次。如果表亲先达到目标，这回合你就输了。市场越往后，表亲越厉害。',
     '在 Stoa 买 <b>kaikai</b>（食物），回合中吃掉可以多一次出牌、多一次弃牌、整手换牌，或者来一顿 mumu 大餐让下一手倍率翻倍。凑齐同一<b>地区</b>的 Bubu 有老乡（Wantok）加成。市场之间，坐 <b>PMV</b> 时总会发生点什么。',
-    '在 Stoa 还能买<b>印记</b>，画在布袋里的一张牌上，整局都在：<b>Bilas</b> 筹码 +30，<b>Paia</b> 倍率 +4，<b>Kina</b> 计分时得一颗猪牙，<b>Olkala</b> 算作所有花色。',
+    '在 Stoa 还能买<b>印记</b>，画在布袋里的一张牌上，整局都在：<b>Bilas</b> 筹码 +30，<b>Paia</b> 倍率 +4，<b>Kina</b> 计分时得一颗猪牙，<b>Olkala</b> 算作所有花色，<b>Laki</b> 碰运气。有印记的牌会带上纹身。在 Stoa 点口袋里的 kaikai 还能把它卖掉。',
     '老板回合目标更高，还有老板自己的规矩。一路打到 Gordons，打败全部 {max} 位老板就赢了。',
   ],
   note: '这是初版。四种花色是 Pis（渔民）、Hanta（猎人）、Pik（养猪人）和 Gaden（农夫）。一共有 44 位 Bubu：每个省都有一位 Bubu Ama（爷爷）和一位 Bubu Ina（奶奶），戴着该省的标志，各有自己的能力。Ama 的能力豪爽（特定牌型大倍率），Ina 的能力精明（筹码、手牌、计两次的牌、猪牙和改规矩）。他们是引导家族的长辈，以幽默和爱意画成的漫画形象。托克皮辛语的名字、语气和所有文化细节，之后都会请巴布亚新几内亚的朋友确认。',
@@ -2909,7 +2935,7 @@ STR.zh = {
   pickToPlay: '最多选 5 张牌，然后点中间打出。', noDiscards: '这回合没有弃牌机会了。', pickToSwap: '选好要换的牌，再点这里。',
   discardPay: '弃牌得到 +${n}', soldFor: '{name} 卖了 ${n}', rchief: '{who}{bubu}：{text}', rivalOwner: '{name} 的 ',
   stallInfo: '{lvl}（{en}）：摊位还很安静。老板来之前，能赚多少赚多少。', laterToday: '今天的老板：', bossInfo: '{later}{name}。{text}',
-  needFull: '向导已经满了。先在布袋里点一位向导把他卖掉。', needPocket: '口袋满了。先吃掉一个 kaikai。',
+  needFull: '向导已经满了。先在布袋里点一位向导把他卖掉。', needPocket: '口袋满了。先点口袋里的 kaikai 把它卖掉。',
   needTusks: v => `还差 ${v.n} 根猪牙。`,
   joins: '{name} 成为你的向导', inPocket: '{name} 放进口袋了', nowLevel: '{hand}升到 {n} 级了', circleGrown: '向导座位变多了',
   stockCosts: '换一批货要 {n} 根猪牙。', fiveMax: '最多 5 张牌。', foodSays: '{name}：{text}',
@@ -3139,8 +3165,8 @@ DT.zh.powers = {
   riif_m: '同花倍率 ×2。',
   riif_f: '弃牌堆每有一张牌筹码 +3。',
 };
-DT.ja.marks = { bilas: { en: '顔のペイント', text: 'このカードが得点するとチップ+30。' }, paia: { en: '火', text: 'このカードが得点すると倍率+4。' }, kina: { en: '貝のお金', text: 'このカードが得点すると$1。' }, olkala: { en: 'すべての色', text: 'すべてのマークとして数えるので、どのフラッシュにも入る。' } };
-DT.zh.marks = { bilas: { en: '脸部彩绘', text: '这张牌计分时筹码 +30。' }, paia: { en: '火', text: '这张牌计分时倍率 +4。' }, kina: { en: '贝壳钱', text: '这张牌计分时得 $1。' }, olkala: { en: '所有颜色', text: '算作所有花色，能放进任何同花。' } };
+DT.ja.marks = { bilas: { en: '顔のペイント', text: 'このカードが得点するとチップ+30。' }, paia: { en: '火', text: 'このカードが得点すると倍率+4。' }, kina: { en: '貝のお金', text: 'このカードが得点すると$1。' }, olkala: { en: 'すべての色', text: 'すべてのマークとして数えるので、どのフラッシュにも入る。' }, laki: { en: '幸運', text: 'このカードが得点すると、1/4の確率で倍率+20、1/12の確率で$10。' } };
+DT.zh.marks = { bilas: { en: '脸部彩绘', text: '这张牌计分时筹码 +30。' }, paia: { en: '火', text: '这张牌计分时倍率 +4。' }, kina: { en: '贝壳钱', text: '这张牌计分时得 $1。' }, olkala: { en: '所有颜色', text: '算作所有花色，能放进任何同花。' }, laki: { en: '幸运', text: '这张牌计分时，1/4 机会倍率 +20，1/12 机会得 $10。' } };
 
 /* English snapshot, taken once, so switching back restores the originals */
 let EN_SNAP = null;
@@ -3240,8 +3266,8 @@ function pipsSvg(c) {
   return `<svg class="pips" viewBox="0 0 100 140" aria-hidden="true">${uses}</svg>`;
 }
 const cardFace = c => `<span class="cr">${rankLabel(c.rank)}</span>${suitSvg(c.suit, 'cs')}${pipsSvg(c)}${c.mod ? markBadge(c.mod) : ''}`;
-/* a mark painted on a card: a coloured frame and a badge in the bottom corner */
-const markBadge = (m, cls = 'mk') => `<span class="mkf mk-${m}"></span><svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#mk-${m}"/></svg>`;
+/* a marked card is tattooed: fine ink lines down both edges, a pattern for each mark, and a small badge in the corner */
+const markBadge = (m, cls = 'mk') => `<svg class="tat" viewBox="0 0 100 140" aria-hidden="true"><use href="#tat-${m}"/></svg><svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#mk-${m}"/></svg>`;
 const markIcon = (m, cls = 'mki') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="#mk-${m}"/></svg>`;
 function suitSvg(s, cls) { return `<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true"><use href="#suit-${SUITS[s].id}"/></svg>`; }
 function chiefArt(id, g, cls) { return artSvg(g === 'f' ? id + '-f' : id, cls); }
@@ -3277,7 +3303,7 @@ function stepText(st, res, played) {
   if (st.k === 'region') { const R0 = REGIONS[st.region]; return t('regionStep', { name: R0.name, n: st.count, fx: st.c ? t('plusChips', { n: st.c }) : st.m ? t('plusMult', { n: st.m }) : t('timesMult', { n: st.x }) }); }
   if (st.k === 'food') return t('feastStep', { n: st.x });
   if (st.k === 'again') { const c = played && played.find(x => x.id === st.id); return t('againStep', { card: c ? cardName(c) : '', name: bubuName(S, st.by) }); }
-  if (st.k === 'mark') { const c = played && played.find(x => x.id === st.id); return t('markStep', { card: c ? cardName(c) : '', fx: st.c ? t('plusChips', { n: st.c }) : st.m ? t('plusMult', { n: st.m }) : t('plusTusk', { n: st.earn }) }); }
+  if (st.k === 'mark') { const c = played && played.find(x => x.id === st.id); return t(st.lucky ? 'lakiStep' : 'markStep', { card: c ? cardName(c) : '', fx: st.c ? t('plusChips', { n: st.c }) : st.m ? t('plusMult', { n: st.m }) : t('plusTusk', { n: st.earn }) }); }
   const w = WANTOK[st.id];
   const bits = [];
   if (st.c) bits.push(t('plusChips', { n: st.c }));
@@ -3334,6 +3360,7 @@ function pocketHTML() {
   const cells = Array.from({ length: foodSlots(S) }, (_, i) => {
     const f = food[i]; if (!f) return '<span class="food empty" aria-hidden="true"></span>';
     const k = KAIKAI[f], can = live && canEat(S, i);
+    if (ui.screen === 'shop') return `<button class="food sellable" data-act="sellfood" data-i="${i}" title="${esc(t('sellFoodTip', { name: k.name, n: foodSellPrice(f) }))}" aria-label="${esc(t('sellFoodTip', { name: k.name, n: foodSellPrice(f) }))}">${FOOD_ICON(f)}<span class="ftag">${TK(foodSellPrice(f))}</span></button>`;   // at the Stoa, tap a kaikai to sell it
     return `<button class="food" data-act="eat" data-i="${i}" ${can ? '' : 'disabled'} title="${esc(k.name)} (${esc(k.en)}): ${esc(k.text)}" aria-label="${esc(t('eatAria', { name: k.name, en: k.en, text: k.text }))}">${FOOD_ICON(f)}</button>`;
   }).join('');
   return `<div class="pocket" aria-label="${t('pocket')}">${cells}</div>`;
@@ -3571,7 +3598,7 @@ function itemHTML(it, i) {
     const w = WANTOK[it.id]; tile = chiefArt(w.art, it.g, ''); name = bubu(it.g) + ' ' + w.name; text = w.text; quip = quipFor(w, it.g); tint = w.tint;
     if (w.region) { const have = S.wantok.filter(id => REGION_OF[id] === w.region).length; reg = `<span class="reg${have ? ' match' : ''}" title="${esc(have ? t('regionMatch', { name: REGIONS[w.region].name, en: REGIONS[w.region].en, n: have + 1, text: REGIONS[w.region].text }) : t('regionTip', { name: REGIONS[w.region].name, en: REGIONS[w.region].en }))}">${REGION_ICON(w.region)}${have ? have + 1 : ''}</span>`; }
   }
-  else if (it.kind === 'mark') { const m = MARKS[it.mod]; tile = `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="40" rx="4" fill="#f6ecd8" stroke="#1d120c" stroke-opacity=".35"/><use href="#mk-${it.mod}" x="12" y="12" width="24" height="24"/></svg>`; name = t('markName', { name: m.name }); text = t('markText', { en: m.en, text: m.text }); tint = '#2b4a5c'; }
+  else if (it.kind === 'mark') { const m = MARKS[it.mod]; tile = `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="4" width="28" height="40" rx="4" fill="#f6ecd8" stroke="#1d120c" stroke-opacity=".35"/><use href="#tat-${it.mod}" x="10" y="4" width="28" height="40" style="color:#233042" opacity=".75"/><use href="#mk-${it.mod}" x="16" y="16" width="16" height="16"/></svg>`; name = t('markName', { name: m.name }); text = t('markText', { en: m.en, text: m.text }); tint = '#2b4a5c'; }
   else if (it.kind === 'food') { const k = KAIKAI[it.id]; tile = FOOD_ICON(it.id, 'big'); name = t('kaikaiName', { name: k.name }); text = t('kaikaiText', { en: k.en, text: k.text }); tint = '#4a5d2a'; }
   else if (it.kind === 'stori') {
     const h = HANDS[it.type], lv = S.levels[it.type] || 1;
@@ -3933,6 +3960,7 @@ document.addEventListener('click', e => {
     if (it.kind === 'mark') { ui.overlay = 'mark'; ui.markI = +el.dataset.i; return render(); }
     if (buy(S, it)) { say(it.kind === 'wantok' ? t('joins', { name: WANTOK[it.id].name }) : it.kind === 'food' ? t('inPocket', { name: KAIKAI[it.id].name }) : it.kind === 'stori' ? t('nowLevel', { hand: HANDS[it.type].name, n: S.levels[it.type] }) : t('circleGrown')); } return; }
   if (act === 'reroll') { const cost = 3 + ui.rerolls; if (S.kina >= cost) { S.kina -= cost; ui.rerolls++; S.shop = genShop(S); render(); } else { say(t('stockCosts', { n: cost })); shake('.scard.reroll'); } return; }
+  if (act === 'sellfood') { if (ui.screen !== 'shop') return; const r = sellFood(S, +el.dataset.i); if (r) { sfx.clunk(1); say(t('soldFood', { name: KAIKAI[r.f].name, n: r.n })); } return; }
   if (act === 'eat') { if (ui.screen !== 'play') return; const f = eatFood(S, +el.dataset.i); if (f) { sfx.eat(); say(t('foodSays', { name: KAIKAI[f].name, text: KAIKAI[f].text })); } return; }
   if (act === 'choose') { const ev = ui.event; if (!ev || !applyChoice(S, R, ev, +el.dataset.i)) return; ui.event = null; sfx.clunk(2); nextRound(S); rivalSync(); ui.screen = 'play'; ui.picked = null; render(); return announceBoss(); }
   if (act === 'next' && S.stage === BOSS_STAGE && !isLastRound(S)) { ui.event = pickEvent(); ui.screen = 'pmv'; sfx.lever(); return render(); }
