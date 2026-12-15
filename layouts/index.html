@@ -8,15 +8,13 @@
                 <div class="zuixin">
                     <div class="xian-l"></div>
                     <h3>
-                        {{ i18n "Home_latestPosts" }}
+                        {{ if eq .Lang "ja" }}サイトを探す{{ else }}Explore{{ end }}
                     </h3>
                     <div class="xian-r"></div>
                 </div>
                 <div class="terms-row">
-                    {{/* drop hideFromHomePage pages first, then take the newest N, so hidden pages never use up a slot */}}
-                    {{ $homePosts := where .Site.RegularPages "Params.hidefromhomepage" "ne" true }}
-                    {{ range first .Site.Params.page.maxHomePostCount $homePosts }}
-                    {{ if eq $kind "home" }}
+                    {{ range slice "/posts/my-work" "/posts/news-projects" }}
+                    {{ with $.Site.GetPage . }}
                     <div class="terms-root">
                         {{ partial "widgets/post-card.html" . }}
                     </div>

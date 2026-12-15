@@ -1,5 +1,7 @@
 <div class="year-row">
-    {{ range (.Site.RegularPages.GroupByDate "2006") }}
+    {{ $posts := where .Site.RegularPages "Type" "posts" }}
+    {{ $posts = where $posts "Params.legacyContent" "ne" true }}
+    {{ range ($posts.GroupByDate "2006") }}
     <div class="year">
         <h3 class="year-head">{{ .Key }}</h3>
         <div class="year-items">

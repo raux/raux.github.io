@@ -17,6 +17,7 @@ Branch `feature/papers-2025-2026`. 20 commits.
 
 ### Changed
 
+- **Two-post homepage.** Group research and academic activities under My Work, and news and personal projects under News & Projects, while retaining the original pages and their URLs.
 - **Intelligent software assistants special issue.** Update the manuscript submission deadline
   to 13 January 2027.
 

@@ -1,0 +1,14 @@
+{{- $path := .Get 0 -}}
+{{- $page := .Site.GetPage $path -}}
+{{- if not $page -}}
+  {{- range hugo.Sites -}}
+    {{- if eq .Language.Lang "en" -}}
+      {{- $page = .GetPage $path -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $page -}}
+  {{- .Content -}}
+{{- else -}}
+  {{- errorf "include-post: page %q not found in %s" $path $.Page.File.Path -}}
+{{- end -}}

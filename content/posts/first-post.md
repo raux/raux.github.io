@@ -1,5 +1,6 @@
 ---
 title: "News"
+legacyContent: true
 date: 2025-10-26T19:11:16+08:00
 
 # format for string: "xxxx-xx-xx"

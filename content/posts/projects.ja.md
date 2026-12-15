@@ -1,5 +1,6 @@
 ---
 title: "研究テーマ"
+legacyContent: true
 date: 2025-01-26T16:46:16+08:00
 lastmod: 2026-07-15T00:00:00+09:00
 draft: false

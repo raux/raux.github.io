@@ -1,5 +1,6 @@
 ---
 title: "学術貢献、研究助成、学生指導、教育"
+legacyContent: true
 date: 2025-01-25T16:46:16+08:00
 lastmod: 2026-10-26T00:00:00+09:00
 draft: false

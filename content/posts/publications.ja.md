@@ -1,5 +1,6 @@
 ---
 title: "プロフィール、研究業績、その他の活動"
+legacyContent: true
 date: 2025-01-19T16:46:16+08:00
 lastmod: 2026-07-15T00:00:00+09:00
 draft: false
