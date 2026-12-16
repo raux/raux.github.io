@@ -1,0 +1,8 @@
+# Add reels below, newest first. Use the 11-character ID from a YouTube URL.
+# The video must allow embedding. Public and unlisted videos can be used.
+#
+# - id: "VIDEO_ID_11"
+#   title: "A short title"
+#   description: "A brief description."
+#   date: "2026-01-01" # optional; displayed as written
+[]
