@@ -2736,7 +2736,7 @@ conferences:
     name: "ICSME 2027"
     url: "https://conf.researchr.org/home/icsme-2027"
     venue: "ICSME"
-    fetched: "2026-12-16"
+    fetched: "2026-12-18"
     deadlines:
       - date: "2027-01-30"
         track: "Workshop and Panel"

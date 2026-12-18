@@ -1,7 +1,7 @@
 # GENERATED FILE — do not edit by hand.
 # Regenerate with:  python scripts/deadlines.py build
 #
-# Last generated 2026-12-16 · 177 dates across 11 conferences
+# Last generated 2026-12-18 · 177 dates across 11 conferences
 
 conferences:
   aiware-2027:
