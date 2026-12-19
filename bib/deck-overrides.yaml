@@ -1,13 +1,13 @@
 pinned: true
 spotlight:
-  - "Report on BRIdging the Divides with Globally Engineered Software (BRIDGES) 2026"
-  - "Meta-Maintenance for Dockerfiles: Are We There Yet?"
-  - "Exploring the SECURITY.md in the Dependency Chain: Preliminary Analysis of the PyPI Ecosystem"
-  - "Analyzing First Contributions on GitHub: What Do Newcomers Do?"
-  - "Promises and Perils of Mining Software Package Ecosystem Data"
-  - "Bug-Fix Variants: Visualizing Unique Source Code Changes across GitHub Forks"
-  - "Open Source at a Crossroads: The Future of Licensing Driven by Monetization"
-  - "Interactive ChatBots for Software Engineering: A Case Study of Code Reviewer Recommendation"
+  - "Understanding Shared Links and Their Intentions to Meet Information Needs in Modern Code Review"
+  - "The Impact of Sanctions on GitHub Developers and Activities"
+  - "Do Developers Depend on Deprecated Library Versions? A Mining Study of Log4j"
+  - "Characterizing and Mitigating Self-Admitted Technical Debt in Build Systems"
+  - "Research Artifact: The Potential of Meta-Maintenance on GitHub"
+  - "Forecasting Developer Environments with GenAI: A Research Perspective"
+  - "A Longitudinal Analysis of Good First Issue Practices and Newcomer Pull Requests in Popular OSS Projects"
+  - "Understanding the Role of External Pull Requests in the NPM Ecosystem"
 # Human-owned curation for the research deck.  Nothing here is ever overwritten.
 #
 # Facts (title, year, venue, url) come from data/*.bib.
