@@ -1,7 +1,7 @@
 # GENERATED FILE — do not edit by hand.
 # Regenerate with:  python scripts/deadlines.py build
 #
-# Last generated 2026-12-18 · 177 dates across 11 conferences
+# Last generated 2026-12-26 · 181 dates across 11 conferences
 
 conferences:
   aiware-2027:
@@ -734,6 +734,13 @@ dates:
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/fse-2027/fse-2027-software-engineering-education"
   - date: "2027-01-29"
+    conf: fse-2027
+    track: "Tutorials"
+    label: "Submission Deadline"
+    kind: submission
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/fse-2027/fse-2027-tutorials"
+  - date: "2027-01-29"
     conf: icpc-2027
     track: "Vaclav Rajlich Early Career Achievement Award"
     label: "Submission Deadline"
@@ -838,6 +845,13 @@ dates:
     kind: submission
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/fse-2027/fse-2027-ideas-visions-and-reflections"
+  - date: "2027-02-17"
+    conf: icse-2027
+    track: "SE4ALL"
+    label: "Earlybird Registration"
+    kind: other
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/home/icse-2027/se4all-2027"
   - date: "2027-02-19"
     conf: icsme-2027
     track: "Research Papers Track"
@@ -943,6 +957,13 @@ dates:
     kind: submission
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/ease-2027/ease-2027-journal-first"
+  - date: "2027-03-08"
+    conf: fse-2027
+    track: "Tutorials"
+    label: "Notification"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/fse-2027/fse-2027-tutorials"
   - date: "2027-03-12"
     conf: ease-2027
     track: "Research Papers"
@@ -950,13 +971,6 @@ dates:
     kind: notification
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/ease-2027/ease-2027-papers"
-  - date: "2027-03-12"
-    conf: fse-2027
-    track: "Ideas, Visions and Reflections"
-    label: "Author notification"
-    kind: notification
-    tz: "AoE (UTC-12h)"
-    url: "https://conf.researchr.org/track/fse-2027/fse-2027-ideas-visions-and-reflections"
   - date: "2027-03-12"
     conf: fse-2027
     track: "SecDev Research Track"
@@ -1015,6 +1029,13 @@ dates:
     url: "https://conf.researchr.org/track/fse-2027/fse-2027-software-engineering-education"
   - date: "2027-03-31"
     conf: fse-2027
+    track: "Ideas, Visions and Reflections"
+    label: "Author notification"
+    kind: notification
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/fse-2027/fse-2027-ideas-visions-and-reflections"
+  - date: "2027-03-31"
+    conf: fse-2027
     track: "Research Papers"
     label: "Final notification"
     kind: notification
@@ -1027,6 +1048,13 @@ dates:
     kind: camera
     tz: "AoE (UTC-12h)"
     url: "https://conf.researchr.org/track/fse-2027/fse-2027-demonstrations"
+  - date: "2027-04-02"
+    conf: fse-2027
+    track: "Tutorials"
+    label: "Camera-ready Deadline"
+    kind: camera
+    tz: "AoE (UTC-12h)"
+    url: "https://conf.researchr.org/track/fse-2027/fse-2027-tutorials"
   - date: "2027-04-05"
     conf: ease-2027
     track: "Short Papers and Emerging Results"
