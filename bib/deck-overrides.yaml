@@ -1,13 +1,13 @@
 pinned: true
 spotlight:
+  - "Reducing Alert Fatigue via AI-Assisted Negotiation: A Case for Dependabot"
   - "Report on BRIdging the Divides with Globally Engineered Software (BRIDGES) 2026"
-  - "Meta-Maintenance for Dockerfiles: Are We There Yet?"
-  - "Exploring the SECURITY.md in the Dependency Chain: Preliminary Analysis of the PyPI Ecosystem"
-  - "Analyzing First Contributions on GitHub: What Do Newcomers Do?"
-  - "Promises and Perils of Mining Software Package Ecosystem Data"
-  - "Bug-Fix Variants: Visualizing Unique Source Code Changes across GitHub Forks"
-  - "Open Source at a Crossroads: The Future of Licensing Driven by Monetization"
-  - "Interactive ChatBots for Software Engineering: A Case Study of Code Reviewer Recommendation"
+  - "The Ever-Evolving Promises of Data in Software Ecosystems"
+  - "An Exploration of npm Package Co-Usage Examples from Stack Overflow"
+  - "Understanding Popularity Growth of Packages in the JavaScript Package Ecosystem"
+  - "Extracting Educational Code Examples from Python Textbooks"
+  - "Challenges for Inclusion in Software Engineering: The Case of the Emerging Papua New Guinean Society"
+  - "Newcomer Candidate: Characterizing Contributions of a Novice Developer to GitHub"
 # Human-owned curation for the research deck.  Nothing here is ever overwritten.
 #
 # Facts (title, year, venue, url) come from data/*.bib.
